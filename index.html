@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0284c7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.svg" />
+  <title>ShiftNova AI • Europe Edition</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --bg-grad: radial-gradient(circle at 12% 0%, rgba(14, 165, 233, 0.14), transparent 45%),
+                 radial-gradient(circle at 88% 10%, rgba(99, 102, 241, 0.12), transparent 45%),
+                 #f1f5f9;
+      --card: rgba(255, 255, 255, 0.96);
+      --card-soft: #f8fafc;
+      --border: #cbd5e1;
+      --border-accent: rgba(2, 132, 199, 0.35);
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+      --primary-grad: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      --cyber-grad: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      --green: #059669;
+      --red: #e11d48;
+      --amber: #d97706;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      padding: 0 10px 80px;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+
+    /* STICKY HEADER */
+    .sticky-header {
+      position: sticky; top: 0; z-index: 500;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      margin: 0 -10px 12px; padding: 10px 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    .header-inner { max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #0ea5e9, #4f46e5); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .brand-title { font-size: 18px; font-weight: 900; background: linear-gradient(90deg, #0284c7, #4f46e5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .brand-sub { font-size: 11px; font-weight: 800; color: var(--muted); }
+    .header-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill-select { background: #fff; border: 1.5px solid var(--border); border-radius: 11px; padding: 6px 9px; font-size: 12px; font-weight: 700; color: var(--text); cursor: pointer; max-width: 145px; }
+
+    .btn { border: 1.5px solid var(--border); border-radius: 12px; padding: 9px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #fff; color: var(--text); transition: all 0.15s ease; text-decoration: none; }
+    .btn:hover { border-color: var(--primary); }
+    .btn-primary { background: var(--primary-grad); color: #fff; border: none; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28); }
+    .btn-cyber { background: var(--cyber-grad); color: #fff; border: none; }
+    .btn-danger { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+    .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 10px; }
+
+    /* LICENSE STATUS BANNER */
+    .license-strip {
+      background: var(--card); border: 1.5px solid var(--border-accent); border-radius: 16px;
+      padding: 9px 14px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+
+    /* NAVIGATION TABS */
+    .nav-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+    @media (min-width: 720px) { .nav-tabs { grid-template-columns: repeat(10, 1fr); } }
+    .nav-tab { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 8px 3px; font-size: 15px; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--muted); }
+    .nav-tab span.lbl { font-size: 10px; font-weight: 800; text-align: center; line-height: 1.15; }
+    .nav-tab.active { background: var(--primary-grad); border-color: transparent; color: #fff; }
+    .nav-tab.active span.lbl { color: #fff; }
+
+    /* AI BAR */
+    .ai-box { background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%); border: 1.5px solid var(--border-accent); border-radius: 18px; padding: 10px 12px; margin-bottom: 12px; }
+    .ai-row { display: flex; gap: 6px; align-items: center; }
+    .ai-input { flex: 1; background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 9px 12px; font-size: 13px; }
+    .ai-status { font-size: 11.5px; color: var(--muted); margin-top: 6px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+
+    /* CARDS & FORMS */
+    .card { background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    .card-title { font-size: 15px; font-weight: 900; margin: 0 0 10px 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    @media (max-width: 560px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .field { text-align: left; }
+    .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 800; }
+    .field input, .field select { width: 100%; background: #fff; border: 1.5px solid var(--border); border-radius: 11px; padding: 9px 11px; font-size: 13px; color: var(--text); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (min-width: 560px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+    .kpi-box { background: var(--card-soft); border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 12px; }
+    .kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 15px; font-weight: 900; margin-top: 3px; }
+
+    /* WEEKS & SHIFTS */
+    .week-block { background: var(--card-soft); border: 1.5px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 12px; }
+    .week-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .week-title { font-size: 13.5px; font-weight: 900; color: var(--primary); }
+    .advance-pill { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: #fff; border: 1.5px solid var(--border); border-radius: 11px; padding: 7px 11px; cursor: pointer; margin-top: 8px; }
+    .advance-pill.taken { background: #fffbeb; border-color: #f59e0b; }
+    .day-row-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 9px 12px; cursor: pointer; user-select: none; margin-bottom: 6px; }
+    .day-row-card.weekend { opacity: 0.72; border-style: dashed; }
+    .day-row-card.status-ok { background: #ecfdf5; border-color: #10b981; opacity: 1; }
+    .day-row-card.status-off { background: #fff1f2; border-color: #f43f5e; opacity: 1; }
+    .day-badge { font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #e2e8f0; color: var(--text); }}
+    .day-row-card.status-ok .day-badge { background: #10b981; color: #fff; }
+    .day-row-card.status-off .day-badge { background: #f43f5e; color: #fff; }
+
+    /* MARKET */
+    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 10px; }
+    @media (min-width: 580px) { .cat-grid { grid-template-columns: repeat(4, 1fr); } }
+    .cat-btn { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 8px 10px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 800; }
+    .cat-btn.active { background: var(--primary-grad); color: #fff; border-color: transparent; }
+    .prod-grid { max-height: 360px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; }
+    .prod-card { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 9px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; }
+
+    /* CALCULATOR */
+    .calc-display { width: 100%; background: #0f172a; color: #38bdf8; border-radius: 14px; padding: 14px; font-size: 26px; font-weight: 900; text-align: right; margin-bottom: 10px; font-family: ui-monospace, monospace; }
+    .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .calc-key { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 6px; font-size: 16px; font-weight: 800; cursor: pointer; }
+    .calc-key.op { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    .calc-key.eq { background: var(--primary-grad); color: #fff; border: none; }
+    .calc-key.clr { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+
+    /* LISTS & TABLES */
+    .item-list { display: flex; flex-direction: column; gap: 7px; }
+    .list-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff; border: 1.5px solid var(--border); border-radius: 13px; padding: 9px 12px; flex-wrap: wrap; }
+    .table-wrap { overflow-x: auto; border-radius: 13px; border: 1.5px solid var(--border); margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; text-align: right; background: #fff; }
+    th, td { padding: 8px 9px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+    th { background: #f1f5f9; color: var(--primary); font-weight: 900; }
+    th:first-child, td:first-child { text-align: left; font-weight: 800; }
+
+    /* MODALS & TOAST */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 999; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #fff; border: 1.5px solid var(--border-accent); border-radius: 20px; padding: 18px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; }
+    .hidden { display: none !important; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; font-weight: 800; font-size: 12.5px; padding: 10px 18px; border-radius: 999px; z-index: 1200; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 512 512">
+            <polygon points="256,68 415,160 415,352 256,444 97,352 97,160" fill="none" stroke="#fff" stroke-width="28"/>
+            <path d="M 295 135 L 180 262 L 265 262 L 215 377 L 332 250 L 247 250 Z" fill="#fff"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">ShiftNova AI</div>
+          <div class="brand-sub">EUROPE EDITION • OFFLINE PRO</div>
+        </div>
+      </div>
+      <div class="header-controls">
+        <select id="langSelect" class="pill-select" title="Език"></select>
+        <select id="currSelect" class="pill-select" title="Валута"></select>
+        <button type="button" class="btn btn-primary btn-sm hidden" id="btnInstallPwa">📲 Инсталирай</button>
+        <button type="button" class="btn btn-sm" id="btnOpenBackupModal" title="Резервно копие на данните">💾 Архив</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- LICENSE & OFFLINE STATUS BAR -->
+    <div class="license-strip">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span id="licenseStatusBadge" style="font-size:12px;font-weight:900;color:var(--primary);">⏳ 7-дневен безплатен тест</span>
+        <span style="font-size:11px;color:var(--muted);" id="localStorageInfoBadge">🔒 100% Локално на устройството (без сървър)</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-cyber btn-sm" id="btnOpenLicenseModal">🔑 Активирай PRO ключ</button>
+      </div>
+    </div>
+
+    <!-- 10 NAVIGATION TABS -->
+    <div class="nav-tabs" id="navTabs">
+      <button type="button" class="nav-tab active" data-tab="shifts">📅<span class="lbl" data-i18n="tabShifts">Смени</span></button>
+      <button type="button" class="nav-tab" data-tab="money">💸<span class="lbl" data-i18n="tabMoney">Движения</span></button>
+      <button type="button" class="nav-tab" data-tab="expenses">🧾<span class="lbl" data-i18n="tabExpenses">Разходи</span></button>
+      <button type="button" class="nav-tab" data-tab="shop">🛒<span class="lbl" data-i18n="tabShop">Пазар</span></button>
+      <button type="button" class="nav-tab" data-tab="euwages">🇪🇺<span class="lbl" data-i18n="tabEuWages">МРЗ Европа</span></button>
+      <button type="button" class="nav-tab" data-tab="calc">🧮<span class="lbl" data-i18n="tabCalc">Калкулатор</span></button>
+      <button type="button" class="nav-tab" data-tab="forecast">📈<span class="lbl" data-i18n="tabForecast">Прогнози</span></button>
+      <button type="button" class="nav-tab" data-tab="goals">💎<span class="lbl" data-i18n="tabGoals">Цели</span></button>
+      <button type="button" class="nav-tab" data-tab="pricing">💳<span class="lbl" data-i18n="tabPricing">Покупка PRO</span></button>
+      <button type="button" class="nav-tab" data-tab="contact">📩<span class="lbl" data-i18n="tabContact">Контакти</span></button>
+    </div>
+
+    <!-- AI ASSISTANT BAR -->
+    <div class="ai-box">
+      <div class="ai-row">
+        <button type="button" class="btn btn-cyber btn-sm" id="btnVoiceAi">🎙️</button>
+        <input type="text" id="aiInput" class="ai-input" placeholder="ИИ Асистент: кажи команда (напр. „разход 45 храна“, „научи: наем = 600 разход“)..." />
+        <button type="button" class="btn btn-primary btn-sm" id="aiSendBtn">🧠 Изпрати</button>
+        <button type="button" class="btn btn-sm" id="btnOpenAiTrainer">🎓 Обучи</button>
+      </div>
+      <div class="ai-status">
+        <span id="aiStatus">🧠 ИИ следи действията ти и учи локално (<b id="aiLearnedCount">0</b> правила).</span>
+        <span id="voiceContinuousBadge" style="font-weight:800;color:#4f46e5;"></span>
+      </div>
+    </div>
+
+    <!-- TAB 1: SHIFTS -->
+    <div id="tab-shifts" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>👤 Профил, Нето ставка, Кола &amp; Наем</span>
+          <button type="button" class="btn btn-cyber btn-sm" data-ai-hint="Оптимизирай смените и бюджета">🧠 ИИ Съвет</button>
+        </div>
+        <div class="grid-3" style="margin-bottom:8px;">
+          <div class="field"><label>Име</label><input type="text" id="inpPersonName" /></div>
+          <div class="field"><label>Фирма / Завод</label><input type="text" id="inpPersonWorkplace" /></div>
+          <div class="field">
+            <label>Отдел по подразбиране</label>
+            <select id="inpPersonDept">
+              <option value="Lakovna">Lakovna</option>
+              <option value="Vstrekovna">Vstrekovna</option>
+              <option value="Headlamp Housing">Headlamp Housing</option>
+              <option value="Logistic">Logistic</option>
+              <option value="Garnish">Garnish</option>
+              <option value="Montage">Montage</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-bottom:9px;">
+          <div class="field"><label>Нето ставка / час</label><input type="number" id="inpPersonRate" step="0.5" /></div>
+          <div class="field"><label>Часове / смяна</label><input type="number" id="inpPersonHours" step="0.5" /></div>
+          <div class="field"><label>🚗 Бонус транспорт / мес.</label><input type="number" id="inpPersonCarBonus" value="0" step="10" /></div>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnSavePerson">💾 Запази настройките</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>📅 График по седмици (1-ви клик = ОК зелено, 2-ри клик = Неработен червено)</span></div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="field"><label>📆 Година</label><select id="shiftYearSelect"></select></div>
+          <div class="field">
+            <label>🗓️ Месец</label>
+            <select id="shiftMonthSelect">
+              <option value="01">01 • Януари</option><option value="02">02 • Февруари</option>
+              <option value="03">03 • Март</option><option value="04">04 • Април</option>
+              <option value="05">05 • Май</option><option value="06">06 • Юни</option>
+              <option value="07">07 • Юли</option><option value="08">08 • Август</option>
+              <option value="09">09 • Септември</option><option value="10">10 • Октомври</option>
+              <option value="11">11 • Ноември</option><option value="12">12 • Декември</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2" style="background:#f8fafc;border:1.5px solid var(--border);border-radius:14px;padding:10px;margin-bottom:10px;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;cursor:pointer;">
+            <input type="checkbox" id="chkCarExtraMonth" />
+            <span>🚗 Бонус транспорт (+<span id="lblCarBonusVal">0</span>)</span>
+          </label>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;cursor:pointer;">
+              <input type="checkbox" id="chkRentDeductMonth" />
+              <span>🏠 Квартира / Наем (-):</span>
+            </label>
+            <input type="number" id="inpRentAmountMonth" value="0" step="10" style="width:90px;padding:5px 8px;border:1.5px solid var(--border);border-radius:8px;font-weight:800;" />
+          </div>
+        </div>
+        <div class="kpi-grid" id="shiftKpiGrid"></div>
+        <div id="weeklyShiftsContainer"></div>
+        <div id="monthClosingCard" style="background:#f8fafc;border:1.5px solid var(--border);border-radius:14px;padding:12px;"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: MOVEMENTS -->
+    <div id="tab-money" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-title"><span>💸 Движения — Приходи, Разходи, Периодични &amp; Спестявания</span></div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div class="field"><label>Тип</label><select id="txType"><option value="income">💰 Приход (+)</option><option value="expense">💸 Разход (-)</option><option value="saving">💎 Спестяване</option></select></div>
+          <div class="field"><label>Повторение</label><select id="txRecurring"><option value="once">Еднократно</option><option value="monthly">🔁 Всеки месец</option></select></div>
+        </div>
+        <div class="grid-3" style="margin-bottom:9px;">
+          <div class="field"><label>Сума</label><input type="number" id="txAmount" step="0.01" placeholder="120" /></div>
+          <div class="field"><label>Описание</label><input type="text" id="txNote" placeholder="Заплата / Наем / Ток / Храна" /></div>
+          <div class="field"><label>Дата</label><input type="date" id="txDate" /></div>
+        </div>
+        <button type="button" class="btn btn-primary" style="width:100%;" id="btnAddTx">+ Запиши движение</button>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>📜 Всички движения</span></div>
+        <div class="kpi-grid" id="moneyKpiGrid"></div>
+        <div class="item-list" id="txListContainer"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: EXPENSES & RECEIPTS (Stored in IndexedDB directly on device!) -->
+    <div id="tab-expenses" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-title"><span>🧾 Разходи &amp; Касови бележки (IndexedDB на телефона)</span></div>
+        <div id="trialReceiptsNotice" class="hidden" style="background:#fff1f2;border:1.5px solid #fecdd3;color:#be123c;padding:10px;border-radius:12px;font-size:12px;font-weight:800;margin-bottom:10px;">
+          🔒 В безплатния тестов период качването и прегледът на снимки/PDF бележки са заключени. Активирай PRO ключ!
+        </div>
+        <div id="receiptUploadFormWrap">
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div class="field"><label>📸 Качи бележка (Снимка или PDF)</label><input type="file" id="receiptFileInput" accept="image/*,application/pdf" /></div>
+            <div class="field"><label>Магазин / Описание</label><input type="text" id="expStoreName" placeholder="Kaufland / Lidl / Albert" /></div>
+          </div>
+          <div class="grid-2" style="margin-bottom:9px;">
+            <div class="field"><label>Сума</label><input type="number" id="expAmount" step="0.01" placeholder="45.50" /></div>
+            <div class="field"><label>Дата</label><input type="date" id="expDate" /></div>
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%;" id="btnAddExpenseReceipt">🧾 Запиши разхода и съхрани бележката локално</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <span>📊 Архив на всички разходи и бележки</span>
+          <span id="expensesTotalBadge" style="color:var(--red);font-weight:900;"></span>
+        </div>
+        <div class="item-list" id="expensesListContainer"></div>
+      </div>
+    </div>
+
+    <!-- TAB 4: MARKET -->
+    <div id="tab-shop" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>🛒 Пазар — 8 категории × 300 продукта</span>
+          <button type="button" class="btn btn-cyber btn-sm" id="btnGenerateAiBasket">🧠 ИИ 4-седмична кошница</button>
+        </div>
+        <div id="aiWeeklyBasketBox" class="hidden" style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:14px;padding:10px;margin-bottom:10px;"></div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div class="field"><input type="text" id="shopSearchInput" placeholder="🔍 Търси сред 2,400 продукта..." /></div>
+          <div class="field" style="display:flex;gap:6px;">
+            <input type="text" id="customProdInput" placeholder="+ Нов продукт..." />
+            <button type="button" class="btn btn-primary btn-sm" id="btnAddCustomProd">Добави</button>
+          </div>
+        </div>
+        <div class="cat-grid" id="shopCategoryButtons"></div>
+        <div style="font-size:11px;font-weight:800;color:var(--primary);margin-bottom:7px;" id="catCountInfo"></div>
+        <div class="prod-grid" id="shopProductCatalog"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>📋 Списък за пазаруване (с отметка при покупка)</span></div>
+        <div class="item-list" id="activeShopListContainer"></div>
+      </div>
+    </div>
+
+    <!-- TAB 5: EUROPEAN MINIMUM WAGES -->
+    <div id="tab-euwages" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>🇪🇺 Минимални работни заплати в Европа (Бруто и Нето)</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <select id="euWageYearSelect" class="pill-select">
+              <option value="2024">2024 г.</option>
+              <option value="2025">2025 г.</option>
+              <option value="2026" selected>2026 г.</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="btnToggleEuWageCurr">Валута: EUR (€)</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Държава</th><th>Бруто / мес.</th><th>Нето / мес. (оц.)</th><th>Нето / час (оц.)</th></tr>
+            </thead>
+            <tbody id="euWagesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: CALCULATOR -->
+    <div id="tab-calc" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-title"><span>🧮 Калкулатор</span></div>
+        <div class="calc-display" id="handheldCalcDisplay">0</div>
+        <div class="calc-keys" id="handheldCalcKeys">
+          <button type="button" class="calc-key clr" data-ck="C">C</button>
+          <button type="button" class="calc-key op" data-ck="DEL">⌫</button>
+          <button type="button" class="calc-key op" data-ck="%">%</button>
+          <button type="button" class="calc-key op" data-ck="/">÷</button>
+          <button type="button" class="calc-key" data-ck="7">7</button>
+          <button type="button" class="calc-key" data-ck="8">8</button>
+          <button type="button" class="calc-key" data-ck="9">9</button>
+          <button type="button" class="calc-key op" data-ck="*">×</button>
+          <button type="button" class="calc-key" data-ck="4">4</button>
+          <button type="button" class="calc-key" data-ck="5">5</button>
+          <button type="button" class="calc-key" data-ck="6">6</button>
+          <button type="button" class="calc-key op" data-ck="-">−</button>
+          <button type="button" class="calc-key" data-ck="1">1</button>
+          <button type="button" class="calc-key" data-ck="2">2</button>
+          <button type="button" class="calc-key" data-ck="3">3</button>
+          <button type="button" class="calc-key op" data-ck="+">+</button>
+          <button type="button" class="calc-key" data-ck="0">0</button>
+          <button type="button" class="calc-key" data-ck="00">00</button>
+          <button type="button" class="calc-key" data-ck=".">.</button>
+          <button type="button" class="calc-key eq" data-ck="=">=</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 7: FORECASTS -->
+    <div id="tab-forecast" class="tab-pane hidden">
+      <div id="trialForecastNotice" class="hidden card" style="border-color:#fecdd3;background:#fff1f2;color:#be123c;font-weight:800;">
+        🔒 В безплатния тестов период 12-месечните прогнози са заключени. Активирай PRO ключ от таб „Покупка PRO“.
+      </div>
+      <div id="forecastMainWrap" class="card">
+        <div class="card-title">
+          <span>📈 12-месечни Финансови Прогнози</span>
+          <button type="button" class="btn btn-cyber btn-sm" id="btnAiAutoForecast">🧠 ИИ Авто-прогноза</button>
+        </div>
+        <div class="grid-3" style="margin-bottom:9px;">
+          <div class="field"><label>📅 Начална дата</label><input type="date" id="fcStartDate" /></div>
+          <div class="field">
+            <label>💼 Пренос от предходен месец</label>
+            <select id="fcRolloverMode">
+              <option value="auto">🔄 Автоматично от предходен месец</option>
+              <option value="none">0️⃣ Без пренос</option>
+              <option value="manual">✏️ Ръчна сума</option>
+            </select>
+          </div>
+          <div class="field"><label>Начален остатък</label><input type="number" id="fcPrevMonthCarry" value="0" /></div>
+        </div>
+        <div class="kpi-grid" id="overviewFourCards"></div>
+        <div style="background:#f8fafc;border:1.5px solid var(--border);border-radius:14px;padding:10px;margin-bottom:10px;">
+          <canvas id="forecastCanvas" width="640" height="200" style="width:100%;height:185px;display:block;"></canvas>
+        </div>
+        <div class="table-wrap" style="max-height:260px;">
+          <table>
+            <thead>
+              <tr><th>Период</th><th>Заплата (от предх. мес.)</th><th>Разходи (тек. мес.)</th><th>Чист остатък</th><th>Натрупан баланс</th></tr>
+            </thead>
+            <tbody id="forecastTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 8: GOALS -->
+    <div id="tab-goals" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-title"><span>💎 Лични финансови цели</span></div>
+        <div class="grid-3" style="margin-bottom:9px;">
+          <div class="field"><label>Име на целта</label><input type="text" id="goalTitle" placeholder="Автомобил / Резерв" /></div>
+          <div class="field"><label>Целева сума</label><input type="number" id="goalTarget" placeholder="10000" /></div>
+          <div class="field"><label>Събрани до момента</label><input type="number" id="goalSaved" placeholder="2500" /></div>
+        </div>
+        <button type="button" class="btn btn-primary" style="width:100%;margin-bottom:12px;" id="btnAddGoal">+ Добави цел</button>
+        <div class="item-list" id="goalsListContainer"></div>
+      </div>
+    </div>
+
+    <!-- TAB 9: BUY PRO & ACTIVATE LICENSE -->
+    <div id="tab-pricing" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-title"><span>💳 Планове и Активиране на PRO Лиценз</span></div>
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div style="background:#f8fafc;border:1.5px solid var(--border);border-radius:16px;padding:14px;">
+            <div style="font-weight:900;color:var(--muted);">7-DAY FREE TRIAL</div>
+            <div style="font-size:24px;font-weight:900;margin:6px 0;">0.00 €</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.6;">✓ 7 дни тест без регистрация<br>✓ Смени, заплати, пазар, МРЗ<br>✕ Без касови бележки и прогнози</div>
+          </div>
+          <div style="background:#eff6ff;border:2px solid var(--primary);border-radius:16px;padding:14px;">
+            <div style="font-weight:900;color:var(--primary);">PRO LIFETIME LICENSE</div>
+            <div style="font-size:24px;font-weight:900;margin:6px 0;">19.90 € <span style="font-size:12px;">еднокр.</span></div>
+            <div style="font-size:12px;color:var(--text);line-height:1.6;">✓ Доживотен офлайн лицензен ключ<br>✓ Неограничени касови бележки (IndexedDB)<br>✓ 12-месечни ИИ прогнози + Архив</div>
+          </div>
+          <div style="background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:16px;padding:14px;">
+            <div style="font-weight:900;color:#6d28d9;">PRO SUPPORTER</div>
+            <div style="font-size:24px;font-weight:900;margin:6px 0;">29.90 € <span style="font-size:12px;">еднокр.</span></div>
+            <div style="font-size:12px;color:var(--text);line-height:1.6;">✓ Всичко от PRO Lifetime<br>✓ Приоритетни обновления<br>✓ Директна поддръжка по имейл</div>
+          </div>
+        </div>
+
+        <div style="background:#f8fafc;border:1.5px solid var(--border-accent);border-radius:16px;padding:14px;margin-bottom:12px;">
+          <div style="font-size:13.5px;font-weight:900;margin-bottom:6px;">🔑 Вече имаш лицензен ключ? Въведи го тук:</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="text" id="licenseKeyInputMain" placeholder="Напр. SN-EU-2026-XXXX-XXXX" style="flex:1;min-width:210px;padding:10px 12px;border:1.5px solid var(--border);border-radius:11px;font-weight:800;text-transform:uppercase;" />
+            <button type="button" class="btn btn-primary" id="btnActivateKeyMain">✅ Активирай PRO</button>
+          </div>
+        </div>
+
+        <div style="font-size:13px;font-weight:900;margin-bottom:8px;">Поръчай лицензен ключ:</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
+          <a class="btn btn-primary" href="https://revolut.me/venelin4dm" target="_blank" rel="noopener">💠 Revolut Pay</a>
+          <a class="btn btn-cyber" href="mailto:venelinkolev7@gmail.com?subject=ShiftNova%20AI%20PRO%20License" target="_blank" rel="noopener">✉️ Поръчка по Email</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 10: CONTACTS + LEGAL PRIVACY NOTE -->
+    <div id="tab-contact" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-title"><span>📩 Контакти &amp; Поверителност</span></div>
+        <div style="background:#f8fafc;border:1.5px solid var(--border);border-radius:16px;padding:15px;line-height:1.8;margin-bottom:10px;">
+          <div style="font-size:16px;font-weight:900;color:var(--primary);">👤 Venelin Kolev</div>
+          <div style="font-size:13.5px;font-weight:700;color:var(--muted);">📍 Чехия</div>
+          <div style="font-size:14px;">✉️ Поддръжка и лицензи: <a href="mailto:venelinkolev7@gmail.com" style="color:var(--primary);font-weight:800;">venelinkolev7@gmail.com</a></div>
+        </div>
+        <div style="font-size:12px;color:var(--muted);background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:11px;">
+          🛡️ <b>GDPR и Защита на данните:</b> Тази версия на ShiftNova AI работи изцяло офлайн на вашето устройство. Никакви лични данни, заплати или касови бележки не се изпращат към външни сървъри.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT DAY SHIFT -->
+  <div class="modal-backdrop" id="editDayModal">
+    <div class="modal-card">
+      <div class="card-title"><span id="editDayTitle">📅 Редакция на ден</span><button type="button" class="btn btn-sm" id="btnCloseEditDay">✕</button></div>
+      <input type="hidden" id="editDayKey" />
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div class="field"><label>Статус</label><select id="editDayStatus"><option value="ok">✅ Работен (ОК)</option><option value="off">❌ Неработен</option></select></div>
+        <div class="field"><label>Смяна</label><select id="editDayShift"><option value="1">1-ва Първа ☀️</option><option value="2">2-ра Втора 🌆</option><option value="3">3-та Нощна 🌙</option></select></div>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="field"><label>Часове</label><input type="number" id="editDayHours" step="0.5" /></div>
+        <div class="field"><label>Отдел</label><select id="editDayDeptSelect"></select></div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-primary" style="flex:1;" id="btnSaveDayShift">✓ Запази</button>
+        <button type="button" class="btn btn-danger" id="btnClearDayShift">Изчисти</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LICENSE ACTIVATION -->
+  <div class="modal-backdrop" id="licenseModal">
+    <div class="modal-card">
+      <div class="card-title"><span>🔑 Активиране на PRO Лиценз</span><button type="button" class="btn btn-sm" id="btnCloseLicenseModal">✕</button></div>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:0;">Въведи твоя офлайн лицензен ключ, за да отключиш касовите бележки (снимка/PDF), 12-месечните прогнози и неограничения достъп.</p>
+      <div class="field" style="margin-bottom:10px;">
+        <label>Лицензен ключ</label>
+        <input type="text" id="licenseKeyInputModal" placeholder="SN-EU-2026-XXXX-XXXX" style="text-transform:uppercase;font-weight:800;" />
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%;" id="btnActivateKeyModal">✅ Отключи PRO версията</button>
+    </div>
+  </div>
+
+  <!-- MODAL: JSON BACKUP & RESTORE -->
+  <div class="modal-backdrop" id="backupModal">
+    <div class="modal-card">
+      <div class="card-title"><span>💾 Резервно копие и Прехвърляне на данни</span><button type="button" class="btn btn-sm" id="btnCloseBackupModal">✕</button></div>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:0;">Понеже данните се пазят само на твоето устройство, можеш да изтеглиш резервен файл (.json) и да го възстановиш на нов телефон по всяко време.</p>
+      <button type="button" class="btn btn-primary" style="width:100%;margin-bottom:12px;" id="btnExportJsonBackup">⬇️ Изтегли резервно копие (.json)</button>
+      <div class="field" style="margin-bottom:8px;">
+        <label>📂 Възстанови данни от файл (.json):</label>
+        <input type="file" id="importJsonFileInput" accept="application/json,.json" />
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VIEW RECEIPT -->
+  <div class="modal-backdrop" id="receiptViewerModal">
+    <div class="modal-card">
+      <div class="card-title"><span id="receiptViewerTitle">🧾 Преглед на бележка</span><button type="button" class="btn btn-sm" id="btnCloseReceiptViewer">✕</button></div>
+      <div id="receiptViewerBody" style="text-align:center;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: AI TRAINER -->
+  <div class="modal-backdrop" id="aiTrainerModal">
+    <div class="modal-card">
+      <div class="card-title"><span>🎓 Обучение на ИИ</span><button type="button" class="btn btn-sm" id="btnCloseAiTrainer">✕</button></div>
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div class="field"><label>Команда / Дума</label><input type="text" id="trainKeyInput" placeholder="напр. наем" /></div>
+        <div class="field"><label>Действие</label><input type="text" id="trainValInput" placeholder="напр. 600 разход" /></div>
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%;margin-bottom:10px;" id="btnSaveAiRule">+ Научи ИИ</button>
+      <div class="item-list" id="aiRulesList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox">Готово!</div>
+
+  <script>
+    (function() {
+      "use strict";
+
+      // COMPLETELY ISOLATED STORAGE KEYS (Never conflicts with your personal Firebase app!)
+      const RETAIL_STATE_KEY = "shiftnova_retail_eu_v1_state";
+      const RETAIL_TRIAL_START_KEY = "shiftnova_retail_eu_v1_trial_start";
+      const RETAIL_LICENSE_KEY = "shiftnova_retail_eu_v1_license";
+      const IDB_NAME = "ShiftNovaRetailReceiptsDB";
+      const IDB_STORE = "receipts";
+
+      const DEPARTMENTS = ["Lakovna", "Vstrekovna", "Headlamp Housing", "Logistic", "Garnish", "Montage"];
+
+      const EUROPEAN_LANGUAGES = [
+        { code: "bg", flag: "🇧🇬", name: "Български" },
+        { code: "cs", flag: "🇨🇿", name: "Čeština" },
+        { code: "en", flag: "🇬🇧", name: "English" },
+        { code: "de", flag: "🇩🇪", name: "Deutsch" },
+        { code: "sk", flag: "🇸🇰", name: "Slovenčina" },
+        { code: "pl", flag: "🇵🇱", name: "Polski" },
+        { code: "fr", flag: "🇫🇷", name: "Français" },
+        { code: "es", flag: "🇪🇸", name: "Español" },
+        { code: "it", flag: "🇮🇹", name: "Italiano" },
+        { code: "pt", flag: "🇵🇹", name: "Português" },
+        { code: "nl", flag: "🇳🇱", name: "Nederlands" },
+        { code: "ro", flag: "🇷🇴", name: "Română" },
+        { code: "el", flag: "🇬🇷", name: "Ελληνικά" },
+        { code: "hu", flag: "🇭🇺", name: "Magyar" },
+        { code: "sv", flag: "🇸🇪", name: "Svenska" },
+        { code: "da", flag: "🇩🇰", name: "Dansk" },
+        { code: "fi", flag: "🇫🇮", name: "Suomi" },
+        { code: "no", flag: "🇳🇴", name: "Norsk" },
+        { code: "hr", flag: "🇭🇷", name: "Hrvatski" },
+        { code: "sr", flag: "🇷🇸", name: "Srpski" },
+        { code: "sl", flag: "🇸🇮", name: "Slovenščina" },
+        { code: "uk", flag: "🇺🇦", name: "Українська" },
+        { code: "lt", flag: "🇱🇹", name: "Lietuvių" },
+        { code: "lv", flag: "🇱🇻", name: "Latviešu" },
+        { code: "et", flag: "🇪🇪", name: "Eesti" }
+      ];
+
+      // Base internal currency is EUR (1.0), supporting all major European currencies without BGN
+      const EUROPEAN_CURRENCIES = [
+        { code: "EUR", symbol: "€", rateFromEur: 1 },
+        { code: "CZK", symbol: "Kč", rateFromEur: 25.20 },
+        { code: "PLN", symbol: "zł", rateFromEur: 4.30 },
+        { code: "HUF", symbol: "Ft", rateFromEur: 395.0 },
+        { code: "RON", symbol: "lei", rateFromEur: 4.97 },
+        { code: "GBP", symbol: "£", rateFromEur: 0.85 },
+        { code: "CHF", symbol: "CHF", rateFromEur: 0.94 },
+        { code: "SEK", symbol: "kr", rateFromEur: 11.40 },
+        { code: "DKK", symbol: "kr", rateFromEur: 7.46 },
+        { code: "NOK", symbol: "kr", rateFromEur: 11.60 },
+        { code: "RSD", symbol: "din", rateFromEur: 117.0 },
+        { code: "UAH", symbol: "₴", rateFromEur: 44.50 }
+      ];
+
+      const EU_MIN_WAGES = {
+        "2024": [
+          { country: "🇱🇺 Люксембург", grossEur: 2571, netEur: 2140 },
+          { country: "🇮🇪 Ирландия", grossEur: 2146, netEur: 1910 },
+          { country: "🇳🇱 Нидерландия", grossEur: 2134, netEur: 1895 },
+          { country: "🇩🇪 Германия", grossEur: 2054, netEur: 1620 },
+          { country: "🇧🇪 Белгия", grossEur: 2070, netEur: 1790 },
+          { country: "🇫🇷 Франция", grossEur: 1767, netEur: 1398 },
+          { country: "🇪🇸 Испания", grossEur: 1323, netEur: 1180 },
+          { country: "🇵🇱 Полша", grossEur: 998, netEur: 760 },
+          { country: "🇨🇿 Чехия", grossEur: 755, netEur: 645 },
+          { country: "🇸🇰 Словакия", grossEur: 750, netEur: 615 },
+          { country: "🇭🇷 Хърватия", grossEur: 840, netEur: 677 },
+          { country: "🇬🇷 Гърция", grossEur: 968, netEur: 815 },
+          { country: "🇵🇹 Португалия", grossEur: 957, netEur: 850 },
+          { country: "🇷🇴 Румъния", grossEur: 743, netEur: 475 },
+          { country: "🇭🇺 Унгария", grossEur: 675, netEur: 450 },
+          { country: "🇧🇬 България (EUR)", grossEur: 477, netEur: 370 }
+        ],
+        "2025": [
+          { country: "🇱🇺 Люксембург", grossEur: 2638, netEur: 2195 },
+          { country: "🇮🇪 Ирландия", grossEur: 2282, netEur: 2015 },
+          { country: "🇳🇱 Нидерландия", grossEur: 2193, netEur: 1945 },
+          { country: "🇩🇪 Германия", grossEur: 2161, netEur: 1695 },
+          { country: "🇧🇪 Белгия", grossEur: 2070, netEur: 1795 },
+          { country: "🇫🇷 Франция", grossEur: 1802, netEur: 1426 },
+          { country: "🇪🇸 Испания", grossEur: 1381, netEur: 1225 },
+          { country: "🇵🇱 Полша", grossEur: 1091, netEur: 825 },
+          { country: "🇨🇿 Чехия", grossEur: 826, netEur: 705 },
+          { country: "🇸🇰 Словакия", grossEur: 816, netEur: 665 },
+          { country: "🇭🇷 Хърватия", grossEur: 970, netEur: 765 },
+          { country: "🇬🇷 Гърция", grossEur: 1027, netEur: 860 },
+          { country: "🇵🇹 Португалия", grossEur: 1015, netEur: 900 },
+          { country: "🇷🇴 Румъния", grossEur: 814, netEur: 515 },
+          { country: "🇭🇺 Унгария", grossEur: 707, netEur: 470 },
+          { country: "🇧🇬 България (EUR)", grossEur: 551, netEur: 427 }
+        ],
+        "2026": [
+          { country: "🇱🇺 Люксембург", grossEur: 2704, netEur: 2250 },
+          { country: "🇮🇪 Ирландия", grossEur: 2390, netEur: 2105 },
+          { country: "🇳🇱 Нидерландия", grossEur: 2265, netEur: 2005 },
+          { country: "🇩🇪 Германия", grossEur: 2222, netEur: 1745 },
+          { country: "🇧🇪 Белгия", grossEur: 2112, netEur: 1830 },
+          { country: "🇫🇷 Франция", grossEur: 1835, netEur: 1450 },
+          { country: "🇪🇸 Испания", grossEur: 1420, netEur: 1255 },
+          { country: "🇵🇱 Полша", grossEur: 1130, netEur: 855 },
+          { country: "🇨🇿 Чехия", grossEur: 890, netEur: 758 },
+          { country: "🇸🇰 Словакия", grossEur: 915, netEur: 740 },
+          { country: "🇭🇷 Хърватия", grossEur: 1050, netEur: 825 },
+          { country: "🇬🇷 Гърция", grossEur: 1075, netEur: 895 },
+          { country: "🇵🇹 Португалия", grossEur: 1070, netEur: 945 },
+          { country: "🇷🇴 Румъния", grossEur: 865, netEur: 545 },
+          { country: "🇭🇺 Унгария", grossEur: 765, netEur: 508 },
+          { country: "🇧🇬 България (EUR)", grossEur: 620, netEur: 481 }
+        ]
+      };
+
+      const I18N = {
+        bg: { tabShifts: "Смени", tabMoney: "Движения", tabExpenses: "Разходи", tabShop: "Пазар", tabEuWages: "МРЗ Европа", tabCalc: "Калкулатор", tabForecast: "Прогнози", tabGoals: "Цели", tabPricing: "Покупка PRO", tabContact: "Контакти" },
+        cs: { tabShifts: "Směny", tabMoney: "Pohyby", tabExpenses: "Výdaje", tabShop: "Nákup", tabEuWages: "Min. mzdy EU", tabCalc: "Kalkulačka", tabForecast: "Prognózy", tabGoals: "Cíle", tabPricing: "Koupit PRO", tabContact: "Kontakty" },
+        en: { tabShifts: "Shifts", tabMoney: "Movements", tabExpenses: "Expenses", tabShop: "Market", tabEuWages: "EU Min Wages", tabCalc: "Calculator", tabForecast: "Forecasts", tabGoals: "Goals", tabPricing: "Buy PRO", tabContact: "Contacts" },
+        de: { tabShifts: "Schichten", tabMoney: "Umsätze", tabExpenses: "Ausgaben", tabShop: "Markt", tabEuWages: "EU-Mindestlohn", tabCalc: "Rechner", tabForecast: "Prognosen", tabGoals: "Ziele", tabPricing: "PRO Kaufen", tabContact: "Kontakte" }
+      };
+
+      // OFFLINE CRYPTOGRAPHIC LICENSE KEY VALIDATOR
+      // Key format: SN-EU-XXXX-YYYY where YYYY = checksum of XXXX with secret salt "SHIFTNOVA2026"
+      function computeLicenseChecksum(seed) {
+        const clean = String(seed || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+        const str = "SHIFTNOVA2026:" + clean;
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(36).toUpperCase().padStart(6, "0").slice(0, 6);
+      }
+
+      function verifyOfflineLicenseKey(key) {
+        const raw = String(key || "").trim().toUpperCase();
+        const parts = raw.split("-");
+        if (parts.length !== 4 || parts[0] !== "SN" || parts[1] !== "EU") return false;
+        const seed = parts[2];
+        const sig = parts[3];
+        if (seed.length < 4 || sig.length !== 6) return false;
+        return computeLicenseChecksum(seed) === sig;
+      }
+
+      function isProUnlocked() {
+        const savedKey = localStorage.getItem(RETAIL_LICENSE_KEY);
+        return verifyOfflineLicenseKey(savedKey);
+      }
+
+      function getTrialDaysRemaining() {
+        let start = Number(localStorage.getItem(RETAIL_TRIAL_START_KEY));
+        if (!start) {
+          start = Date.now();
+          localStorage.setItem(RETAIL_TRIAL_START_KEY, String(start));
+        }
+        const elapsedDays = (Date.now() - start) / 86400000;
+        return Math.max(0, Math.ceil(7 - elapsedDays));
+      }
+
+      // INDEXEDDB FOR RECEIPT PHOTOS & PDFs
+      function openReceiptsDb() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE, { keyPath: "id" });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveReceiptBlob(id, dataUrl, fileName, mimeType) {
+        const db = await openReceiptsDb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put({ id, dataUrl, fileName, mimeType });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function getReceiptBlob(id) {
+        const db = await openReceiptsDb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const req = tx.objectStore(IDB_STORE).get(id);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function deleteReceiptBlob(id) {
+        const db = await openReceiptsDb();
+        return new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).delete(id);
+          tx.oncomplete = () => resolve();
+        });
+      }
+
+      function createDefaultState() {
+        return {
+          lang: "bg",
+          currency: "EUR",
+          activeTab: "shifts",
+          selectedYear: new Date().getFullYear(),
+          selectedMonth: String(new Date().getMonth() + 1).padStart(2, "0"),
+          carExtraEnabled: false,
+          rentDeductEnabled: false,
+          rentAmountEur: 0,
+          fcStartDate: new Date().toISOString().slice(0, 10),
+          fcRolloverMode: "auto",
+          fcManualCarryEur: 0,
+          euWageCurr: "EUR",
+          weekConfigs: {},
+          profile: {
+            name: "Потребител",
+            workplace: "Завод / Фирма",
+            hours: 8,
+            rateEur: 8.5,
+            carBonusEur: 0,
+            dept: "Logistic"
+          },
+          shifts: {},
+          transactions: [],
+          expenses: [],
+          shopList: [],
+          customProducts: {},
+          activeCategoryIdx: 0,
+          goals: [],
+          aiRules: []
+        };
+      }
+
+      let state = createDefaultState();
+      try {
+        const raw = localStorage.getItem(RETAIL_STATE_KEY);
+        if (raw) state = Object.assign(createDefaultState(), JSON.parse(raw));
+      } catch (e) {}
+
+      let pendingReceiptData = null;
+      let deferredInstallPrompt = null;
+      let continuousVoiceActive = false;
+      let activeRecognition = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(RETAIL_STATE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toastBox");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(window._tTimer);
+        window._tTimer = setTimeout(() => el.classList.remove("show"), 2400);
+      }
+
+      function escapeHtml(s) {
+        return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      }
+
+      function getCurrencyObj() {
+        return EUROPEAN_CURRENCIES.find(c => c.code === state.currency) || EUROPEAN_CURRENCIES[0];
+      }
+
+      function formatMoney(amountInEur) {
+        const cur = getCurrencyObj();
+        const val = (Number(amountInEur) || 0) * cur.rateFromEur;
+        if (cur.code === "CZK" || cur.code === "HUF" || cur.code === "RSD") {
+          return `${Math.round(val).toLocaleString("bg-BG")} ${cur.symbol}`;
+        }
+        return `${val.toFixed(2)} ${cur.symbol}`;
+      }
+
+      function toBaseEur(enteredAmount) {
+        const cur = getCurrencyObj();
+        return (Number(enteredAmount) || 0) / cur.rateFromEur;
+      }
+
+      // PWA Install
+      window.addEventListener("beforeinstallprompt", e => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        document.getElementById("btnInstallPwa").classList.remove("hidden");
+      });
+      document.getElementById("btnInstallPwa").addEventListener("click", async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        document.getElementById("btnInstallPwa").classList.add("hidden");
+      });
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+      }
+
+      // LICENSE & FEATURE GATING
+      function updateLicenseUi() {
+        const unlocked = isProUnlocked();
+        const daysLeft = getTrialDaysRemaining();
+        const badge = document.getElementById("licenseStatusBadge");
+        const actBtn = document.getElementById("btnOpenLicenseModal");
+
+        if (unlocked) {
+          badge.style.color = "var(--green)";
+          badge.textContent = "✅ PRO ЛИЦЕНЗ АКТИВИРАН (Пълен достъп)";
+          actBtn.classList.add("hidden");
+        } else {
+          badge.style.color = daysLeft > 0 ? "var(--primary)" : "var(--red)";
+          badge.textContent = daysLeft > 0
+            ? `⏳ Безплатен тест: остават ${daysLeft} дни`
+            : "⌛ Тестовият период изтече • Активирай PRO";
+          actBtn.classList.remove("hidden");
+        }
+
+        document.getElementById("trialReceiptsNotice").classList.toggle("hidden", unlocked);
+        document.getElementById("receiptUploadFormWrap").classList.toggle("hidden", !unlocked);
+        document.getElementById("trialForecastNotice").classList.toggle("hidden", unlocked);
+        document.getElementById("forecastMainWrap").classList.toggle("hidden", !unlocked);
+      }
+
+      function handleActivateLicense(rawKey) {
+        if (verifyOfflineLicenseKey(rawKey)) {
+          localStorage.setItem(RETAIL_LICENSE_KEY, rawKey.trim().toUpperCase());
+          updateLicenseUi();
+          renderAll();
+          document.getElementById("licenseModal").classList.remove("open");
+          showToast("🎉 PRO Лицензът е активиран успешно!");
+        } else {
+          showToast("❌ Невалиден лицензен ключ. Провери символите.");
+        }
+      }
+
+      document.getElementById("btnOpenLicenseModal").addEventListener("click", () => document.getElementById("licenseModal").classList.add("open"));
+      document.getElementById("btnCloseLicenseModal").addEventListener("click", () => document.getElementById("licenseModal").classList.remove("open"));
+      document.getElementById("btnActivateKeyModal").addEventListener("click", () => handleActivateLicense(document.getElementById("licenseKeyInputModal").value));
+      document.getElementById("btnActivateKeyMain").addEventListener("click", () => handleActivateLicense(document.getElementById("licenseKeyInputMain").value));
+
+      // JSON BACKUP & RESTORE
+      document.getElementById("btnOpenBackupModal").addEventListener("click", () => document.getElementById("backupModal").classList.add("open"));
+      document.getElementById("btnCloseBackupModal").addEventListener("click", () => document.getElementById("backupModal").classList.remove("open"));
+      document.getElementById("btnExportJsonBackup").addEventListener("click", () => {
+        const payload = {
+          app: "ShiftNova-AI-Europe-Retail",
+          exportedAt: new Date().toISOString(),
+          license: localStorage.getItem(RETAIL_LICENSE_KEY) || "",
+          state
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `ShiftNova-Backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        showToast("💾 Резервното копие е изтеглено!");
+      });
+
+      document.getElementById("importJsonFileInput").addEventListener("change", e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || "{}"));
+            if (parsed.state) {
+              state = Object.assign(createDefaultState(), parsed.state);
+              saveState();
+              if (parsed.license && verifyOfflineLicenseKey(parsed.license)) {
+                localStorage.setItem(RETAIL_LICENSE_KEY, parsed.license);
+              }
+              updateLicenseUi();
+              populateSelectors();
+              renderAll();
+              document.getElementById("backupModal").classList.remove("open");
+              showToast("✅ Данните са възстановени успешно!");
+            }
+          } catch (err) {
+            showToast("⚠️ Невалиден файл за възстановяване.");
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // SELECTORS & I18N
+      function populateSelectors() {
+        document.getElementById("langSelect").innerHTML = EUROPEAN_LANGUAGES.map(l =>
+          `<option value="${l.code}" ${l.code === state.lang ? "selected" : ""}>${l.flag} ${l.name}</option>`
+        ).join("");
+        document.getElementById("currSelect").innerHTML = EUROPEAN_CURRENCIES.map(c =>
+          `<option value="${c.code}" ${c.code === state.currency ? "selected" : ""}>${c.code} (${c.symbol})</option>`
+        ).join("");
+        let yHtml = "";
+        for (let y = 2024; y <= 2035; y++) yHtml += `<option value="${y}">${y} г.</option>`;
+        document.getElementById("shiftYearSelect").innerHTML = yHtml;
+        document.getElementById("shiftYearSelect").value = String(state.selectedYear);
+        document.getElementById("shiftMonthSelect").value = String(state.selectedMonth).padStart(2, "0");
+      }
+
+      function applyLanguage() {
+        const dict = I18N[state.lang] || I18N.bg;
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const k = el.getAttribute("data-i18n");
+          if (dict[k]) el.textContent = dict[k];
+        });
+      }
+
+      document.getElementById("langSelect").addEventListener("change", e => { state.lang = e.target.value; saveState(); applyLanguage(); });
+      document.getElementById("currSelect").addEventListener("change", e => { state.currency = e.target.value; saveState(); renderAll(); });
+
+      // TABS
+      document.getElementById("navTabs").addEventListener("click", e => {
+        const b = e.target.closest(".nav-tab");
+        if (!b) return;
+        const tab = b.dataset.tab;
+        state.activeTab = tab;
+        saveState();
+        document.querySelectorAll(".nav-tab").forEach(x => x.classList.toggle("active", x.dataset.tab === tab));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + tab));
+        if (tab === "forecast") renderForecast();
+        if (tab === "euwages") renderEuWages();
+      });
+
+      // PROFILE & SHIFTS
+      function renderProfileInputs() {
+        const p = state.profile;
+        const cur = getCurrencyObj();
+        document.getElementById("inpPersonName").value = p.name;
+        document.getElementById("inpPersonWorkplace").value = p.workplace;
+        document.getElementById("inpPersonDept").value = DEPARTMENTS.includes(p.dept) ? p.dept : DEPARTMENTS[0];
+        document.getElementById("inpPersonRate").value = (p.rateEur * cur.rateFromEur).toFixed(2);
+        document.getElementById("inpPersonHours").value = p.hours;
+        document.getElementById("inpPersonCarBonus").value = Math.round(p.carBonusEur * cur.rateFromEur);
+      }
+
+      document.getElementById("btnSavePerson").addEventListener("click", () => {
+        state.profile = {
+          name: document.getElementById("inpPersonName").value.trim() || "Потребител",
+          workplace: document.getElementById("inpPersonWorkplace").value.trim() || "Фирма",
+          dept: document.getElementById("inpPersonDept").value,
+          rateEur: toBaseEur(document.getElementById("inpPersonRate").value) || 8.5,
+          hours: parseFloat(document.getElementById("inpPersonHours").value) || 8,
+          carBonusEur: toBaseEur(document.getElementById("inpPersonCarBonus").value) || 0
+        };
+        saveState();
+        renderAll();
+        showToast("💾 Настройките са запазени!");
+      });
+
+      document.getElementById("shiftYearSelect").addEventListener("change", e => { state.selectedYear = Number(e.target.value); saveState(); renderAll(); });
+      document.getElementById("shiftMonthSelect").addEventListener("change", e => { state.selectedMonth = e.target.value; saveState(); renderAll(); });
+      document.getElementById("chkCarExtraMonth").addEventListener("change", e => { state.carExtraEnabled = e.target.checked; saveState(); renderAll(); });
+      document.getElementById("chkRentDeductMonth").addEventListener("change", e => { state.rentDeductEnabled = e.target.checked; saveState(); renderAll(); });
+      document.getElementById("inpRentAmountMonth").addEventListener("change", e => { state.rentAmountEur = toBaseEur(e.target.value); saveState(); renderAll(); });
+
+      function getWeekConfig(ymStr, wIdx) {
+        const k = `${ymStr}|w${wIdx}`;
+        const ex = state.weekConfigs[k] || {};
+        return {
+          shift: ex.shift || "1",
+          dept: DEPARTMENTS.includes(ex.dept) ? ex.dept : state.profile.dept,
+          advTaken: !!ex.advTaken,
+          advAmountEur: ex.advAmountEur !== undefined ? Number(ex.advAmountEur) : 50
+        };
+      }
+
+      function computeMonthWork(y, m) {
+        const ymStr = `${y}-${String(m).padStart(2, "0")}`;
+        const daysInMonth = new Date(y, m, 0).getDate();
+        const weeks = [];
+        let cur = [], workedDays = 0, hrsTotal = 0, workPayEur = 0;
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dt = new Date(y, m - 1, d);
+          const dow = dt.getDay();
+          const isWk = dow >= 1 && dow <= 5;
+          const dateStr = `${ymStr}-${String(d).padStart(2, "0")}`;
+          const rec = state.shifts[dateStr];
+          if (rec && rec.status === "ok") {
+            workedDays++;
+            const h = Number(rec.hours || state.profile.hours);
+            hrsTotal += h;
+            workPayEur += h * Number(state.profile.rateEur);
+          }
+          cur.push({ d, dow, isWk, dateStr, rec });
+          if (dow === 0 || d === daysInMonth) {
+            weeks.push(cur);
+            cur = [];
+          }
+        }
+
+        let advancesEur = 0;
+        weeks.forEach((_, wIdx) => {
+          const wc = getWeekConfig(ymStr, wIdx);
+          if (wc.advTaken) advancesEur += Number(wc.advAmountEur || 0);
+        });
+
+        const carExtraEur = state.carExtraEnabled ? Number(state.profile.carBonusEur || 0) : 0;
+        const rentDeductEur = state.rentDeductEnabled ? Number(state.rentAmountEur || 0) : 0;
+        const netSalaryEur = workPayEur + carExtraEur - advancesEur - rentDeductEur;
+
+        return { ymStr, weeks, workedDays, hrsTotal, workPayEur, carExtraEur, advancesEur, rentDeductEur, netSalaryEur };
+      }
+
+      function renderWeeklyShifts() {
+        const y = Number(state.selectedYear);
+        const m = Number(state.selectedMonth);
+        const dayNames = ["Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+        const met = computeMonthWork(y, m);
+        const cur = getCurrencyObj();
+
+        document.getElementById("chkCarExtraMonth").checked = !!state.carExtraEnabled;
+        document.getElementById("lblCarBonusVal").textContent = formatMoney(state.profile.carBonusEur);
+        document.getElementById("chkRentDeductMonth").checked = !!state.rentDeductEnabled;
+        document.getElementById("inpRentAmountMonth").value = Math.round(state.rentAmountEur * cur.rateFromEur);
+
+        document.getElementById("shiftKpiGrid").innerHTML = `
+          <div class="kpi-box"><div class="kpi-lbl">✅ Отработени</div><div class="kpi-val" style="color:var(--green);">${met.workedDays} дни (${met.hrsTotal.toFixed(1)} ч)</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">💵 Петъчни аванси</div><div class="kpi-val" style="color:var(--amber);">-${formatMoney(met.advancesEur)}</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">💰 Чиста заплата</div><div class="kpi-val" style="color:var(--primary);">${formatMoney(met.netSalaryEur)}</div></div>
+        `;
+
+        document.getElementById("weeklyShiftsContainer").innerHTML = met.weeks.map((wk, wIdx) => {
+          const wcfg = getWeekConfig(met.ymStr, wIdx);
+          const dispAdv = Math.round(wcfg.advAmountEur * cur.rateFromEur);
+          return `<div class="week-block">
+            <div class="week-header">
+              <div class="week-title">📆 Седмица ${wIdx + 1} (${wk[0].d} – ${wk[wk.length - 1].d}.${String(m).padStart(2, "0")})</div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" data-fill-wk="${wIdx}">⚡ Автоматично попълване</button>
+                <button type="button" class="btn btn-sm" data-clr-wk="${wIdx}">Изчисти</button>
+              </div>
+            </div>
+            <div class="grid-2" style="margin-bottom:6px;">
+              <div class="field">
+                <label>🔄 Смяна за седмицата</label>
+                <select data-wk-shift-sel="${wIdx}">
+                  <option value="1" ${wcfg.shift === "1" ? "selected" : ""}>1-ва Първа ☀️</option>
+                  <option value="2" ${wcfg.shift === "2" ? "selected" : ""}>2-ра Втора 🌆</option>
+                  <option value="3" ${wcfg.shift === "3" ? "selected" : ""}>3-та Нощна 🌙</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>🏭 Отдел за седмицата</label>
+                <select data-wk-dept-sel="${wIdx}">
+                  ${DEPARTMENTS.map(d => `<option value="${d}" ${d === wcfg.dept ? "selected" : ""}>${d}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+            <div class="advance-pill ${wcfg.advTaken ? "taken" : ""}" data-adv-toggle="${wIdx}">
+              <span style="font-size:12px;font-weight:800;">${wcfg.advTaken ? "☑️" : "⬜"} Петъчен аванс (Седмица ${wIdx + 1})</span>
+              <div>
+                <input type="number" data-adv-amt="${wIdx}" value="${dispAdv}" step="10" style="width:85px;padding:4px 7px;border:1px solid var(--border);border-radius:8px;font-weight:800;text-align:right;" /> ${cur.symbol}
+              </div>
+            </div>
+            <div style="margin-top:8px;">
+              ${wk.map(it => {
+                const isOk = it.rec && it.rec.status === "ok";
+                const isOff = it.rec && it.rec.status === "off";
+                const cls = isOk ? "status-ok" : (isOff ? "status-off" : (it.isWk ? "" : "weekend"));
+                const badge = isOk ? "ОК" : (isOff ? "Неработен" : "Свободен");
+                const dept = it.rec ? (it.rec.dept || wcfg.dept) : wcfg.dept;
+                const h = it.rec ? (it.rec.hours || state.profile.hours) : state.profile.hours;
+                return `<div class="day-row-card ${cls}" data-day="${it.dateStr}" data-widx="${wIdx}">
+                  <div>
+                    <div style="font-size:12.5px;font-weight:800;">${it.d}.${String(m).padStart(2, "0")} (${dayNames[it.dow]}) • <b>${escapeHtml(dept)}</b></div>
+                    <div style="font-size:11px;color:var(--muted);">${h}ч ${isOk ? "• +" + formatMoney(h * state.profile.rateEur) : ""}</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <span class="day-badge">${badge}</span>
+                    <button type="button" class="btn btn-sm" data-ed-day="${it.dateStr}">✏️</button>
+                  </div>
+                </div>`;
+              }).join("")}
+            </div>
+          </div>`;
+        }).join("");
+
+        document.getElementById("monthClosingCard").innerHTML = `
+          <div style="font-weight:900;color:var(--primary);margin-bottom:4px;">📊 Обобщение за ${String(m).padStart(2, "0")}.${y}</div>
+          <div style="font-size:12.5px;">Заработка: <b>${formatMoney(met.workPayEur)}</b> • Бонус: <b>+${formatMoney(met.carExtraEur)}</b> • Аванси: <b>-${formatMoney(met.advancesEur)}</b> • Наем: <b>-${formatMoney(met.rentDeductEur)}</b> → Чисто: <b style="color:var(--green);">${formatMoney(met.netSalaryEur)}</b></div>
+        `;
+        window._wks = met.weeks;
+      }
+
+      document.getElementById("weeklyShiftsContainer").addEventListener("change", e => {
+        const ymStr = `${state.selectedYear}-${String(state.selectedMonth).padStart(2, "0")}`;
+        const sSel = e.target.closest("[data-wk-shift-sel]");
+        if (sSel) {
+          const wIdx = Number(sSel.dataset.wkShiftSel), k = `${ymStr}|w${wIdx}`, cur = getWeekConfig(ymStr, wIdx);
+          cur.shift = sSel.value; state.weekConfigs[k] = cur;
+          (window._wks[wIdx] || []).forEach(it => { if (state.shifts[it.dateStr]) state.shifts[it.dateStr].shift = cur.shift; });
+          saveState(); renderAll(); return;
+        }
+        const dSel = e.target.closest("[data-wk-dept-sel]");
+        if (dSel) {
+          const wIdx = Number(dSel.dataset.wkDeptSel), k = `${ymStr}|w${wIdx}`, cur = getWeekConfig(ymStr, wIdx);
+          cur.dept = dSel.value; state.weekConfigs[k] = cur;
+          (window._wks[wIdx] || []).forEach(it => { if (state.shifts[it.dateStr]) state.shifts[it.dateStr].dept = cur.dept; });
+          saveState(); renderAll(); return;
+        }
+        const aInp = e.target.closest("[data-adv-amt]");
+        if (aInp) {
+          const wIdx = Number(aInp.dataset.advAmt), k = `${ymStr}|w${wIdx}`, cur = getWeekConfig(ymStr, wIdx);
+          cur.advAmountEur = toBaseEur(aInp.value) || 0; state.weekConfigs[k] = cur;
+          saveState(); renderAll();
+        }
+      });
+
+      document.getElementById("weeklyShiftsContainer").addEventListener("click", e => {
+        if (e.target.closest("[data-adv-amt]") || e.target.closest("[data-wk-dept-sel]") || e.target.closest("[data-wk-shift-sel]")) return;
+        const ymStr = `${state.selectedYear}-${String(state.selectedMonth).padStart(2, "0")}`;
+        const advBox = e.target.closest("[data-adv-toggle]");
+        if (advBox) {
+          const wIdx = Number(advBox.dataset.advToggle), k = `${ymStr}|w${wIdx}`, cur = getWeekConfig(ymStr, wIdx);
+          cur.advTaken = !cur.advTaken; state.weekConfigs[k] = cur;
+          saveState(); renderAll(); return;
+        }
+        const fw = e.target.closest("[data-fill-wk]");
+        if (fw) {
+          const idx = Number(fw.dataset.fillWk), wcfg = getWeekConfig(ymStr, idx);
+          (window._wks[idx] || []).forEach(it => {
+            if (it.isWk) state.shifts[it.dateStr] = { status: "ok", shift: wcfg.shift, dept: wcfg.dept, hours: state.profile.hours };
+          });
+          saveState(); renderAll(); return;
+        }
+        const cw = e.target.closest("[data-clr-wk]");
+        if (cw) {
+          const idx = Number(cw.dataset.clrWk);
+          (window._wks[idx] || []).forEach(it => delete state.shifts[it.dateStr]);
+          saveState(); renderAll(); return;
+        }
+        const ed = e.target.closest("[data-ed-day]");
+        if (ed) {
+          e.stopPropagation();
+          const ds = ed.dataset.edDay, rec = state.shifts[ds] || {};
+          document.getElementById("editDayKey").value = ds;
+          document.getElementById("editDayTitle").textContent = `📅 ${ds}`;
+          document.getElementById("editDayStatus").value = rec.status || "ok";
+          document.getElementById("editDayShift").value = rec.shift || "1";
+          document.getElementById("editDayHours").value = rec.hours || state.profile.hours;
+          document.getElementById("editDayDeptSelect").innerHTML = DEPARTMENTS.map(d =>
+            `<option value="${d}" ${d === (rec.dept || state.profile.dept) ? "selected" : ""}>${d}</option>`
+          ).join("");
+          document.getElementById("editDayModal").classList.add("open");
+          return;
+        }
+        const rowCard = e.target.closest("[data-day]");
+        if (rowCard) {
+          const ds = rowCard.dataset.day, wIdx = Number(rowCard.dataset.widx);
+          const wcfg = getWeekConfig(ymStr, wIdx), prev = state.shifts[ds] || {};
+          const nextStatus = prev.status === "ok" ? "off" : "ok";
+          state.shifts[ds] = { status: nextStatus, shift: wcfg.shift, dept: prev.dept || wcfg.dept, hours: prev.hours || state.profile.hours };
+          saveState(); renderAll();
+        }
+      });
+
+      document.getElementById("btnCloseEditDay").addEventListener("click", () => document.getElementById("editDayModal").classList.remove("open"));
+      document.getElementById("btnSaveDayShift").addEventListener("click", () => {
+        const ds = document.getElementById("editDayKey").value;
+        state.shifts[ds] = {
+          status: document.getElementById("editDayStatus").value,
+          shift: document.getElementById("editDayShift").value,
+          hours: parseFloat(document.getElementById("editDayHours").value) || 8,
+          dept: document.getElementById("editDayDeptSelect").value
+        };
+        saveState(); document.getElementById("editDayModal").classList.remove("open"); renderAll();
+      });
+      document.getElementById("btnClearDayShift").addEventListener("click", () => {
+        delete state.shifts[document.getElementById("editDayKey").value];
+        saveState(); document.getElementById("editDayModal").classList.remove("open"); renderAll();
+      });
+
+      function computeMonthFinance(year, monthStr) {
+        const y = Number(year), m = Number(monthStr);
+        const ymStr = `${y}-${String(m).padStart(2, "0")}`;
+        let prevY = y, prevM = m - 1;
+        if (prevM === 0) { prevM = 12; prevY -= 1; }
+
+        const prevMet = computeMonthWork(prevY, prevM);
+        const curMet = computeMonthWork(y, m);
+        let extraInc = 0, expenses = 0, savings = 0;
+
+        (state.transactions || []).forEach(t => {
+          const matchesMonth = (t.date || "").startsWith(ymStr) || t.recurring === "monthly";
+          if (matchesMonth) {
+            if (t.type === "income") extraInc += Number(t.amountEur || 0);
+            else if (t.type === "expense") expenses += Number(t.amountEur || 0);
+            else if (t.type === "saving") savings += Number(t.amountEur || 0);
+          }
+        });
+
+        const totalIncome = prevMet.netSalaryEur + curMet.advancesEur + extraInc;
+        const netBalance = totalIncome - expenses - savings;
+        return { ymStr, totalIncome, expenses, savings, netBalance };
+      }
+
+      // MOVEMENTS
+      document.getElementById("txDate").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("btnAddTx").addEventListener("click", () => {
+        const type = document.getElementById("txType").value;
+        const recurring = document.getElementById("txRecurring").value;
+        const rawAmt = parseFloat(document.getElementById("txAmount").value);
+        const note = document.getElementById("txNote").value.trim() || "Движение";
+        const date = document.getElementById("txDate").value || new Date().toISOString().slice(0, 10);
+        if (!rawAmt || rawAmt <= 0) return;
+
+        const amountEur = toBaseEur(rawAmt);
+        const id = "tx_" + Date.now();
+        state.transactions = [{ id, type, recurring, amountEur, note, date }, ...(state.transactions || [])];
+        if (type === "expense") {
+          state.expenses = [{ id: "exp_" + id, store: note, amountEur, date, receiptId: "" }, ...(state.expenses || [])];
+        }
+        document.getElementById("txAmount").value = "";
+        document.getElementById("txNote").value = "";
+        saveState();
+        renderAll();
+        showToast("✅ Записано!");
+      });
+
+      function renderTransactions() {
+        const mFin = computeMonthFinance(state.selectedYear, state.selectedMonth);
+        document.getElementById("moneyKpiGrid").innerHTML = `
+          <div class="kpi-box"><div class="kpi-lbl">💰 Приходи (${mFin.ymStr})</div><div class="kpi-val" style="color:var(--green);">+${formatMoney(mFin.totalIncome)}</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">💸 Разходи (${mFin.ymStr})</div><div class="kpi-val" style="color:var(--red);">-${formatMoney(mFin.expenses)}</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">🏦 Чист баланс</div><div class="kpi-val" style="color:var(--primary);">${formatMoney(mFin.netBalance)}</div></div>
+        `;
+        document.getElementById("txListContainer").innerHTML = (state.transactions || []).length ? state.transactions.map(t => `
+          <div class="list-row">
+            <div>
+              <strong>${escapeHtml(t.note)}</strong>
+              ${t.recurring === "monthly" ? `<span style="font-size:10px;padding:2px 7px;border-radius:999px;background:#f5f3ff;color:#6d28d9;margin-left:4px;">🔁 Месечен</span>` : ""}
+              <div style="font-size:11px;color:var(--muted);">${escapeHtml(t.date)}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <strong style="color:${t.type === "expense" ? "var(--red)" : "var(--green)"};">${t.type === "expense" ? "-" : "+"}${formatMoney(t.amountEur)}</strong>
+              <button type="button" class="btn btn-sm" data-edit-tx="${t.id}">✏️</button>
+              <button type="button" class="btn btn-sm btn-danger" data-del-tx="${t.id}">✕</button>
+            </div>
+          </div>
+        `).join("") : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px;">Няма записани движения.</div>`;
+      }
+
+      document.getElementById("txListContainer").addEventListener("click", e => {
+        const ed = e.target.closest("[data-edit-tx]");
+        if (ed) {
+          const item = state.transactions.find(x => x.id === ed.dataset.editTx);
+          if (!item) return;
+          const newNote = prompt("Редактирай описание:", item.note);
+          if (newNote === null) return;
+          const cur = getCurrencyObj();
+          const newAmt = prompt(`Редактирай сума (${cur.code}):`, (item.amountEur * cur.rateFromEur).toFixed(2));
+          if (newAmt !== null && !isNaN(parseFloat(newAmt))) {
+            item.note = newNote.trim() || item.note;
+            item.amountEur = toBaseEur(parseFloat(newAmt));
+            saveState();
+            renderAll();
+          }
+          return;
+        }
+        const del = e.target.closest("[data-del-tx]");
+        if (del) {
+          state.transactions = state.transactions.filter(x => x.id !== del.dataset.delTx);
+          saveState();
+          renderAll();
+        }
+      });
+
+      // EXPENSES & INDEXEDDB RECEIPTS
+      document.getElementById("expDate").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("receiptFileInput").addEventListener("change", e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          pendingReceiptData = { dataUrl: String(reader.result || ""), fileName: file.name, mimeType: file.type };
+          if (!document.getElementById("expStoreName").value) {
+            document.getElementById("expStoreName").value = file.name.replace(/\.[^.]+$/, "");
+          }
+          showToast("📎 Бележката е готова за запис в IndexedDB!");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("btnAddExpenseReceipt").addEventListener("click", async () => {
+        const store = document.getElementById("expStoreName").value.trim() || "Касова бележка";
+        const rawAmt = parseFloat(document.getElementById("expAmount").value);
+        const date = document.getElementById("expDate").value || new Date().toISOString().slice(0, 10);
+        if (!rawAmt || rawAmt <= 0) { showToast("⚠️ Въведи сума!"); return; }
+
+        const amountEur = toBaseEur(rawAmt);
+        const id = "exp_" + Date.now();
+        let receiptId = "";
+        if (pendingReceiptData) {
+          receiptId = "rcp_" + Date.now();
+          await saveReceiptBlob(receiptId, pendingReceiptData.dataUrl, pendingReceiptData.fileName, pendingReceiptData.mimeType);
+        }
+
+        state.expenses = [{ id, store, amountEur, date, receiptId, receiptName: pendingReceiptData?.fileName || "" }, ...(state.expenses || [])];
+        state.transactions = [{ id: "tx_" + id, type: "expense", recurring: "once", amountEur, note: "🧾 " + store, date }, ...(state.transactions || [])];
+
+        pendingReceiptData = null;
+        document.getElementById("receiptFileInput").value = "";
+        document.getElementById("expStoreName").value = "";
+        document.getElementById("expAmount").value = "";
+        saveState();
+        renderAll();
+        showToast("🧾 Разходът и бележката са записани на устройството!");
+      });
+
+      function renderExpenses() {
+        const list = state.expenses || [];
+        const tot = list.reduce((s, x) => s + (Number(x.amountEur) || 0), 0);
+        document.getElementById("expensesTotalBadge").textContent = `Общо: -${formatMoney(tot)}`;
+
+        document.getElementById("expensesListContainer").innerHTML = list.length ? list.map(ex => `
+          <div class="list-row">
+            <div>
+              <strong>🧾 ${escapeHtml(ex.store)}</strong>
+              <div style="font-size:11px;color:var(--muted);">${escapeHtml(ex.date)} ${ex.receiptName ? "• 📎 " + escapeHtml(ex.receiptName) : ""}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              ${ex.receiptId ? `<button type="button" class="btn btn-sm" data-view-rcp="${ex.receiptId}" data-rcp-title="${escapeHtml(ex.store)}">👁️ Виж</button>` : ""}
+              <strong style="color:var(--red);">-${formatMoney(ex.amountEur)}</strong>
+              <button type="button" class="btn btn-sm btn-danger" data-del-exp="${ex.id}" data-del-rcp="${ex.receiptId || ""}">✕</button>
+            </div>
+          </div>
+        `).join("") : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px;">Няма записани разходи.</div>`;
+      }
+
+      document.getElementById("expensesListContainer").addEventListener("click", async e => {
+        const viewBtn = e.target.closest("[data-view-rcp]");
+        if (viewBtn) {
+          const blobRec = await getReceiptBlob(viewBtn.dataset.viewRcp);
+          if (!blobRec) { showToast("⚠️ Файлът не е намерен."); return; }
+          document.getElementById("receiptViewerTitle").textContent = "🧾 " + (viewBtn.dataset.rcpTitle || "Бележка");
+          const body = document.getElementById("receiptViewerBody");
+          if ((blobRec.mimeType || "").includes("pdf")) {
+            body.innerHTML = `<iframe src="${blobRec.dataUrl}" style="width:100%;height:380px;border:none;border-radius:12px;"></iframe>`;
+          } else {
+            body.innerHTML = `<img src="${blobRec.dataUrl}" style="max-width:100%;border-radius:12px;" />`;
+          }
+          document.getElementById("receiptViewerModal").classList.add("open");
+          return;
+        }
+        const delBtn = e.target.closest("[data-del-exp]");
+        if (delBtn) {
+          const id = delBtn.dataset.delExp;
+          if (delBtn.dataset.delRcp) await deleteReceiptBlob(delBtn.dataset.delRcp);
+          state.expenses = state.expenses.filter(x => x.id !== id);
+          state.transactions = state.transactions.filter(x => x.id !== "tx_" + id);
+          saveState();
+          renderAll();
+        }
+      });
+      document.getElementById("btnCloseReceiptViewer").addEventListener("click", () => document.getElementById("receiptViewerModal").classList.remove("open"));
+
+      // MARKET (8 categories x 300 products)
+      const MARKET_CATEGORIES = [
+        { id: "dairy", name: "Млечни и яйца", icon: "🥛", bases: ["Прясно мляко", "Кисело мляко", "Бяло сирене", "Кашкавал", "Яйца", "Масло", "Извара", "Сметана", "Кефир", "Моцарела", "Пармезан", "Крема сирене", "Айрян", "Топено сирене", "Маскарпоне"], variants: ["1.5%", "3.5%", "3.6%", "Био", "Домашно", "Без лактоза", "10бр", "15бр", "250г", "400г", "500г", "1кг", "Фермерско", "Козе", "Овче", "Пушено", "Зряло", "Свежо", "Леко", "Премиум"] },
+        { id: "produce", name: "Плодове и зеленчуци", icon: "🥦", bases: ["Домати", "Краставици", "Картофи", "Ябълки", "Банани", "Портокали", "Лимони", "Моркови", "Лук", "Чесън", "Чушки", "Тиквички", "Броколи", "Спанак", "Ягоди"], variants: ["1кг", "Розови", "Чери", "500г", "Млади", "Червени", "Зелени", "Жълти", "Сладки", "Едри", "Сезонни", "Био 500г", "Био 1кг", "2кг", "Връзка", "Кутия", "Градински", "Сочни", "Хрупкави", "Отбрани"] },
+        { id: "meat", name: "Месо и риба", icon: "🥩", bases: ["Пилешко филе", "Свински врат", "Телешка кайма", "Сьомга филе", "Скумрия", "Пуешко филе", "Кренвирши", "Луканка", "Шунка", "Бекон", "Пилешки бутчета", "Свински котлет", "Пъстърва", "Риба тон", "Наденица"], variants: ["500г", "1кг", "Филе", "Без кост", "Пушена", "Домашна", "Свежа", "Маринована", "300г", "Прясна", "Био", "Нарязана", "Стек", "Котлет", "400г", "800г", "Деликатесна", "Скара", "Печена", "Премиум"] },
+        { id: "bakery", name: "Хляб и тестени", icon: "🥖", bases: ["Бял хляб", "Пълнозърнест хляб", "Франзела", "Кроасан", "Баница", "Спагети", "Макарони", "Брашно", "Кори за баница", "Питка", "Тост хляб", "Кифлички", "Овесени ядки", "Мюсли", "Сухари"], variants: ["500г", "700г", "С масло", "С шоколад", "1кг", "Пълнозърнести", "Био", "Прясна", "Селски", "Със семена", "Ръжен", "400г", "800г", "Домашни", "Класик", "Хрупкави", "Без глутен", "Закуска", "Семеен", "Топъл"] },
+        { id: "drinks", name: "Напитки и кафе", icon: "☕", bases: ["Минерална вода", "Изворна вода", "Кафе на зърна", "Мляно кафе", "Капсули кафе", "Портокалов сок", "Ябълков сок", "Зелен чай", "Черен чай", "Студен чай", "Газирана вода", "Лимонада", "Енергийна напитка", "Какао", "Смути"], variants: ["1.5л", "500мл", "6×1.5л", "1кг", "250г", "100% 1л", "Без захар", "Праскова", "Лимон", "Био", "Еспресо", "Крема", "Инстантно", "20 бр", "Плодов", "Свеж", "Спорт", "Класик", "Премиум", "Семеен"] },
+        { id: "pantry", name: "Основни храни", icon: "🫙", bases: ["Олио", "Зехтин", "Ориз", "Леща", "Боб", "Захар", "Сол", "Лютеница", "Мед", "Оцет", "Кетчуп", "Майонеза", "Горчица", "Доматено пюре", "Подправки"], variants: ["1л", "500мл", "Бял 1кг", "Басмати 1кг", "500г", "Домашна", "Пчелен", "Морска", "Кафява", "Ябълков", "Класик", "Едросмляна", "Био", "Пакет 1кг", "Буркан", "Семеен", "Български", "Златен", "Натурален", "Премиум"] },
+        { id: "home", name: "Дом и почистване", icon: "🧼", bases: ["Прах за пране", "Течен перилен", "Омекотител", "Препарат съдове", "Таблетки съдомиялна", "Тоалетна хартия", "Кухненска ролка", "Торби за смет", "Препарат под", "Препарат стъкло", "Гъби", "Белина", "Освежител", "Сапун", "Фолио"], variants: ["3кг", "2.5л", "1.5л", "750мл", "40 бр", "16 ролки", "XXL", "60л", "1л", "500мл", "5 бр", "Антибакт.", "Свежест", "Океан", "Sensitive", "Color", "White", "30м", "Универсален", "Профи"] },
+        { id: "cosmetics", name: "Козметика", icon: "🧴", bases: ["Шампоан", "Душ гел", "Паста за зъби", "Четка за зъби", "Дезодорант", "Крем за ръце", "Крем за лице", "Мокри кърпички", "Пяна бръснене", "Самобръсначки", "Балсам коса", "Вода за уста", "Клечки уши", "Памучни тампони", "Слънцезащитен"], variants: ["400мл", "500мл", "100мл", "Soft", "150мл", "75мл", "50мл", "72 бр", "200мл", "4 бр", "Обем", "Мента", "200 бр", "100 бр", "SPF 50", "Алое", "Кокос", "Аргон", "Мъжки", "Дамски"] }
+      ];
+
+      const GENERATED_CATALOG = MARKET_CATEGORIES.map(cat => {
+        const items = [];
+        let idx = 1;
+        cat.bases.forEach((base, bIdx) => {
+          cat.variants.forEach((variant, vIdx) => {
+            items.push({
+              id: `${cat.id}_${idx++}`,
+              icon: cat.icon,
+              name: `${base} (${variant})`,
+              priceEur: 1.2 + ((bIdx * 0.45 + vIdx * 0.25) % 6.5)
+            });
+          });
+        });
+        return { ...cat, items };
+      });
+
+      document.getElementById("btnGenerateAiBasket").addEventListener("click", () => {
+        const box = document.getElementById("aiWeeklyBasketBox");
+        box.classList.remove("hidden");
+        box.innerHTML = `
+          <div style="font-weight:900;color:var(--primary);margin-bottom:6px;">🧠 ИИ Прогнозна хранителна кошница за 1 месец (4 седмици):</div>
+          <div style="font-size:12px;line-height:1.6;">
+            • <b>Седмица 1:</b> Пилешко филе, Яйца 15бр, Прясно мляко, Домати, Краставици, Пълнозърнест хляб (~${formatMoney(58)})<br>
+            • <b>Седмица 2:</b> Свински врат, Кашкавал, Картофи, Ориз Басмати, Ябълки, Кафе (~${formatMoney(61)})<br>
+            • <b>Седмица 3:</b> Сьомга филе, Кисело мляко, Броколи, Спагети, Зехтин (~${formatMoney(64)})<br>
+            • <b>Седмица 4:</b> Телешка кайма, Бяло сирене, Чушки, Банани, Основни запаси (~${formatMoney(59)})
+          </div>
+        `;
+      });
+
+      function renderShopping() {
+        document.getElementById("shopCategoryButtons").innerHTML = GENERATED_CATALOG.map((c, i) =>
+          `<button type="button" class="cat-btn ${state.activeCategoryIdx === i ? "active" : ""}" data-cat="${i}">
+            <span>${c.icon} ${c.name}</span>
+            <span>${c.items.length}</span>
+          </button>`
+        ).join("");
+
+        const activeCat = GENERATED_CATALOG[state.activeCategoryIdx] || GENERATED_CATALOG[0];
+        const customInCat = (state.customProducts[activeCat.id] || []).map((name, i) => ({
+          id: `cust_${i}`, icon: activeCat.icon, name, priceEur: 2.5
+        }));
+
+        const q = document.getElementById("shopSearchInput").value.trim().toLowerCase();
+        let list = q ? [] : [...customInCat, ...activeCat.items];
+        if (q) {
+          GENERATED_CATALOG.forEach(c => c.items.forEach(it => { if (it.name.toLowerCase().includes(q)) list.push(it); }));
+        }
+        document.getElementById("catCountInfo").textContent = `📦 ${activeCat.name}: ${list.length} продукта`;
+
+        document.getElementById("shopProductCatalog").innerHTML = list.slice(0, 300).map(it => `
+          <div class="prod-card">
+            <div style="font-size:22px;">${it.icon}</div>
+            <div style="font-size:11.5px;font-weight:800;">${escapeHtml(it.name)}</div>
+            <div style="font-size:11px;color:var(--primary);font-weight:800;">~${formatMoney(it.priceEur)}</div>
+            <button type="button" class="btn btn-primary btn-sm" data-add-basket="${escapeHtml(it.name)}" data-icon="${it.icon}" data-price="${it.priceEur}">+ В списъка</button>
+          </div>
+        `).join("");
+
+        document.getElementById("activeShopListContainer").innerHTML = (state.shopList || []).length ? state.shopList.map((it, idx) => `
+          <div class="list-row" style="${it.bought ? "opacity:0.6;background:#ecfdf5;" : ""}">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:800;font-size:12.5px;">
+              <input type="checkbox" data-toggle-bought="${idx}" ${it.bought ? "checked" : ""} />
+              <span style="${it.bought ? "text-decoration:line-through;" : ""}">${it.icon || "🛒"} ${escapeHtml(it.name)} (~${formatMoney(it.estPriceEur)})</span>
+            </label>
+            <button type="button" class="btn btn-sm btn-danger" data-del-shop="${idx}">✕</button>
+          </div>
+        `).join("") : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px;">Списъкът за пазаруване е празен.</div>`;
+      }
+
+      document.getElementById("shopCategoryButtons").addEventListener("click", e => {
+        const b = e.target.closest("[data-cat]");
+        if (b) { state.activeCategoryIdx = Number(b.dataset.cat); renderShopping(); }
+      });
+      document.getElementById("shopSearchInput").addEventListener("input", renderShopping);
+      document.getElementById("btnAddCustomProd").addEventListener("click", () => {
+        const v = document.getElementById("customProdInput").value.trim();
+        if (!v) return;
+        const cat = GENERATED_CATALOG[state.activeCategoryIdx];
+        if (!state.customProducts[cat.id]) state.customProducts[cat.id] = [];
+        state.customProducts[cat.id].unshift(v);
+        document.getElementById("customProdInput").value = "";
+        saveState(); renderShopping();
+      });
+      document.getElementById("shopProductCatalog").addEventListener("click", e => {
+        const b = e.target.closest("[data-add-basket]");
+        if (!b) return;
+        state.shopList = [{ name: b.dataset.addBasket, icon: b.dataset.icon, estPriceEur: Number(b.dataset.price || 2), bought: false }, ...(state.shopList || [])];
+        saveState(); renderShopping();
+        showToast("🛒 Добавено в списъка!");
+      });
+      document.getElementById("activeShopListContainer").addEventListener("change", e => {
+        const chk = e.target.closest("[data-toggle-bought]");
+        if (chk) { state.shopList[Number(chk.dataset.toggleBought)].bought = chk.checked; saveState(); renderShopping(); }
+      });
+      document.getElementById("activeShopListContainer").addEventListener("click", e => {
+        const del = e.target.closest("[data-del-shop]");
+        if (del) { state.shopList.splice(Number(del.dataset.delShop), 1); saveState(); renderShopping(); }
+      });
+
+      // EU WAGES
+      document.getElementById("euWageYearSelect").addEventListener("change", renderEuWages);
+      document.getElementById("btnToggleEuWageCurr").addEventListener("click", () => {
+        state.euWageCurr = state.euWageCurr === "EUR" ? "CZK" : "EUR";
+        document.getElementById("btnToggleEuWageCurr").textContent = state.euWageCurr === "EUR" ? "Валута: EUR (€)" : "Валута: CZK (Kč)";
+        renderEuWages();
+      });
+
+      function renderEuWages() {
+        const yr = document.getElementById("euWageYearSelect").value || "2026";
+        const rows = EU_MIN_WAGES[yr] || EU_MIN_WAGES["2026"];
+        const isCzk = state.euWageCurr === "CZK";
+        const mult = isCzk ? 25.20 : 1;
+        const sym = isCzk ? "Kč" : "€";
+
+        document.getElementById("euWagesTableBody").innerHTML = rows.map(r => {
+          const g = Math.round(r.grossEur * mult);
+          const n = Math.round(r.netEur * mult);
+          const hr = ((r.netEur * mult) / 168).toFixed(2);
+          return `<tr>
+            <td>${r.country}</td>
+            <td><b>${g.toLocaleString("bg-BG")} ${sym}</b></td>
+            <td style="color:var(--green);font-weight:900;">${n.toLocaleString("bg-BG")} ${sym}</td>
+            <td style="color:var(--primary);">${hr} ${sym}/ч</td>
+          </tr>`;
+        }).join("");
+      }
+
+      // CALCULATOR
+      (function wireSingleCalculator() {
+        let expr = "";
+        const disp = document.getElementById("handheldCalcDisplay");
+        document.getElementById("handheldCalcKeys").addEventListener("click", e => {
+          const btn = e.target.closest("[data-ck]");
+          if (!btn) return;
+          const k = btn.getAttribute("data-ck");
+          if (k === "C") { expr = ""; disp.textContent = "0"; }
+          else if (k === "DEL") { expr = expr.slice(0, -1); disp.textContent = expr || "0"; }
+          else if (k === "=") {
+            try {
+              const s = expr.replace(/%/g, "/100");
+              if (!/^[0-9+\-*/().\s]+$/.test(s)) return;
+              const r = Function('"use strict";return (' + s + ')')();
+              expr = Number.isFinite(r) ? String(Math.round(r * 10000) / 10000) : "0";
+              disp.textContent = expr;
+            } catch (err) { disp.textContent = "Грешка"; expr = ""; }
+          } else { expr += k; disp.textContent = expr; }
+        });
+      })();
+
+      // FORECASTS
+      document.getElementById("fcStartDate").addEventListener("change", e => { state.fcStartDate = e.target.value; saveState(); renderForecast(); });
+      document.getElementById("fcRolloverMode").addEventListener("change", e => { state.fcRolloverMode = e.target.value; saveState(); renderForecast(); });
+      document.getElementById("fcPrevMonthCarry").addEventListener("change", e => { state.fcManualCarryEur = toBaseEur(e.target.value); saveState(); renderForecast(); });
+      document.getElementById("btnAiAutoForecast").addEventListener("click", () => { renderForecast(); showToast("🧠 ИИ обнови 12-месечната прогноза!"); });
+
+      function renderForecast() {
+        if (!state.fcStartDate) state.fcStartDate = new Date().toISOString().slice(0, 10);
+        document.getElementById("fcStartDate").value = state.fcStartDate;
+        document.getElementById("fcRolloverMode").value = state.fcRolloverMode || "auto";
+
+        const startDt = new Date(state.fcStartDate + "T00:00:00");
+        const curFin = computeMonthFinance(startDt.getFullYear(), String(startDt.getMonth() + 1).padStart(2, "0"));
+
+        let prevY = startDt.getFullYear(), prevM = startDt.getMonth();
+        if (prevM === 0) { prevM = 12; prevY -= 1; }
+        const prevFin = computeMonthFinance(prevY, String(prevM).padStart(2, "0"));
+
+        let startBalance = 0;
+        if (state.fcRolloverMode === "auto") startBalance = prevFin.netBalance;
+        else if (state.fcRolloverMode === "manual") startBalance = Number(state.fcManualCarryEur || 0);
+
+        const cur = getCurrencyObj();
+        document.getElementById("fcPrevMonthCarry").value = Math.round(startBalance * cur.rateFromEur);
+
+        document.getElementById("overviewFourCards").innerHTML = `
+          <div class="kpi-box"><div class="kpi-lbl">💼 Пренос от предх. месец</div><div class="kpi-val" style="color:var(--amber);">${formatMoney(startBalance)}</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">💰 Приходи (заплата предх. мес.)</div><div class="kpi-val" style="color:var(--green);">+${formatMoney(curFin.totalIncome)}</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">💸 Разходи текущ месец</div><div class="kpi-val" style="color:var(--red);">-${formatMoney(curFin.expenses)}</div></div>
+        `;
+
+        let running = startBalance;
+        const rows = [];
+        for (let i = 0; i < 12; i++) {
+          const d = new Date(startDt.getFullYear(), startDt.getMonth() + i, 1);
+          const lbl = `${String(d.getMonth() + 1).padStart(2, "0")}.${d.getFullYear()}`;
+          const mData = computeMonthFinance(d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"));
+          const inc = mData.totalIncome || curFin.totalIncome;
+          const exp = mData.expenses || curFin.expenses;
+          const net = inc - exp;
+          running += net;
+          rows.push({ lbl, inc, exp, net, running });
+        }
+
+        document.getElementById("forecastTableBody").innerHTML = rows.map(r => `
+          <tr>
+            <td>${r.lbl}</td>
+            <td style="color:var(--green);">${formatMoney(r.inc)}</td>
+            <td style="color:var(--red);">${formatMoney(r.exp)}</td>
+            <td>${formatMoney(r.net)}</td>
+            <td style="color:var(--primary);font-weight:900;">${formatMoney(r.running)}</td>
+          </tr>
+        `).join("");
+
+        const c = document.getElementById("forecastCanvas");
+        const ctx = c.getContext("2d");
+        ctx.clearRect(0, 0, c.width, c.height);
+        const maxV = Math.max(...rows.map(r => Math.max(r.inc, r.running, 500)));
+        const minV = Math.min(0, ...rows.map(r => r.running));
+        const span = Math.max(1, maxV - minV);
+        const toX = i => 40 + (i / (rows.length - 1)) * (c.width - 60);
+        const toY = v => c.height - 24 - ((v - minV) / span) * (c.height - 40);
+
+        [["running", "#0284c7"], ["inc", "#059669"], ["exp", "#e11d48"]].forEach(([key, col]) => {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          rows.forEach((r, idx) => idx === 0 ? ctx.moveTo(toX(idx), toY(r[key])) : ctx.lineTo(toX(idx), toY(r[key])));
+          ctx.stroke();
+        });
+      }
+
+      // GOALS
+      function renderGoals() {
+        const list = state.goals || [];
+        document.getElementById("goalsListContainer").innerHTML = list.length ? list.map(g => {
+          const pct = Math.min(100, Math.round((g.savedEur / Math.max(1, g.targetEur)) * 100));
+          return `<div class="list-row" style="flex-direction:column;align-items:stretch;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>💎 ${escapeHtml(g.title)}</strong>
+              <div>
+                <span style="font-weight:900;color:var(--primary);">${formatMoney(g.savedEur)} / ${formatMoney(g.targetEur)} (${pct}%)</span>
+                <button type="button" class="btn btn-sm btn-danger" data-del-goal="${g.id}">✕</button>
+              </div>
+            </div>
+            <div style="height:8px;background:#e2e8f0;border-radius:999px;margin-top:6px;overflow:hidden;">
+              <div style="width:${pct}%;height:100%;background:var(--primary-grad);"></div>
+            </div>
+          </div>`;
+        }).join("") : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px;">Няма добавени цели.</div>`;
+      }
+
+      document.getElementById("btnAddGoal").addEventListener("click", () => {
+        const title = document.getElementById("goalTitle").value.trim();
+        const targetEur = toBaseEur(document.getElementById("goalTarget").value);
+        const savedEur = toBaseEur(document.getElementById("goalSaved").value);
+        if (!title || targetEur <= 0) return;
+        state.goals = [{ id: "g_" + Date.now(), title, targetEur, savedEur }, ...(state.goals || [])];
+        document.getElementById("goalTitle").value = "";
+        document.getElementById("goalTarget").value = "";
+        document.getElementById("goalSaved").value = "";
+        saveState(); renderGoals();
+      });
+      document.getElementById("goalsListContainer").addEventListener("click", e => {
+        const b = e.target.closest("[data-del-goal]");
+        if (b) { state.goals = state.goals.filter(g => g.id !== b.dataset.delGoal); saveState(); renderGoals(); }
+      });
+
+      // AI ASSISTANT & CONTINUOUS VOICE
+      document.getElementById("btnOpenAiTrainer").addEventListener("click", () => {
+        document.getElementById("aiRulesList").innerHTML = (state.aiRules || []).map((r, i) =>
+          `<div class="list-row"><span><b>„${escapeHtml(r.key)}“</b> → ${escapeHtml(r.val)}</span><button type="button" class="btn btn-sm btn-danger" data-del-rule="${i}">✕</button></div>`
+        ).join("");
+        document.getElementById("aiTrainerModal").classList.add("open");
+      });
+      document.getElementById("btnCloseAiTrainer").addEventListener("click", () => document.getElementById("aiTrainerModal").classList.remove("open"));
+      document.getElementById("btnSaveAiRule").addEventListener("click", () => {
+        const k = document.getElementById("trainKeyInput").value.trim().toLowerCase();
+        const v = document.getElementById("trainValInput").value.trim();
+        if (!k || !v) return;
+        state.aiRules.unshift({ key: k, val: v });
+        saveState();
+        document.getElementById("aiLearnedCount").textContent = state.aiRules.length;
+        document.getElementById("aiTrainerModal").classList.remove("open");
+      });
+
+      function speakNormalVoice(text) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = state.lang === "cs" ? "cs-CZ" : (state.lang === "en" ? "en-US" : "bg-BG");
+        window.speechSynthesis.speak(u);
+      }
+
+      function executeAiCommand(rawTxt) {
+        let txt = (rawTxt || "").trim();
+        if (!txt) return;
+        let low = txt.toLowerCase();
+
+        if (low.includes("стоп") || low.includes("спри")) {
+          continuousVoiceActive = false;
+          if (activeRecognition) try { activeRecognition.stop(); } catch (e) {}
+          document.getElementById("voiceContinuousBadge").textContent = "";
+          document.getElementById("aiStatus").textContent = "🛑 Гласовият разговор е спрян.";
+          return;
+        }
+
+        if (low.startsWith("научи:") || low.startsWith("научи ")) {
+          const parts = txt.replace(/^научи[:\s]+/i, "").split("=");
+          if (parts.length === 2) {
+            state.aiRules.unshift({ key: parts[0].trim().toLowerCase(), val: parts[1].trim() });
+            saveState();
+            document.getElementById("aiLearnedCount").textContent = state.aiRules.length;
+            const reply = `Запомних правилото за ${parts[0].trim()}.`;
+            document.getElementById("aiStatus").textContent = "🎓 " + reply;
+            speakNormalVoice(reply);
+            return;
+          }
+        }
+
+        const matched = (state.aiRules || []).find(r => low.includes(r.key));
+        if (matched) { txt = `${txt} (${matched.val})`; low = txt.toLowerCase(); }
+
+        const numMatch = low.match(/(\d+(?:[.,]\d+)?)/);
+        if (numMatch) {
+          const valEur = toBaseEur(parseFloat(numMatch[1].replace(",", ".")));
+          const type = (low.includes("приход") || low.includes("заплата")) ? "income" : (low.includes("спест") ? "saving" : "expense");
+          const today = new Date().toISOString().slice(0, 10);
+          state.transactions = [{ id: "tx_" + Date.now(), type, recurring: "once", amountEur: valEur, note: "🧠 " + txt, date: today }, ...(state.transactions || [])];
+          if (type === "expense") {
+            state.expenses = [{ id: "exp_" + Date.now(), store: "🧠 " + txt, amountEur: valEur, date: today, receiptId: "" }, ...(state.expenses || [])];
+          }
+          saveState();
+          renderAll();
+          const reply = `Записах ${type === "income" ? "приход" : "разход"} от ${formatMoney(valEur)}.`;
+          document.getElementById("aiStatus").textContent = "✅ " + reply;
+          speakNormalVoice(reply);
+        } else {
+          const mFin = computeMonthFinance(state.selectedYear, state.selectedMonth);
+          const reply = `Текущият баланс за месеца е ${formatMoney(mFin.netBalance)}.`;
+          document.getElementById("aiStatus").textContent = "🧠 " + reply;
+          speakNormalVoice(reply);
+        }
+      }
+
+      document.getElementById("aiSendBtn").addEventListener("click", () => { const inp = document.getElementById("aiInput"); executeAiCommand(inp.value); inp.value = ""; });
+      document.getElementById("aiInput").addEventListener("keydown", e => { if (e.key === "Enter") { executeAiCommand(e.target.value); e.target.value = ""; } });
+      document.addEventListener("click", e => { const b = e.target.closest("[data-ai-hint]"); if (b) executeAiCommand(b.dataset.aiHint); });
+
+      document.getElementById("btnVoiceAi").addEventListener("click", () => {
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) { showToast("Браузърът не поддържа гласово разпознаване."); return; }
+        if (continuousVoiceActive) {
+          continuousVoiceActive = false;
+          if (activeRecognition) try { activeRecognition.stop(); } catch (e) {}
+          document.getElementById("voiceContinuousBadge").textContent = "";
+          return;
+        }
+        continuousVoiceActive = true;
+        document.getElementById("voiceContinuousBadge").textContent = "🎙️ Непрекъснат разговор (кажи „стоп“)";
+        const startLoop = () => {
+          if (!continuousVoiceActive) return;
+          const rec = new SpeechRec();
+          activeRecognition = rec;
+          rec.lang = state.lang === "cs" ? "cs-CZ" : (state.lang === "en" ? "en-US" : "bg-BG");
+          rec.onresult = ev => {
+            const spoken = ev.results[0][0].transcript;
+            document.getElementById("aiInput").value = spoken;
+            executeAiCommand(spoken);
+          };
+          rec.onend = () => { if (continuousVoiceActive) setTimeout(startLoop, 300); };
+          rec.start();
+        };
+        startLoop();
+      });
+
+      function renderAll() {
+        applyLanguage();
+        renderProfileInputs();
+        renderWeeklyShifts();
+        renderTransactions();
+        renderExpenses();
+        renderShopping();
+        renderEuWages();
+        renderForecast();
+        renderGoals();
+        document.getElementById("aiLearnedCount").textContent = (state.aiRules || []).length;
+      }
+
+      updateLicenseUi();
+      populateSelectors();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
