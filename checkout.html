@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShiftNova AI — Покупка на PRO Лиценз</title>
+  <title>ShiftNova AI — PRO License Checkout</title>
   <style>
     :root {
       --bg: #070b14;
@@ -260,7 +260,7 @@
     <p class="subtitle" id="tHeroSub">След плащане получаваш персонален ключ <b>SNPRO-...</b> и отключваш пълния достъп без абонамент или външен сървър.</p>
 
     <div class="plans" id="plansContainer">
-      <div class="plan" data-plan="monthly" data-price="€4.90 / мес." data-code="PRO-1M">
+      <div class="plan" data-plan="monthly" data-amount="€4.90" data-code="PRO-1M">
         <span class="tag">START</span>
         <div style="font-weight:700;font-size:17px" id="p1Title">Месечен PRO</div>
         <div class="price">€4.90 <small id="p1Per">/ месец</small></div>
@@ -271,7 +271,7 @@
         </ul>
       </div>
 
-      <div class="plan active" data-plan="annual" data-price="€29.00 / год." data-code="PRO-1Y">
+      <div class="plan active" data-plan="annual" data-amount="€29.00" data-code="PRO-1Y">
         <span class="tag" style="background:rgba(56,189,248,0.18);color:#7dd3fc">BEST VALUE</span>
         <div style="font-weight:700;font-size:17px" id="p2Title">Годишен PRO</div>
         <div class="price">€29.00 <small id="p2Per">/ година</small></div>
@@ -282,7 +282,7 @@
         </ul>
       </div>
 
-      <div class="plan" data-plan="lifetime" data-price="€59.00 еднократно" data-code="PRO-LIFE">
+      <div class="plan" data-plan="lifetime" data-amount="€59.00" data-code="PRO-LIFE">
         <span class="tag" style="background:rgba(168,85,247,0.2);color:#d8b4fe">LIFETIME</span>
         <div style="font-weight:700;font-size:17px" id="p3Title">Доживотен PRO</div>
         <div class="price">€59.00 <small id="p3Per">еднократно</small></div>
@@ -298,22 +298,22 @@
       <div class="card">
         <h2 id="tMethodTitle">1. Начин на плащане</h2>
         <div class="pay-method selected" data-method="revolut">
-          <div><strong>💳 Revolut / Банков превод (SEPA / IBAN)</strong><div style="font-size:12px;color:var(--muted)">EUR / CZK • Бързо потвърждение</div></div>
+          <div><strong id="m1Title">💳 Revolut / Банков превод (SEPA / IBAN)</strong><div style="font-size:12px;color:var(--muted)" id="m1Sub">EUR / CZK • Бързо потвърждение</div></div>
           <span>✔</span>
         </div>
         <div class="pay-method" data-method="wise">
-          <div><strong>🌍 Wise / Международен превод</strong><div style="font-size:12px;color:var(--muted)">Удобно за цяла Европа</div></div>
+          <div><strong id="m2Title">🌍 Wise / Международен превод</strong><div style="font-size:12px;color:var(--muted)" id="m2Sub">Удобно за цяла Европа</div></div>
           <span></span>
         </div>
         <div class="pay-method" data-method="card">
-          <div><strong>💎 Директен линк / Карта / PayPal</strong><div style="font-size:12px;color:var(--muted)">По заявка или директен линк за плащане</div></div>
+          <div><strong id="m3Title">💎 Директен линк / Карта / PayPal</strong><div style="font-size:12px;color:var(--muted)" id="m3Sub">По заявка или директен линк за плащане</div></div>
           <span></span>
         </div>
 
         <div class="detail-box" id="paymentDetails">
-          <div class="detail-row"><span style="color:var(--muted)" id="lblPlanSel">Избран план:</span><strong id="valPlanSel">Годишен PRO (€29.00 / год.)</strong></div>
+          <div class="detail-row"><span style="color:var(--muted)" id="lblPlanSel">Избран план:</span><strong id="valPlanSel">Годишен PRO (€29.00 / година)</strong></div>
           <div class="detail-row"><span style="color:var(--muted)" id="lblRefSel">Основание / Референция:</span><strong id="valRefSel">SN-PRO-1Y</strong></div>
-          <div class="detail-row"><span style="color:var(--muted)">Email / Контакт:</span><strong id="valContactSel">venelinkolev7@gmail.com</strong></div>
+          <div class="detail-row"><span style="color:var(--muted)" id="lblContactSel">Email / Контакт:</span><strong id="valContactSel">venelinkolev7@gmail.com</strong></div>
         </div>
 
         <button type="button" class="btn" id="btnCopyOrder">📋 Копирай данните за поръчката</button>
@@ -327,9 +327,9 @@
           Понеже приложението работи 100% офлайн без външен сървър, ключът се генерира за избрания план и се активира директно в приложението.
         </p>
         <div class="detail-box">
-          <div class="detail-row"><span>1.</span><span>Избери план и копирай референцията (<b>SN-PRO-...</b>).</span></div>
-          <div class="detail-row"><span>2.</span><span>Изпрати плащането и посочи референцията или имейла си.</span></div>
-          <div class="detail-row"><span>3.</span><span>Въведи получения <b>SNPRO-...</b> ключ в бутона <b>„Активирай PRO ключ“</b>.</span></div>
+          <div class="detail-row"><span>1.</span><span id="s2Row1">Избери план и копирай референцията (<b>SN-PRO-...</b>).</span></div>
+          <div class="detail-row"><span>2.</span><span id="s2Row2">Изпрати плащането и посочи референцията или имейла си.</span></div>
+          <div class="detail-row"><span>3.</span><span id="s2Row3">Въведи получения <b>SNPRO-...</b> ключ в бутона <b>„Активирай PRO ключ“</b>.</span></div>
         </div>
         <label style="display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px" id="lblBuyerEmail">Твоят имейл (по избор, за да го имаш при заявката):</label>
         <input type="email" id="buyerEmailInput" placeholder="name@example.com" style="width:100%;margin-bottom:10px" />
@@ -348,15 +348,25 @@
         heroTitle: "Избери своя PRO план за офлайн приложението",
         heroSub: "След плащане получаваш персонален ключ <b>SNPRO-...</b> и отключваш пълния достъп без абонамент или външен сървър.",
         p1Title: "Месечен PRO", p1Per: "/ месец",
+        p1Items: ["Пълен достъп до смени, приходи и разходи", "Касови бележки и 4-седмичен списък за пазар", "Офлайн работа и архив на устройството"],
         p2Title: "Годишен PRO", p2Per: "/ година",
+        p2Items: ["Всичко от месечния PRO план", "12-месечни прогнози, цели и калкулатор", "Спестяваш над 50% спрямо месечен план"],
         p3Title: "Доживотен PRO", p3Per: "еднократно",
+        p3Items: ["Еднократно плащане без подновяване", "Пълни функции на офлайн версията", "Идеален за дългосрочно ползване"],
         methodTitle: "1. Начин на плащане",
+        m1Title: "💳 Revolut / Банков превод (SEPA / IBAN)", m1Sub: "EUR / CZK • Бързо потвърждение",
+        m2Title: "🌍 Wise / Международен превод", m2Sub: "Удобно за цяла Европа",
+        m3Title: "💎 Директен линк / Карта / PayPal", m3Sub: "По заявка или директен линк за плащане",
         lblPlanSel: "Избран план:",
         lblRefSel: "Основание / Референция:",
+        lblContactSel: "Email / Контакт:",
         btnCopyOrder: "📋 Копирай данните за поръчката",
         btnBackApp: "⬅ Обратно към приложението",
         step2Title: "2. Как получаваш PRO ключа",
         step2Desc: "Понеже приложението работи 100% офлайн без външен сървър, ключът се генерира за избрания план и се активира директно в приложението.",
+        s2Row1: "Избери план и копирай референцията (<b>SN-PRO-...</b>).",
+        s2Row2: "Изпрати плащането и посочи референцията или имейла си.",
+        s2Row3: "Въведи получения <b>SNPRO-...</b> ключ в бутона <b>„Активирай PRO ключ“</b>.",
         lblBuyerEmail: "Твоят имейл (по избор, за да го имаш при заявката):",
         privacyNote: "🔒 Никакви банкови данни или карти не се въвеждат и не се съхраняват на тази страница.",
         copied: "✅ Данните за поръчката са копирани!"
@@ -367,15 +377,25 @@
         heroTitle: "Vyberte svůj PRO plán pro offline aplikaci",
         heroSub: "Po platbě získáte klíč <b>SNPRO-...</b> a odemknete plný přístup bez externího serveru.",
         p1Title: "Měsíční PRO", p1Per: "/ měsíc",
+        p1Items: ["Plný přístup ke směnám, příjmům a výdajům", "Účtenky a 4týdenní nákupní seznam", "Offline provoz a záloha v zařízení"],
         p2Title: "Roční PRO", p2Per: "/ rok",
+        p2Items: ["Vše z měsíčního PRO plánu", "12měsíční prognózy, cíle a kalkulačka", "Ušetříte přes 50 % oproti měsíčnímu plánu"],
         p3Title: "Doživotní PRO", p3Per: "jednorázově",
+        p3Items: ["Jednorázová platba bez obnovování", "Plné funkce offline verze", "Ideální pro dlouhodobé používání"],
         methodTitle: "1. Způsob platby",
+        m1Title: "💳 Revolut / Bankovní převod (SEPA / IBAN)", m1Sub: "EUR / CZK • Rychlé potvrzení",
+        m2Title: "🌍 Wise / Mezinárodní převod", m2Sub: "Pohodlné pro celou Evropu",
+        m3Title: "💎 Přímý odkaz / Karta / PayPal", m3Sub: "Na vyžádání nebo přímý platební odkaz",
         lblPlanSel: "Vybraný plán:",
         lblRefSel: "Variabilní symbol / Reference:",
+        lblContactSel: "Email / Kontakt:",
         btnCopyOrder: "📋 Kopírovat údaje objednávky",
         btnBackApp: "⬅ Zpět do aplikace",
         step2Title: "2. Jak získáte PRO klíč",
-        step2Desc: "Aplikace běží 100% offline bez serveru, klíč se zadává přímo v aplikaci.",
+        step2Desc: "Protože aplikace běží 100% offline bez externího serveru, klíč se vygeneruje pro vybraný plán a zadává se přímo v aplikaci.",
+        s2Row1: "Vyberte plán a zkopírujte referenci (<b>SN-PRO-...</b>).",
+        s2Row2: "Odešlete platbu a uveďte referenci nebo svůj e-mail.",
+        s2Row3: "Zadejte obdržený klíč <b>SNPRO-...</b> pod tlačítkem <b>„Aktivovat PRO klíč“</b>.",
         lblBuyerEmail: "Váš e-mail (nepovinné):",
         privacyNote: "🔒 Na této stránce se nezadávají ani neukládají žádné údaje o kartě.",
         copied: "✅ Údaje objednávky zkopírovány!"
@@ -386,16 +406,26 @@
         heroTitle: "Choose your PRO plan for the offline app",
         heroSub: "After payment you receive an <b>SNPRO-...</b> key and unlock full access locally with no external server.",
         p1Title: "Monthly PRO", p1Per: "/ month",
+        p1Items: ["Full access to shifts, income and expenses", "Receipts archive and 4-week shopping list", "100% offline operation and local backup"],
         p2Title: "Annual PRO", p2Per: "/ year",
+        p2Items: ["Everything in the Monthly PRO plan", "12-month forecasts, savings goals & calculator", "Save over 50% compared to monthly billing"],
         p3Title: "Lifetime PRO", p3Per: "one-time",
+        p3Items: ["One-time payment with no renewals", "All features of the offline edition", "Ideal for long-term everyday use"],
         methodTitle: "1. Payment method",
+        m1Title: "💳 Revolut / Bank Transfer (SEPA / IBAN)", m1Sub: "EUR / CZK • Fast confirmation",
+        m2Title: "🌍 Wise / International Transfer", m2Sub: "Convenient across all of Europe",
+        m3Title: "💎 Direct Link / Card / PayPal", m3Sub: "On request or via direct payment link",
         lblPlanSel: "Selected plan:",
         lblRefSel: "Reference code:",
+        lblContactSel: "Email / Contact:",
         btnCopyOrder: "📋 Copy order details",
         btnBackApp: "⬅ Back to app",
         step2Title: "2. How you get your PRO key",
-        step2Desc: "Because the app runs 100% offline without a server, you enter your key directly inside the app.",
-        lblBuyerEmail: "Your email (optional):",
+        step2Desc: "Because the app runs 100% offline without an external server, your key is generated for your chosen plan and activated directly inside the app.",
+        s2Row1: "Choose a plan and copy the reference code (<b>SN-PRO-...</b>).",
+        s2Row2: "Send the payment and include the reference or your email.",
+        s2Row3: "Enter the received <b>SNPRO-...</b> key in the <b>“Activate PRO Key”</b> button.",
+        lblBuyerEmail: "Your email (optional, for your order note):",
         privacyNote: "🔒 No card or bank details are entered or stored on this page.",
         copied: "✅ Order details copied!"
       },
@@ -405,68 +435,99 @@
         heroTitle: "Wähle deinen PRO-Plan für die Offline-App",
         heroSub: "Nach Zahlung erhältst du einen <b>SNPRO-...</b>-Schlüssel für den vollen lokalen Zugriff.",
         p1Title: "Monatlich PRO", p1Per: "/ Monat",
+        p1Items: ["Voller Zugriff auf Schichten, Einnahmen & Ausgaben", "Belegarchiv und 4-Wochen-Einkaufsliste", "100% Offline-Betrieb und lokales Backup"],
         p2Title: "Jährlich PRO", p2Per: "/ Jahr",
+        p2Items: ["Alles aus dem monatlichen PRO-Plan", "12-Monats-Prognosen, Sparziele & Rechner", "Über 50% sparen gegenüber monatlicher Zahlung"],
         p3Title: "Lebenslang PRO", p3Per: "einmalig",
+        p3Items: ["Einmalige Zahlung ohne Verlängerung", "Alle Funktionen der Offline-Version", "Ideal für die langfristige Nutzung"],
         methodTitle: "1. Zahlungsart",
+        m1Title: "💳 Revolut / Banküberweisung (SEPA / IBAN)", m1Sub: "EUR / CZK • Schnelle Bestätigung",
+        m2Title: "🌍 Wise / Auslandsüberweisung", m2Sub: "Bequem in ganz Europa",
+        m3Title: "💎 Direktlink / Karte / PayPal", m3Sub: "Auf Anfrage oder per direktem Zahlungslink",
         lblPlanSel: "Gewählter Plan:",
         lblRefSel: "Referenz:",
+        lblContactSel: "E-Mail / Kontakt:",
         btnCopyOrder: "📋 Bestelldaten kopieren",
         btnBackApp: "⬅ Zurück zur App",
         step2Title: "2. So erhältst du den PRO-Schlüssel",
         step2Desc: "Die App läuft 100% offline ohne Server; der Schlüssel wird direkt in der App aktiviert.",
+        s2Row1: "Wähle einen Plan und kopiere die Referenz (<b>SN-PRO-...</b>).",
+        s2Row2: "Sende die Zahlung und gib die Referenz oder deine E-Mail an.",
+        s2Row3: "Gib den erhaltenen <b>SNPRO-...</b>-Schlüssel unter <b>„PRO-Schlüssel aktivieren“</b> ein.",
         lblBuyerEmail: "Deine E-Mail (optional):",
         privacyNote: "🔒 Auf dieser Seite werden keine Karten- oder Bankdaten gespeichert.",
         copied: "✅ Bestelldaten kopiert!"
       }
     };
 
-    let currentLang = localStorage.getItem("shiftnova_retail_eu_v1") ? (JSON.parse(localStorage.getItem("shiftnova_retail_eu_v1")).lang || "bg") : "bg";
-    let selectedPlan = { id: "annual", title: "Годишен PRO", price: "€29.00 / год.", code: "PRO-1Y" };
+    let currentLang = "bg";
+    try {
+      const saved = JSON.parse(localStorage.getItem("shiftnova_retail_eu_v1") || "{}");
+      if (saved.lang) currentLang = saved.lang;
+    } catch (e) {}
+
+    let selectedPlanId = "annual";
     let selectedMethod = "revolut";
+
+    function renderUl(id, items) {
+      document.getElementById(id).innerHTML = items.map(li => `<li>${li}</li>`).join("");
+    }
 
     function applyCheckoutLang(lang) {
       currentLang = lang;
-      document.getElementById("langSelect").value = CHECKOUT_I18N[lang] ? lang : "en";
-      const d = CHECKOUT_I18N[lang] || CHECKOUT_I18N.en;
+      const effLang = CHECKOUT_I18N[lang] ? lang : "en";
+      document.getElementById("langSelect").value = effLang;
+      const d = CHECKOUT_I18N[effLang];
       document.getElementById("tBrandTitle").textContent = d.brandTitle;
       document.getElementById("tBrandSub").textContent = d.brandSub;
       document.getElementById("tHeroTitle").textContent = d.heroTitle;
       document.getElementById("tHeroSub").innerHTML = d.heroSub;
       document.getElementById("p1Title").textContent = d.p1Title;
       document.getElementById("p1Per").textContent = d.p1Per;
+      renderUl("p1List", d.p1Items);
       document.getElementById("p2Title").textContent = d.p2Title;
       document.getElementById("p2Per").textContent = d.p2Per;
+      renderUl("p2List", d.p2Items);
       document.getElementById("p3Title").textContent = d.p3Title;
       document.getElementById("p3Per").textContent = d.p3Per;
+      renderUl("p3List", d.p3Items);
       document.getElementById("tMethodTitle").textContent = d.methodTitle;
+      document.getElementById("m1Title").textContent = d.m1Title;
+      document.getElementById("m1Sub").textContent = d.m1Sub;
+      document.getElementById("m2Title").textContent = d.m2Title;
+      document.getElementById("m2Sub").textContent = d.m2Sub;
+      document.getElementById("m3Title").textContent = d.m3Title;
+      document.getElementById("m3Sub").textContent = d.m3Sub;
       document.getElementById("lblPlanSel").textContent = d.lblPlanSel;
       document.getElementById("lblRefSel").textContent = d.lblRefSel;
+      document.getElementById("lblContactSel").textContent = d.lblContactSel;
       document.getElementById("btnCopyOrder").textContent = d.btnCopyOrder;
       document.getElementById("btnBackApp").textContent = d.btnBackApp;
       document.getElementById("tStep2Title").textContent = d.step2Title;
       document.getElementById("tStep2Desc").textContent = d.step2Desc;
+      document.getElementById("s2Row1").innerHTML = d.s2Row1;
+      document.getElementById("s2Row2").innerHTML = d.s2Row2;
+      document.getElementById("s2Row3").innerHTML = d.s2Row3;
       document.getElementById("lblBuyerEmail").textContent = d.lblBuyerEmail;
       document.getElementById("tPrivacyNote").textContent = d.privacyNote;
       refreshSummary();
     }
 
     function refreshSummary() {
-      const planTitleEl = document.querySelector(`.plan[data-plan="${selectedPlan.id}"] div[style*="font-weight:700"]`);
-      const titleText = planTitleEl ? planTitleEl.textContent : selectedPlan.title;
-      document.getElementById("valPlanSel").textContent = `${titleText} (${selectedPlan.price})`;
-      document.getElementById("valRefSel").textContent = `SN-${selectedPlan.code}`;
+      const card = document.querySelector(`.plan[data-plan="${selectedPlanId}"]`);
+      const titleText = card.querySelector('div[style*="font-weight:700"]').textContent;
+      const amount = card.dataset.amount;
+      const per = card.querySelector("small").textContent;
+      const code = card.dataset.code;
+      document.getElementById("valPlanSel").textContent = `${titleText} (${amount} ${per})`;
+      document.getElementById("valRefSel").textContent = `SN-${code}`;
     }
 
     document.querySelectorAll(".plan").forEach(el => {
       el.addEventListener("click", () => {
         document.querySelectorAll(".plan").forEach(p => p.classList.remove("active"));
         el.classList.add("active");
-        selectedPlan = {
-          id: el.dataset.plan,
-          title: el.querySelector('div[style*="font-weight:700"]').textContent,
-          price: el.dataset.price,
-          code: el.dataset.code
-        };
+        selectedPlanId = el.dataset.plan;
         refreshSummary();
       });
     });
@@ -484,17 +545,22 @@
     });
 
     document.getElementById("btnCopyOrder").addEventListener("click", async () => {
+      const card = document.querySelector(`.plan[data-plan="${selectedPlanId}"]`);
+      const titleText = card.querySelector('div[style*="font-weight:700"]').textContent;
+      const amount = card.dataset.amount;
+      const per = card.querySelector("small").textContent;
+      const code = card.dataset.code;
       const email = document.getElementById("buyerEmailInput").value.trim();
       const txt = [
         "ShiftNova AI PRO Order",
-        `Plan: ${selectedPlan.title} (${selectedPlan.price})`,
-        `Reference: SN-${selectedPlan.code}`,
+        `Plan: ${titleText} (${amount} ${per})`,
+        `Reference: SN-${code}`,
         `Method: ${selectedMethod.toUpperCase()}`,
         email ? `Buyer Email: ${email}` : ""
       ].filter(Boolean).join("\n");
       try { await navigator.clipboard.writeText(txt); } catch (e) {}
-      const d = CHECKOUT_I18N[currentLang] || CHECKOUT_I18N.en;
-      document.getElementById("copyStatus").textContent = d.copied;
+      const effLang = CHECKOUT_I18N[currentLang] ? currentLang : "en";
+      document.getElementById("copyStatus").textContent = CHECKOUT_I18N[effLang].copied;
     });
 
     document.getElementById("btnBackApp").addEventListener("click", () => {

@@ -225,10 +225,10 @@
           <button type="button" class="btn btn-cyber btn-sm" data-ai-hint="Оптимизирай смените и бюджета" data-i18n="aiAdvice">🧠 ИИ Съвет</button>
         </div>
         <div class="grid-3" style="margin-bottom:8px;">
-          <div class="field"><label>Име</label><input type="text" id="inpPersonName" /></div>
-          <div class="field"><label>Фирма / Завод</label><input type="text" id="inpPersonWorkplace" /></div>
+          <div class="field"><label data-i18n="lblName">Име</label><input type="text" id="inpPersonName" /></div>
+          <div class="field"><label data-i18n="lblWorkplace">Фирма / Завод</label><input type="text" id="inpPersonWorkplace" /></div>
           <div class="field">
-            <label>Отдел по подразбиране</label>
+            <label data-i18n="lblDept">Отдел по подразбиране</label>
             <select id="inpPersonDept">
               <option value="Lakovna">Lakovna</option>
               <option value="Vstrekovna">Vstrekovna</option>
@@ -240,9 +240,9 @@
           </div>
         </div>
         <div class="grid-3" style="margin-bottom:9px;">
-          <div class="field"><label>Нето ставка / час</label><input type="number" id="inpPersonRate" step="0.5" /></div>
-          <div class="field"><label>Часове / смяна</label><input type="number" id="inpPersonHours" step="0.5" /></div>
-          <div class="field"><label>🚗 Бонус транспорт / мес.</label><input type="number" id="inpPersonCarBonus" value="0" step="10" /></div>
+          <div class="field"><label data-i18n="lblRate">Нето ставка / час</label><input type="number" id="inpPersonRate" step="0.5" /></div>
+          <div class="field"><label data-i18n="lblHours">Часове / смяна</label><input type="number" id="inpPersonHours" step="0.5" /></div>
+          <div class="field"><label data-i18n="lblCarBonus">🚗 Бонус транспорт / мес.</label><input type="number" id="inpPersonCarBonus" value="0" step="10" /></div>
         </div>
         <button type="button" class="btn btn-primary" id="btnSavePerson" data-i18n="saveSettings">💾 Запази настройките</button>
       </div>
@@ -250,28 +250,28 @@
       <div class="card">
         <div class="card-title"><span data-i18n="scheduleTitle">📅 График по седмици (1-ви клик = ОК зелено, 2-ри клик = Неработен червено)</span></div>
         <div class="grid-2" style="margin-bottom:10px;">
-          <div class="field"><label>📆 Година</label><select id="shiftYearSelect"></select></div>
+          <div class="field"><label data-i18n="lblYear">📆 Година</label><select id="shiftYearSelect"></select></div>
           <div class="field">
-            <label>🗓️ Месец</label>
+            <label data-i18n="lblMonth">🗓️ Месец</label>
             <select id="shiftMonthSelect">
-              <option value="01">01 • Януари</option><option value="02">02 • Февруари</option>
-              <option value="03">03 • Март</option><option value="04">04 • Април</option>
-              <option value="05">05 • Май</option><option value="06">06 • Юни</option>
-              <option value="07">07 • Юли</option><option value="08">08 • Август</option>
-              <option value="09">09 • Септември</option><option value="10">10 • Октомври</option>
-              <option value="11">11 • Ноември</option><option value="12">12 • Декември</option>
+              <option value="01" data-i18n="m01">01 • Януари</option><option value="02" data-i18n="m02">02 • Февруари</option>
+              <option value="03" data-i18n="m03">03 • Март</option><option value="04" data-i18n="m04">04 • Април</option>
+              <option value="05" data-i18n="m05">05 • Май</option><option value="06" data-i18n="m06">06 • Юни</option>
+              <option value="07" data-i18n="m07">07 • Юли</option><option value="08" data-i18n="m08">08 • Август</option>
+              <option value="09" data-i18n="m09">09 • Септември</option><option value="10" data-i18n="m10">10 • Октомври</option>
+              <option value="11" data-i18n="m11">11 • Ноември</option><option value="12" data-i18n="m12">12 • Декември</option>
             </select>
           </div>
         </div>
         <div class="grid-2" style="background:#f8fafc;border:1.5px solid var(--border);border-radius:14px;padding:10px;margin-bottom:10px;">
           <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;cursor:pointer;">
             <input type="checkbox" id="chkCarExtraMonth" />
-            <span>🚗 Бонус транспорт (+<span id="lblCarBonusVal">0</span>)</span>
+            <span>🚗 <span data-i18n="carBonusShort">Бонус транспорт</span> (+<span id="lblCarBonusVal">0</span>)</span>
           </label>
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;cursor:pointer;">
               <input type="checkbox" id="chkRentDeductMonth" />
-              <span>🏠 Квартира / Наем (-):</span>
+              <span>🏠 <span data-i18n="rentShort">Квартира / Наем</span> (-):</span>
             </label>
             <input type="number" id="inpRentAmountMonth" value="0" step="10" style="width:90px;padding:5px 8px;border:1.5px solid var(--border);border-radius:8px;font-weight:800;" />
           </div>
@@ -701,7 +701,7 @@
       };
 
             const FULL_I18N = {
-        bg: {
+        bg: {lblYear: "📆 Година", lblMonth: "🗓️ Месец", carBonusShort: "Бонус транспорт", rentShort: "Квартира / Наем", lblCarBonus: "🚗 Бонус транспорт / мес.", lblRate: "Нето ставка / час", lblHours: "Часове / смяна", lblWorkplace: "Фирма / Завод", lblDept: "Отдел по подразбиране", lblName: "Име", m01: "01 • Януари", m02: "02 • Февруари", m03: "03 • Март", m04: "04 • Април", m05: "05 • Май", m06: "06 • Юни", m07: "07 • Юли", m08: "08 • Август", m09: "09 • Септември", m10: "10 • Октомври", m11: "11 • Ноември", m12: "12 • Декември", yrSuffix: "г.", kpiWorked: "✅ Отработени", daysShort: "дни", hrsShort: "ч", kpiAdvances: "💵 Петъчни аванси", kpiNetSalary: "💰 Чиста заплата", weekLabel: "Седмица", autoFill: "⚡ Автоматично попълване", clearBtn: "Изчисти", lblWeekShift: "🔄 Смяна за седмицата", lblWeekDept: "🏭 Отдел за седмицата", shift1: "1-ва Първа ☀️", shift2: "2-ра Втора 🌆", shift3: "3-та Нощна 🌙", fridayAdvance: "Петъчен аванс", stOk: "ОК", stOff: "Неработен", stFree: "Свободен", 
           tabShifts: "Смени", tabMoney: "Движения", tabExpenses: "Разходи", tabShop: "Пазар", tabEuWages: "МРЗ Европа",
           tabCalc: "Калкулатор", tabForecast: "Прогнози", tabGoals: "Цели", tabPricing: "Покупка PRO", tabContact: "Контакти",
           offlineBadge: "🔒 100% Локално на устройството (без сървър)",
@@ -737,7 +737,7 @@
           pricingTitle: "💳 Планове и Активиране на PRO Лиценз",
           contactTitle: "📩 Контакти & Поверителност"
         },
-        cs: {
+        cs: {lblYear: "📆 Rok", lblMonth: "🗓️ Měsíc", carBonusShort: "Dopravní bonus", rentShort: "Ubytování / Nájem", lblCarBonus: "🚗 Dopravní bonus / měs.", lblRate: "Čistá sazba / hod", lblHours: "Hodiny / směna", lblWorkplace: "Firma / Závod", lblDept: "Výchozí oddělení", lblName: "Jméno", m01: "01 • Leden", m02: "02 • Únor", m03: "03 • Březen", m04: "04 • Duben", m05: "05 • Květen", m06: "06 • Červen", m07: "07 • Červenec", m08: "08 • Srpen", m09: "09 • Září", m10: "10 • Říjen", m11: "11 • Listopad", m12: "12 • Prosinec", yrSuffix: "", kpiWorked: "✅ Odpracováno", daysShort: "dní", hrsShort: "h", kpiAdvances: "💵 Páteční zálohy", kpiNetSalary: "💰 Čistá mzda", weekLabel: "Týden", autoFill: "⚡ Automaticky vyplnit", clearBtn: "Vymazat", lblWeekShift: "🔄 Směna pro týden", lblWeekDept: "🏭 Oddělení pro týden", shift1: "1. Ranní ☀️", shift2: "2. Odpolední 🌆", shift3: "3. Noční 🌙", fridayAdvance: "Páteční záloha", stOk: "OK", stOff: "Volno", stFree: "Nepracovní", 
           tabShifts: "Směny", tabMoney: "Pohyby", tabExpenses: "Výdaje", tabShop: "Nákup", tabEuWages: "Min. mzdy EU",
           tabCalc: "Kalkulačka", tabForecast: "Prognózy", tabGoals: "Cíle", tabPricing: "Koupit PRO", tabContact: "Kontakty",
           offlineBadge: "🔒 100% Lokálně v zařízení (bez serveru)",
@@ -773,7 +773,7 @@
           pricingTitle: "💳 Plány a Aktivace PRO Licence",
           contactTitle: "📩 Kontakty & Soukromí"
         },
-        en: {
+        en: {lblYear: "📆 Year", lblMonth: "🗓️ Month", carBonusShort: "Transport bonus", rentShort: "Housing / Rent", lblCarBonus: "🚗 Transport bonus / mo.", lblRate: "Net rate / hour", lblHours: "Hours / shift", lblWorkplace: "Company / Plant", lblDept: "Default Department", lblName: "Name", m01: "01 • January", m02: "02 • February", m03: "03 • March", m04: "04 • April", m05: "05 • May", m06: "06 • June", m07: "07 • July", m08: "08 • August", m09: "09 • September", m10: "10 • October", m11: "11 • November", m12: "12 • December", yrSuffix: "", kpiWorked: "✅ Worked", daysShort: "days", hrsShort: "h", kpiAdvances: "💵 Friday advances", kpiNetSalary: "💰 Net salary", weekLabel: "Week", autoFill: "⚡ Auto-fill", clearBtn: "Clear", lblWeekShift: "🔄 Shift for week", lblWeekDept: "🏭 Department for week", shift1: "1st Morning ☀️", shift2: "2nd Afternoon 🌆", shift3: "3rd Night 🌙", fridayAdvance: "Friday advance", stOk: "OK", stOff: "Off", stFree: "Free", 
           tabShifts: "Shifts", tabMoney: "Movements", tabExpenses: "Expenses", tabShop: "Market", tabEuWages: "EU Min Wages",
           tabCalc: "Calculator", tabForecast: "Forecasts", tabGoals: "Goals", tabPricing: "Buy PRO", tabContact: "Contacts",
           offlineBadge: "🔒 100% Local on device (no server)",
@@ -809,7 +809,7 @@
           pricingTitle: "💳 Plans & PRO License Activation",
           contactTitle: "📩 Contacts & Privacy"
         },
-        de: {
+        de: {lblYear: "📆 Jahr", lblMonth: "🗓️ Monat", carBonusShort: "Fahrtbonus", rentShort: "Wohnung / Miete", lblCarBonus: "🚗 Fahrtbonus / Mon.", lblRate: "Netto / Stunde", lblHours: "Stunden / Schicht", lblWorkplace: "Firma / Werk", lblDept: "Standardabteilung", lblName: "Name", m01: "01 • Januar", m02: "02 • Februar", m03: "03 • März", m04: "04 • April", m05: "05 • Mai", m06: "06 • Juni", m07: "07 • Juli", m08: "08 • August", m09: "09 • September", m10: "10 • Oktober", m11: "11 • November", m12: "12 • Dezember", yrSuffix: "", kpiWorked: "✅ Gearbeitet", daysShort: "Tage", hrsShort: "Std.", kpiAdvances: "💵 Freitagsvorschüsse", kpiNetSalary: "💰 Nettolohn", weekLabel: "Woche", autoFill: "⚡ Automatisch füllen", clearBtn: "Löschen", lblWeekShift: "🔄 Schicht für Woche", lblWeekDept: "🏭 Abteilung für Woche", shift1: "1. Frühschicht ☀️", shift2: "2. Spätschicht 🌆", shift3: "3. Nachtschicht 🌙", fridayAdvance: "Freitagsvorschuss", stOk: "OK", stOff: "Frei", stFree: "Offen", 
           tabShifts: "Schichten", tabMoney: "Umsätze", tabExpenses: "Ausgaben", tabShop: "Markt", tabEuWages: "EU-Mindestlohn",
           tabCalc: "Rechner", tabForecast: "Prognosen", tabGoals: "Ziele", tabPricing: "PRO Kaufen", tabContact: "Kontakte",
           offlineBadge: "🔒 100% Lokal auf dem Gerät (kein Server)",
@@ -1890,7 +1890,7 @@
           `<option value="${c.code}" ${c.code === state.currency ? "selected" : ""}>${c.code} (${c.symbol})</option>`
         ).join("");
         let yHtml = "";
-        for (let y = 2024; y <= 2035; y++) yHtml += `<option value="${y}">${y} г.</option>`;
+        for (let y = 2024; y <= 2035; y++) yHtml += `<option value="${y}">${y} ${tr("yrSuffix")}</option>`;
         document.getElementById("shiftYearSelect").innerHTML = yHtml;
         document.getElementById("shiftYearSelect").value = String(state.selectedYear);
         document.getElementById("shiftMonthSelect").value = String(state.selectedMonth).padStart(2, "0");
@@ -2019,9 +2019,9 @@
         document.getElementById("inpRentAmountMonth").value = Math.round(state.rentAmountEur * cur.rateFromEur);
 
         document.getElementById("shiftKpiGrid").innerHTML = `
-          <div class="kpi-box"><div class="kpi-lbl">✅ Отработени</div><div class="kpi-val" style="color:var(--green);">${met.workedDays} дни (${met.hrsTotal.toFixed(1)} ч)</div></div>
-          <div class="kpi-box"><div class="kpi-lbl">💵 Петъчни аванси</div><div class="kpi-val" style="color:var(--amber);">-${formatMoney(met.advancesEur)}</div></div>
-          <div class="kpi-box"><div class="kpi-lbl">💰 Чиста заплата</div><div class="kpi-val" style="color:var(--primary);">${formatMoney(met.netSalaryEur)}</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">${tr("kpiWorked")}</div><div class="kpi-val" style="color:var(--green);">${met.workedDays} ${tr("daysShort")} (${met.hrsTotal.toFixed(1)} ${tr("hrsShort")})</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">${tr("kpiAdvances")}</div><div class="kpi-val" style="color:var(--amber);">-${formatMoney(met.advancesEur)}</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">${tr("kpiNetSalary")}</div><div class="kpi-val" style="color:var(--primary);">${formatMoney(met.netSalaryEur)}</div></div>
         `;
 
         document.getElementById("weeklyShiftsContainer").innerHTML = met.weeks.map((wk, wIdx) => {
@@ -2029,30 +2029,30 @@
           const dispAdv = Math.round(wcfg.advAmountEur * cur.rateFromEur);
           return `<div class="week-block">
             <div class="week-header">
-              <div class="week-title">📆 Седмица ${wIdx + 1} (${wk[0].d} – ${wk[wk.length - 1].d}.${String(m).padStart(2, "0")})</div>
+              <div class="week-title">📆 ${tr("weekLabel")} ${wIdx + 1} (${wk[0].d} – ${wk[wk.length - 1].d}.${String(m).padStart(2, "0")})</div>
               <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-primary btn-sm" data-fill-wk="${wIdx}">⚡ Автоматично попълване</button>
-                <button type="button" class="btn btn-sm" data-clr-wk="${wIdx}">Изчисти</button>
+                <button type="button" class="btn btn-primary btn-sm" data-fill-wk="${wIdx}">${tr("autoFill")}</button>
+                <button type="button" class="btn btn-sm" data-clr-wk="${wIdx}">${tr("clearBtn")}</button>
               </div>
             </div>
             <div class="grid-2" style="margin-bottom:6px;">
               <div class="field">
-                <label>🔄 Смяна за седмицата</label>
+                <label>${tr("lblWeekShift")}</label>
                 <select data-wk-shift-sel="${wIdx}">
-                  <option value="1" ${wcfg.shift === "1" ? "selected" : ""}>1-ва Първа ☀️</option>
-                  <option value="2" ${wcfg.shift === "2" ? "selected" : ""}>2-ра Втора 🌆</option>
-                  <option value="3" ${wcfg.shift === "3" ? "selected" : ""}>3-та Нощна 🌙</option>
+                  <option value="1" ${wcfg.shift === "1" ? "selected" : ""}>${tr("shift1")}</option>
+                  <option value="2" ${wcfg.shift === "2" ? "selected" : ""}>${tr("shift2")}</option>
+                  <option value="3" ${wcfg.shift === "3" ? "selected" : ""}>${tr("shift3")}</option>
                 </select>
               </div>
               <div class="field">
-                <label>🏭 Отдел за седмицата</label>
+                <label>${tr("lblWeekDept")}</label>
                 <select data-wk-dept-sel="${wIdx}">
                   ${DEPARTMENTS.map(d => `<option value="${d}" ${d === wcfg.dept ? "selected" : ""}>${d}</option>`).join("")}
                 </select>
               </div>
             </div>
             <div class="advance-pill ${wcfg.advTaken ? "taken" : ""}" data-adv-toggle="${wIdx}">
-              <span style="font-size:12px;font-weight:800;">${wcfg.advTaken ? "☑️" : "⬜"} Петъчен аванс (Седмица ${wIdx + 1})</span>
+              <span style="font-size:12px;font-weight:800;">${wcfg.advTaken ? "☑️" : "⬜"} ${tr("fridayAdvance")} (${tr("weekLabel")} ${wIdx + 1})</span>
               <div>
                 <input type="number" data-adv-amt="${wIdx}" value="${dispAdv}" step="10" style="width:85px;padding:4px 7px;border:1px solid var(--border);border-radius:8px;font-weight:800;text-align:right;" /> ${cur.symbol}
               </div>
@@ -2062,7 +2062,7 @@
                 const isOk = it.rec && it.rec.status === "ok";
                 const isOff = it.rec && it.rec.status === "off";
                 const cls = isOk ? "status-ok" : (isOff ? "status-off" : (it.isWk ? "" : "weekend"));
-                const badge = isOk ? "ОК" : (isOff ? "Неработен" : "Свободен");
+                const badge = isOk ? tr("stOk") : (isOff ? tr("stOff") : tr("stFree"));
                 const dept = it.rec ? (it.rec.dept || wcfg.dept) : wcfg.dept;
                 const h = it.rec ? (it.rec.hours || state.profile.hours) : state.profile.hours;
                 return `<div class="day-row-card ${cls}" data-day="${it.dateStr}" data-widx="${wIdx}">
@@ -2738,6 +2738,7 @@
       });
 
       function renderAll() {
+        applyLanguage();
         applyLanguage();
         renderProfileInputs();
         renderWeeklyShifts();
