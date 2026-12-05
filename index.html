@@ -170,8 +170,8 @@
       <div class="header-controls">
         <select id="langSelect" class="pill-select" title="Език"></select>
         <select id="currSelect" class="pill-select" title="Валута"></select>
-        <button type="button" class="btn btn-primary btn-sm hidden" id="btnInstallPwa">📲 Инсталирай</button>
-        <button type="button" class="btn btn-sm" id="btnOpenBackupModal" title="Резервно копие на данните">💾 Архив</button>
+        <button type="button" class="btn btn-primary btn-sm hidden" id="btnInstallPwa" data-i18n="installBtn">📲 Инсталирай</button>
+        <button type="button" class="btn btn-sm" id="btnOpenBackupModal" data-i18n="backupBtn" title="Резервно копие на данните">💾 Архив</button>
       </div>
     </div>
   </header>
@@ -181,10 +181,10 @@
     <div class="license-strip">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span id="licenseStatusBadge" style="font-size:12px;font-weight:900;color:var(--primary);">⏳ 7-дневен безплатен тест</span>
-        <span style="font-size:11px;color:var(--muted);" id="localStorageInfoBadge">🔒 100% Локално на устройството (без сървър)</span>
+        <span style="font-size:11px;color:var(--muted);" id="localStorageInfoBadge" data-i18n="offlineBadge">🔒 100% Локално на устройството (без сървър)</span>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-cyber btn-sm" id="btnOpenLicenseModal">🔑 Активирай PRO ключ</button>
+        <button type="button" class="btn btn-cyber btn-sm" id="btnOpenLicenseModal" data-i18n="activateProBtn">🔑 Активирай PRO ключ</button>
       </div>
     </div>
 
@@ -207,8 +207,8 @@
       <div class="ai-row">
         <button type="button" class="btn btn-cyber btn-sm" id="btnVoiceAi">🎙️</button>
         <input type="text" id="aiInput" class="ai-input" placeholder="ИИ Асистент: кажи команда (напр. „разход 45 храна“, „научи: наем = 600 разход“)..." />
-        <button type="button" class="btn btn-primary btn-sm" id="aiSendBtn">🧠 Изпрати</button>
-        <button type="button" class="btn btn-sm" id="btnOpenAiTrainer">🎓 Обучи</button>
+        <button type="button" class="btn btn-primary btn-sm" id="aiSendBtn" data-i18n="aiSend">🧠 Изпрати</button>
+        <button type="button" class="btn btn-sm" id="btnOpenAiTrainer" data-i18n="aiTrain">🎓 Обучи</button>
       </div>
       <div class="ai-status">
         <span id="aiStatus">🧠 ИИ следи действията ти и учи локално (<b id="aiLearnedCount">0</b> правила).</span>
@@ -220,8 +220,8 @@
     <div id="tab-shifts" class="tab-pane">
       <div class="card">
         <div class="card-title">
-          <span>👤 Профил, Нето ставка, Кола &amp; Наем</span>
-          <button type="button" class="btn btn-cyber btn-sm" data-ai-hint="Оптимизирай смените и бюджета">🧠 ИИ Съвет</button>
+          <span data-i18n="profileTitle">👤 Профил, Нето ставка, Кола &amp; Наем</span>
+          <button type="button" class="btn btn-cyber btn-sm" data-ai-hint="Оптимизирай смените и бюджета" data-i18n="aiAdvice">🧠 ИИ Съвет</button>
         </div>
         <div class="grid-3" style="margin-bottom:8px;">
           <div class="field"><label>Име</label><input type="text" id="inpPersonName" /></div>
@@ -243,11 +243,11 @@
           <div class="field"><label>Часове / смяна</label><input type="number" id="inpPersonHours" step="0.5" /></div>
           <div class="field"><label>🚗 Бонус транспорт / мес.</label><input type="number" id="inpPersonCarBonus" value="0" step="10" /></div>
         </div>
-        <button type="button" class="btn btn-primary" id="btnSavePerson">💾 Запази настройките</button>
+        <button type="button" class="btn btn-primary" id="btnSavePerson" data-i18n="saveSettings">💾 Запази настройките</button>
       </div>
 
       <div class="card">
-        <div class="card-title"><span>📅 График по седмици (1-ви клик = ОК зелено, 2-ри клик = Неработен червено)</span></div>
+        <div class="card-title"><span data-i18n="scheduleTitle">📅 График по седмици (1-ви клик = ОК зелено, 2-ри клик = Неработен червено)</span></div>
         <div class="grid-2" style="margin-bottom:10px;">
           <div class="field"><label>📆 Година</label><select id="shiftYearSelect"></select></div>
           <div class="field">
@@ -284,7 +284,7 @@
     <!-- TAB 2: MOVEMENTS -->
     <div id="tab-money" class="tab-pane hidden">
       <div class="card">
-        <div class="card-title"><span>💸 Движения — Приходи, Разходи, Периодични &amp; Спестявания</span></div>
+        <div class="card-title"><span data-i18n="txTitle">💸 Движения — Приходи, Разходи, Периодични &amp; Спестявания</span></div>
         <div class="grid-2" style="margin-bottom:8px;">
           <div class="field"><label>Тип</label><select id="txType"><option value="income">💰 Приход (+)</option><option value="expense">💸 Разход (-)</option><option value="saving">💎 Спестяване</option></select></div>
           <div class="field"><label>Повторение</label><select id="txRecurring"><option value="once">Еднократно</option><option value="monthly">🔁 Всеки месец</option></select></div>
@@ -297,7 +297,7 @@
         <button type="button" class="btn btn-primary" style="width:100%;" id="btnAddTx">+ Запиши движение</button>
       </div>
       <div class="card">
-        <div class="card-title"><span>📜 Всички движения</span></div>
+        <div class="card-title"><span data-i18n="txAllTitle">📜 Всички движения</span></div>
         <div class="kpi-grid" id="moneyKpiGrid"></div>
         <div class="item-list" id="txListContainer"></div>
       </div>
@@ -306,7 +306,7 @@
     <!-- TAB 3: EXPENSES & RECEIPTS (Stored in IndexedDB directly on device!) -->
     <div id="tab-expenses" class="tab-pane hidden">
       <div class="card">
-        <div class="card-title"><span>🧾 Разходи &amp; Касови бележки (IndexedDB на телефона)</span></div>
+        <div class="card-title"><span data-i18n="expTitle">🧾 Разходи &amp; Касови бележки (IndexedDB на телефона)</span></div>
         <div id="trialReceiptsNotice" class="hidden" style="background:#fff1f2;border:1.5px solid #fecdd3;color:#be123c;padding:10px;border-radius:12px;font-size:12px;font-weight:800;margin-bottom:10px;">
           🔒 В безплатния тестов период качването и прегледът на снимки/PDF бележки са заключени. Активирай PRO ключ!
         </div>
@@ -324,7 +324,7 @@
       </div>
       <div class="card">
         <div class="card-title">
-          <span>📊 Архив на всички разходи и бележки</span>
+          <span data-i18n="expArchiveTitle">📊 Архив на всички разходи и бележки</span>
           <span id="expensesTotalBadge" style="color:var(--red);font-weight:900;"></span>
         </div>
         <div class="item-list" id="expensesListContainer"></div>
@@ -335,15 +335,15 @@
     <div id="tab-shop" class="tab-pane hidden">
       <div class="card">
         <div class="card-title">
-          <span>🛒 Пазар — 8 категории × 300 продукта</span>
-          <button type="button" class="btn btn-cyber btn-sm" id="btnGenerateAiBasket">🧠 ИИ 4-седмична кошница</button>
+          <span data-i18n="shopTitle">🛒 Пазар — 8 категории × 300 продукта</span>
+          <button type="button" class="btn btn-cyber btn-sm" id="btnGenerateAiBasket" data-i18n="shopAiBasket">🧠 ИИ 4-седмична кошница</button>
         </div>
         <div id="aiWeeklyBasketBox" class="hidden" style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:14px;padding:10px;margin-bottom:10px;"></div>
         <div class="grid-2" style="margin-bottom:8px;">
           <div class="field"><input type="text" id="shopSearchInput" placeholder="🔍 Търси сред 2,400 продукта..." /></div>
           <div class="field" style="display:flex;gap:6px;">
             <input type="text" id="customProdInput" placeholder="+ Нов продукт..." />
-            <button type="button" class="btn btn-primary btn-sm" id="btnAddCustomProd">Добави</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnAddCustomProd" data-i18n="shopAdd">Добави</button>
           </div>
         </div>
         <div class="cat-grid" id="shopCategoryButtons"></div>
@@ -351,7 +351,7 @@
         <div class="prod-grid" id="shopProductCatalog"></div>
       </div>
       <div class="card">
-        <div class="card-title"><span>📋 Списък за пазаруване (с отметка при покупка)</span></div>
+        <div class="card-title"><span data-i18n="shopListTitle">📋 Списък за пазаруване (с отметка при покупка)</span></div>
         <div class="item-list" id="activeShopListContainer"></div>
       </div>
     </div>
@@ -360,7 +360,7 @@
     <div id="tab-euwages" class="tab-pane hidden">
       <div class="card">
         <div class="card-title">
-          <span>🇪🇺 Минимални работни заплати в Европа (Бруто и Нето)</span>
+          <span data-i18n="euTitle">🇪🇺 Минимални работни заплати в Европа (Бруто и Нето)</span>
           <div style="display:flex;gap:6px;align-items:center;">
             <select id="euWageYearSelect" class="pill-select">
               <option value="2024">2024 г.</option>
@@ -384,7 +384,7 @@
     <!-- TAB 6: CALCULATOR -->
     <div id="tab-calc" class="tab-pane hidden">
       <div class="card">
-        <div class="card-title"><span>🧮 Калкулатор</span></div>
+        <div class="card-title"><span data-i18n="calcTitle">🧮 Калкулатор</span></div>
         <div class="calc-display" id="handheldCalcDisplay">0</div>
         <div class="calc-keys" id="handheldCalcKeys">
           <button type="button" class="calc-key clr" data-ck="C">C</button>
@@ -418,8 +418,8 @@
       </div>
       <div id="forecastMainWrap" class="card">
         <div class="card-title">
-          <span>📈 12-месечни Финансови Прогнози</span>
-          <button type="button" class="btn btn-cyber btn-sm" id="btnAiAutoForecast">🧠 ИИ Авто-прогноза</button>
+          <span data-i18n="fcTitle">📈 12-месечни Финансови Прогнози</span>
+          <button type="button" class="btn btn-cyber btn-sm" id="btnAiAutoForecast" data-i18n="fcAutoBtn">🧠 ИИ Авто-прогноза</button>
         </div>
         <div class="grid-3" style="margin-bottom:9px;">
           <div class="field"><label>📅 Начална дата</label><input type="date" id="fcStartDate" /></div>
@@ -451,7 +451,7 @@
     <!-- TAB 8: GOALS -->
     <div id="tab-goals" class="tab-pane hidden">
       <div class="card">
-        <div class="card-title"><span>💎 Лични финансови цели</span></div>
+        <div class="card-title"><span data-i18n="goalsTitle">💎 Лични финансови цели</span></div>
         <div class="grid-3" style="margin-bottom:9px;">
           <div class="field"><label>Име на целта</label><input type="text" id="goalTitle" placeholder="Автомобил / Резерв" /></div>
           <div class="field"><label>Целева сума</label><input type="number" id="goalTarget" placeholder="10000" /></div>
@@ -465,7 +465,7 @@
     <!-- TAB 9: BUY PRO & ACTIVATE LICENSE -->
     <div id="tab-pricing" class="tab-pane hidden">
       <div class="card">
-        <div class="card-title"><span>💳 Планове и Активиране на PRO Лиценз</span></div>
+        <div class="card-title"><span data-i18n="pricingTitle">💳 Планове и Активиране на PRO Лиценз</span></div>
         <div class="grid-3" style="margin-bottom:14px;">
           <div style="background:#f8fafc;border:1.5px solid var(--border);border-radius:16px;padding:14px;">
             <div style="font-weight:900;color:var(--muted);">7-DAY FREE TRIAL</div>
@@ -503,7 +503,7 @@
     <!-- TAB 10: CONTACTS + LEGAL PRIVACY NOTE -->
     <div id="tab-contact" class="tab-pane hidden">
       <div class="card">
-        <div class="card-title"><span>📩 Контакти &amp; Поверителност</span></div>
+        <div class="card-title"><span data-i18n="contactTitle">📩 Контакти &amp; Поверителност</span></div>
         <div style="background:#f8fafc;border:1.5px solid var(--border);border-radius:16px;padding:15px;line-height:1.8;margin-bottom:10px;">
           <div style="font-size:16px;font-weight:900;color:var(--primary);">👤 Venelin Kolev</div>
           <div style="font-size:13.5px;font-weight:700;color:var(--muted);">📍 Чехия</div>
@@ -699,12 +699,920 @@
         ]
       };
 
-      const I18N = {
-        bg: { tabShifts: "Смени", tabMoney: "Движения", tabExpenses: "Разходи", tabShop: "Пазар", tabEuWages: "МРЗ Европа", tabCalc: "Калкулатор", tabForecast: "Прогнози", tabGoals: "Цели", tabPricing: "Покупка PRO", tabContact: "Контакти" },
-        cs: { tabShifts: "Směny", tabMoney: "Pohyby", tabExpenses: "Výdaje", tabShop: "Nákup", tabEuWages: "Min. mzdy EU", tabCalc: "Kalkulačka", tabForecast: "Prognózy", tabGoals: "Cíle", tabPricing: "Koupit PRO", tabContact: "Kontakty" },
-        en: { tabShifts: "Shifts", tabMoney: "Movements", tabExpenses: "Expenses", tabShop: "Market", tabEuWages: "EU Min Wages", tabCalc: "Calculator", tabForecast: "Forecasts", tabGoals: "Goals", tabPricing: "Buy PRO", tabContact: "Contacts" },
-        de: { tabShifts: "Schichten", tabMoney: "Umsätze", tabExpenses: "Ausgaben", tabShop: "Markt", tabEuWages: "EU-Mindestlohn", tabCalc: "Rechner", tabForecast: "Prognosen", tabGoals: "Ziele", tabPricing: "PRO Kaufen", tabContact: "Kontakte" }
+            const FULL_I18N = {
+        bg: {
+          tabShifts: "Смени", tabMoney: "Движения", tabExpenses: "Разходи", tabShop: "Пазар", tabEuWages: "МРЗ Европа",
+          tabCalc: "Калкулатор", tabForecast: "Прогнози", tabGoals: "Цели", tabPricing: "Покупка PRO", tabContact: "Контакти",
+          offlineBadge: "🔒 100% Локално на устройството (без сървър)",
+          activateProBtn: "🔑 Активирай PRO ключ",
+          backupBtn: "💾 Архив",
+          installBtn: "📲 Инсталирай",
+          aiPlaceholder: "ИИ Асистент: кажи команда (напр. „разход 45 храна“, „научи: наем = 600 разход“)...",
+          aiSend: "🧠 Изпрати",
+          aiTrain: "🎓 Обучи",
+          aiReady: "🧠 ИИ следи действията ти и учи локално ({n} правила).",
+          trialActive: "⏳ Безплатен тест: остават {d} дни",
+          trialExpired: "⌛ Тестовият период изтече • Активирай PRO",
+          proUnlocked: "✅ PRO ЛИЦЕНЗ АКТИВИРАН (Пълен достъп)",
+          profileTitle: "👤 Профил, Нето ставка, Кола & Наем",
+          aiAdvice: "🧠 ИИ Съвет",
+          saveSettings: "💾 Запази настройките",
+          scheduleTitle: "📅 График по седмици (1-ви клик = ОК зелено, 2-ри клик = Неработен червено)",
+          txTitle: "💸 Движения — Приходи, Разходи, Периодични & Спестявания",
+          txAllTitle: "📜 Всички движения",
+          expTitle: "🧾 Разходи & Касови бележки (IndexedDB на телефона)",
+          expArchiveTitle: "📊 Архив на всички разходи и бележки",
+          shopTitle: "🛒 Пазар — 8 категории × 300 продукта",
+          shopAiBasket: "🧠 ИИ 4-седмична кошница",
+          shopSearch: "🔍 Търси сред 2,400 продукта...",
+          shopCustom: "+ Нов продукт...",
+          shopAdd: "Добави",
+          shopListTitle: "📋 Списък за пазаруване (с отметка при покупка)",
+          euTitle: "🇪🇺 Минимални работни заплати в Европа (Бруто и Нето)",
+          calcTitle: "🧮 Калкулатор",
+          fcTitle: "📈 12-месечни Финансови Прогнози",
+          fcAutoBtn: "🧠 ИИ Авто-прогноза",
+          goalsTitle: "💎 Лични финансови цели",
+          pricingTitle: "💳 Планове и Активиране на PRO Лиценз",
+          contactTitle: "📩 Контакти & Поверителност"
+        },
+        cs: {
+          tabShifts: "Směny", tabMoney: "Pohyby", tabExpenses: "Výdaje", tabShop: "Nákup", tabEuWages: "Min. mzdy EU",
+          tabCalc: "Kalkulačka", tabForecast: "Prognózy", tabGoals: "Cíle", tabPricing: "Koupit PRO", tabContact: "Kontakty",
+          offlineBadge: "🔒 100% Lokálně v zařízení (bez serveru)",
+          activateProBtn: "🔑 Aktivovat PRO klíč",
+          backupBtn: "💾 Záloha",
+          installBtn: "📲 Instalovat",
+          aiPlaceholder: "AI Asistent: zadej příkaz (např. „výdaj 45 jídlo“, „nauč: nájem = 600 výdaj“)...",
+          aiSend: "🧠 Odeslat",
+          aiTrain: "🎓 Trénink",
+          aiReady: "🧠 AI se učí lokálně ({n} pravidel).",
+          trialActive: "⏳ Zkušební verze: zbývá {d} dní",
+          trialExpired: "⌛ Zkušební doba vypršela • Aktivujte PRO",
+          proUnlocked: "✅ PRO LICENCE AKTIVNÍ (Plný přístup)",
+          profileTitle: "👤 Profil, Čistá sazba, Auto & Nájem",
+          aiAdvice: "🧠 AI Tip",
+          saveSettings: "💾 Uložit nastavení",
+          scheduleTitle: "📅 Týdenní rozpis (1. klik = OK zeleně, 2. klik = Volno červeně)",
+          txTitle: "💸 Pohyby — Příjmy, Výdaje, Pravidelné & Úspory",
+          txAllTitle: "📜 Všechny pohyby",
+          expTitle: "🧾 Výdaje & Účtenky (IndexedDB v telefonu)",
+          expArchiveTitle: "📊 Archiv všech výdajů a účtenek",
+          shopTitle: "🛒 Nákup — 8 kategorií × 300 položek",
+          shopAiBasket: "🧠 AI 4týdenní nákupní košík",
+          shopSearch: "🔍 Hledat mezi 2 400 položkami...",
+          shopCustom: "+ Nový produkt...",
+          shopAdd: "Přidat",
+          shopListTitle: "📋 Nákupní seznam",
+          euTitle: "🇪🇺 Minimální mzdy v Evropě (Hrubá a Čistá)",
+          calcTitle: "🧮 Kalkulačka",
+          fcTitle: "📈 12měsíční Finanční Prognózy",
+          fcAutoBtn: "🧠 AI Auto-prognóza",
+          goalsTitle: "💎 Osobní finanční cíle",
+          pricingTitle: "💳 Plány a Aktivace PRO Licence",
+          contactTitle: "📩 Kontakty & Soukromí"
+        },
+        en: {
+          tabShifts: "Shifts", tabMoney: "Movements", tabExpenses: "Expenses", tabShop: "Market", tabEuWages: "EU Min Wages",
+          tabCalc: "Calculator", tabForecast: "Forecasts", tabGoals: "Goals", tabPricing: "Buy PRO", tabContact: "Contacts",
+          offlineBadge: "🔒 100% Local on device (no server)",
+          activateProBtn: "🔑 Activate PRO Key",
+          backupBtn: "💾 Backup",
+          installBtn: "📲 Install",
+          aiPlaceholder: "AI Assistant: enter command (e.g. \"expense 45 food\", \"learn: rent = 600 expense\")...",
+          aiSend: "🧠 Send",
+          aiTrain: "🎓 Train",
+          aiReady: "🧠 AI learns locally on device ({n} rules).",
+          trialActive: "⏳ Free trial: {d} days left",
+          trialExpired: "⌛ Free trial expired • Activate PRO",
+          proUnlocked: "✅ PRO LICENSE ACTIVE (Full access)",
+          profileTitle: "👤 Profile, Net Rate, Car & Rent",
+          aiAdvice: "🧠 AI Tip",
+          saveSettings: "💾 Save settings",
+          scheduleTitle: "📅 Weekly Schedule (1st click = OK green, 2nd click = Off red)",
+          txTitle: "💸 Movements — Income, Expenses, Recurring & Savings",
+          txAllTitle: "📜 All movements",
+          expTitle: "🧾 Expenses & Receipts (Device IndexedDB)",
+          expArchiveTitle: "📊 Archive of expenses & receipts",
+          shopTitle: "🛒 Market — 8 categories × 300 items",
+          shopAiBasket: "🧠 AI 4-week grocery basket",
+          shopSearch: "🔍 Search 2,400 products...",
+          shopCustom: "+ New item...",
+          shopAdd: "Add",
+          shopListTitle: "📋 Shopping list",
+          euTitle: "🇪🇺 European Minimum Wages (Gross & Net)",
+          calcTitle: "🧮 Calculator",
+          fcTitle: "📈 12-Month Financial Forecasts",
+          fcAutoBtn: "🧠 AI Auto-Forecast",
+          goalsTitle: "💎 Personal financial goals",
+          pricingTitle: "💳 Plans & PRO License Activation",
+          contactTitle: "📩 Contacts & Privacy"
+        },
+        de: {
+          tabShifts: "Schichten", tabMoney: "Umsätze", tabExpenses: "Ausgaben", tabShop: "Markt", tabEuWages: "EU-Mindestlohn",
+          tabCalc: "Rechner", tabForecast: "Prognosen", tabGoals: "Ziele", tabPricing: "PRO Kaufen", tabContact: "Kontakte",
+          offlineBadge: "🔒 100% Lokal auf dem Gerät (kein Server)",
+          activateProBtn: "🔑 PRO-Schlüssel aktivieren",
+          backupBtn: "💾 Backup",
+          installBtn: "📲 Installieren",
+          aiPlaceholder: "KI-Assistent: Befehl eingeben (z. B. „Ausgabe 45 Essen“)...",
+          aiSend: "🧠 Senden",
+          aiTrain: "🎓 Trainieren",
+          aiReady: "🧠 KI lernt lokal auf dem Gerät ({n} Regeln).",
+          trialActive: "⏳ Testphase: noch {d} Tage",
+          trialExpired: "⌛ Testphase abgelaufen • PRO aktivieren",
+          proUnlocked: "✅ PRO-LIZENZ AKTIV (Vollzugriff)",
+          profileTitle: "👤 Profil, Nettolohn, Auto & Miete",
+          aiAdvice: "🧠 KI-Tipp",
+          saveSettings: "💾 Einstellungen speichern",
+          scheduleTitle: "📅 Wochenplan (1. Klick = OK grün, 2. Klick = Frei rot)",
+          txTitle: "💸 Umsätze — Einnahmen, Ausgaben, Abo & Sparen",
+          txAllTitle: "📜 Alle Buchungen",
+          expTitle: "🧾 Ausgaben & Belege (Geräte-IndexedDB)",
+          expArchiveTitle: "📊 Archiv aller Ausgaben & Belege",
+          shopTitle: "🛒 Markt — 8 Kategorien × 300 Artikel",
+          shopAiBasket: "🧠 KI 4-Wochen-Einkaufskorb",
+          shopSearch: "🔍 2.400 Produkte durchsuchen...",
+          shopCustom: "+ Neuer Artikel...",
+          shopAdd: "Hinzufügen",
+          shopListTitle: "📋 Einkaufsliste",
+          euTitle: "🇪🇺 Mindestlöhne in Europa (Brutto & Netto)",
+          calcTitle: "🧮 Rechner",
+          fcTitle: "📈 12-Monats-Finanzprognosen",
+          fcAutoBtn: "🧠 KI Auto-Prognose",
+          goalsTitle: "💎 Persönliche Finanzziele",
+          pricingTitle: "💳 Tarife & PRO-Lizenz aktivieren",
+          contactTitle: "📩 Kontakt & Datenschutz"
+        },
+        sk: {
+          tabShifts: "Zmeny", tabMoney: "Pohyby", tabExpenses: "Výdavky", tabShop: "Nákup", tabEuWages: "Min. mzdy EÚ",
+          tabCalc: "Kalkulačka", tabForecast: "Prognózy", tabGoals: "Ciele", tabPricing: "Kúpiť PRO", tabContact: "Kontakty",
+          offlineBadge: "🔒 100% Lokálne v zariadení (bez servera)",
+          activateProBtn: "🔑 Aktivovať PRO kľúč",
+          backupBtn: "💾 Záloha",
+          installBtn: "📲 Inštalovať",
+          aiPlaceholder: "AI Asistent: zadaj príkaz...",
+          aiSend: "🧠 Odoslať",
+          aiTrain: "🎓 Tréning",
+          aiReady: "🧠 AI sa učí lokálne ({n} pravidiel).",
+          trialActive: "⏳ Skúšobná verzia: zostáva {d} dní",
+          trialExpired: "⌛ Skúšobná doba vypršala • Aktivujte PRO",
+          proUnlocked: "✅ PRO LICENCIA AKTÍVNA",
+          profileTitle: "👤 Profil, Čistá sadzba, Auto & Nájom",
+          aiAdvice: "🧠 AI Tip",
+          saveSettings: "💾 Uložiť nastavenia",
+          scheduleTitle: "📅 Týždenný rozpis",
+          txTitle: "💸 Pohyby — Príjmy, Výdavky & Úspory",
+          txAllTitle: "📜 Všetky pohyby",
+          expTitle: "🧾 Výdavky & Bločky (IndexedDB)",
+          expArchiveTitle: "📊 Archív výdavkov a bločkov",
+          shopTitle: "🛒 Nákup — 8 kategórií × 300 položiek",
+          shopAiBasket: "🧠 AI 4-týždňový košík",
+          shopSearch: "🔍 Hľadať v 2 400 položkách...",
+          shopCustom: "+ Nová položka...",
+          shopAdd: "Pridať",
+          shopListTitle: "📋 Nákupný zoznam",
+          euTitle: "🇪🇺 Minimálne mzdy v Európe",
+          calcTitle: "🧮 Kalkulačka",
+          fcTitle: "📈 12-mesačné Finančné Prognózy",
+          fcAutoBtn: "🧠 AI Auto-prognóza",
+          goalsTitle: "💎 Osobné finančné ciele",
+          pricingTitle: "💳 Plány a Aktivácia PRO Licencie",
+          contactTitle: "📩 Kontakty & Súkromie"
+        },
+        pl: {
+          tabShifts: "Zmiany", tabMoney: "Finanse", tabExpenses: "Wydatki", tabShop: "Zakupy", tabEuWages: "Płace min. UE",
+          tabCalc: "Kalkulator", tabForecast: "Prognozy", tabGoals: "Cele", tabPricing: "Kup PRO", tabContact: "Kontakt",
+          offlineBadge: "🔒 100% Lokalnie na urządzeniu (bez serwera)",
+          activateProBtn: "🔑 Aktywuj klucz PRO",
+          backupBtn: "💾 Kopia",
+          installBtn: "📲 Zainstaluj",
+          aiPlaceholder: "Asystent AI: wpisz polecenie...",
+          aiSend: "🧠 Wyślij",
+          aiTrain: "🎓 Trening",
+          aiReady: "🧠 AI uczy się lokalnie ({n} reguł).",
+          trialActive: "⏳ Okres próbny: zostało {d} dni",
+          trialExpired: "⌛ Okres próbny zakończony • Aktywuj PRO",
+          proUnlocked: "✅ LICENCJA PRO AKTYWNA",
+          profileTitle: "👤 Profil, Stawka netto, Auto i Czynsz",
+          aiAdvice: "🧠 Porada AI",
+          saveSettings: "💾 Zapisz ustawienia",
+          scheduleTitle: "📅 Harmonogram tygodniowy",
+          txTitle: "💸 Finanse — Przychody, Wydatki i Oszczędności",
+          txAllTitle: "📜 Wszystkie operacje",
+          expTitle: "🧾 Wydatki i Paragony (IndexedDB)",
+          expArchiveTitle: "📊 Archiwum wydatków i paragonów",
+          shopTitle: "🛒 Zakupy — 8 kategorii × 300 produktów",
+          shopAiBasket: "🧠 AI Koszyk na 4 tygodnie",
+          shopSearch: "🔍 Szukaj wśród 2 400 produktów...",
+          shopCustom: "+ Nowy produkt...",
+          shopAdd: "Dodaj",
+          shopListTitle: "📋 Lista zakupów",
+          euTitle: "🇪🇺 Płace minimalne w Europie",
+          calcTitle: "🧮 Kalkulator",
+          fcTitle: "📈 12-miesięczne Prognozy Finansowe",
+          fcAutoBtn: "🧠 AI Auto-prognoza",
+          goalsTitle: "💎 Osobiste cele finansowe",
+          pricingTitle: "💳 Plany i Aktywacja Licencji PRO",
+          contactTitle: "📩 Kontakt i Prywatność"
+        },
+        fr: {
+          tabShifts: "Postes", tabMoney: "Flux", tabExpenses: "Dépenses", tabShop: "Marché", tabEuWages: "SMIC Europe",
+          tabCalc: "Calculatrice", tabForecast: "Prévisions", tabGoals: "Objectifs", tabPricing: "Acheter PRO", tabContact: "Contacts",
+          offlineBadge: "🔒 100% Local sur l'appareil (sans serveur)",
+          activateProBtn: "🔑 Activer clé PRO",
+          backupBtn: "💾 Sauvegarde",
+          installBtn: "📲 Installer",
+          aiPlaceholder: "Assistant IA : entrez une commande...",
+          aiSend: "🧠 Envoyer",
+          aiTrain: "🎓 Entraîner",
+          aiReady: "🧠 L'IA apprend localement ({n} règles).",
+          trialActive: "⏳ Essai gratuit : {d} jours restants",
+          trialExpired: "⌛ Essai terminé • Activer PRO",
+          proUnlocked: "✅ LICENCE PRO ACTIVE",
+          profileTitle: "👤 Profil, Taux net, Voiture & Loyer",
+          aiAdvice: "🧠 Conseil IA",
+          saveSettings: "💾 Enregistrer",
+          scheduleTitle: "📅 Planning hebdomadaire",
+          txTitle: "💸 Flux — Revenus, Dépenses & Épargne",
+          txAllTitle: "📜 Toutes les opérations",
+          expTitle: "🧾 Dépenses & Reçus (IndexedDB)",
+          expArchiveTitle: "📊 Archive des dépenses et reçus",
+          shopTitle: "🛒 Marché — 8 catégories × 300 articles",
+          shopAiBasket: "🧠 IA Panier 4 semaines",
+          shopSearch: "🔍 Rechercher parmi 2 400 produits...",
+          shopCustom: "+ Nouvel article...",
+          shopAdd: "Ajouter",
+          shopListTitle: "📋 Liste de courses",
+          euTitle: "🇪🇺 Salaires minimums en Europe",
+          calcTitle: "🧮 Calculatrice",
+          fcTitle: "📈 Prévisions Financières sur 12 Mois",
+          fcAutoBtn: "🧠 IA Auto-prévision",
+          goalsTitle: "💎 Objectifs financiers",
+          pricingTitle: "💳 Offres et Activation Licence PRO",
+          contactTitle: "📩 Contacts & Confidentialité"
+        },
+        es: {
+          tabShifts: "Turnos", tabMoney: "Movimientos", tabExpenses: "Gastos", tabShop: "Mercado", tabEuWages: "SMI Europa",
+          tabCalc: "Calculadora", tabForecast: "Previsiones", tabGoals: "Metas", tabPricing: "Comprar PRO", tabContact: "Contacto",
+          offlineBadge: "🔒 100% Local en el dispositivo (sin servidor)",
+          activateProBtn: "🔑 Activar clave PRO",
+          backupBtn: "💾 Copia",
+          installBtn: "📲 Instalar",
+          aiPlaceholder: "Asistente IA: escribe un comando...",
+          aiSend: "🧠 Enviar",
+          aiTrain: "🎓 Entrenar",
+          aiReady: "🧠 La IA aprende localmente ({n} reglas).",
+          trialActive: "⏳ Prueba gratis: quedan {d} días",
+          trialExpired: "⌛ Prueba finalizada • Activa PRO",
+          proUnlocked: "✅ LICENCIA PRO ACTIVA",
+          profileTitle: "👤 Perfil, Tarifa neta, Coche y Alquiler",
+          aiAdvice: "🧠 Consejo IA",
+          saveSettings: "💾 Guardar ajustes",
+          scheduleTitle: "📅 Horario semanal",
+          txTitle: "💸 Movimientos — Ingresos, Gastos y Ahorros",
+          txAllTitle: "📜 Todos los movimientos",
+          expTitle: "🧾 Gastos y Recibos (IndexedDB)",
+          expArchiveTitle: "📊 Archivo de gastos y recibos",
+          shopTitle: "🛒 Mercado — 8 categorías × 300 productos",
+          shopAiBasket: "🧠 IA Cesta de 4 semanas",
+          shopSearch: "🔍 Buscar entre 2.400 productos...",
+          shopCustom: "+ Nuevo producto...",
+          shopAdd: "Añadir",
+          shopListTitle: "📋 Lista de compras",
+          euTitle: "🇪🇺 Salarios mínimos en Europa",
+          calcTitle: "🧮 Calculadora",
+          fcTitle: "📈 Previsiones Financieras a 12 Meses",
+          fcAutoBtn: "🧠 IA Auto-previsión",
+          goalsTitle: "💎 Metas financieras",
+          pricingTitle: "💳 Planes y Activación PRO",
+          contactTitle: "📩 Contacto y Privacidad"
+        },
+        it: {
+          tabShifts: "Turni", tabMoney: "Movimenti", tabExpenses: "Spese", tabShop: "Spesa", tabEuWages: "Minimi UE",
+          tabCalc: "Calcolatrice", tabForecast: "Previsioni", tabGoals: "Obiettivi", tabPricing: "Acquista PRO", tabContact: "Contatti",
+          offlineBadge: "🔒 100% Locale sul dispositivo (nessun server)",
+          activateProBtn: "🔑 Attiva chiave PRO",
+          backupBtn: "💾 Backup",
+          installBtn: "📲 Installa",
+          aiPlaceholder: "Assistente IA: inserisci un comando...",
+          aiSend: "🧠 Invia",
+          aiTrain: "🎓 Allena",
+          aiReady: "🧠 L'IA impara in locale ({n} regole).",
+          trialActive: "⏳ Prova gratuita: {d} giorni rimasti",
+          trialExpired: "⌛ Prova scaduta • Attiva PRO",
+          proUnlocked: "✅ LICENZA PRO ATTIVA",
+          profileTitle: "👤 Profilo, Netto/ora, Auto e Affitto",
+          aiAdvice: "🧠 Consiglio IA",
+          saveSettings: "💾 Salva impostazioni",
+          scheduleTitle: "📅 Programma settimanale",
+          txTitle: "💸 Movimenti — Entrate, Uscite e Risparmi",
+          txAllTitle: "📜 Tutti i movimenti",
+          expTitle: "🧾 Spese e Scontrini (IndexedDB)",
+          expArchiveTitle: "📊 Archivio spese e scontrini",
+          shopTitle: "🛒 Spesa — 8 categorie × 300 prodotti",
+          shopAiBasket: "🧠 IA Carrello 4 settimane",
+          shopSearch: "🔍 Cerca tra 2.400 prodotti...",
+          shopCustom: "+ Nuovo prodotto...",
+          shopAdd: "Aggiungi",
+          shopListTitle: "📋 Lista della spesa",
+          euTitle: "🇪🇺 Salari minimi in Europa",
+          calcTitle: "🧮 Calcolatrice",
+          fcTitle: "📈 Previsioni Finanziarie a 12 Mesi",
+          fcAutoBtn: "🧠 IA Auto-previsione",
+          goalsTitle: "💎 Obiettivi finanziari",
+          pricingTitle: "💳 Piani e Attivazione PRO",
+          contactTitle: "📩 Contatti e Privacy"
+        },
+        pt: {
+          tabShifts: "Turnos", tabMoney: "Movimentos", tabExpenses: "Despesas", tabShop: "Mercado", tabEuWages: "Sal. Mín. UE",
+          tabCalc: "Calculadora", tabForecast: "Previsões", tabGoals: "Metas", tabPricing: "Comprar PRO", tabContact: "Contactos",
+          offlineBadge: "🔒 100% Local no dispositivo (sem servidor)",
+          activateProBtn: "🔑 Ativar chave PRO",
+          backupBtn: "💾 Cópia",
+          installBtn: "📲 Instalar",
+          aiPlaceholder: "Assistente IA: digite um comando...",
+          aiSend: "🧠 Enviar",
+          aiTrain: "🎓 Treinar",
+          aiReady: "🧠 IA aprende localmente ({n} regras).",
+          trialActive: "⏳ Teste grátis: {d} dias restantes",
+          trialExpired: "⌛ Teste expirado • Ativar PRO",
+          proUnlocked: "✅ LICENÇA PRO ATIVA",
+          profileTitle: "👤 Perfil, Valor Líquido, Carro e Renda",
+          aiAdvice: "🧠 Dica IA",
+          saveSettings: "💾 Guardar definições",
+          scheduleTitle: "📅 Escala semanal",
+          txTitle: "💸 Movimentos — Receitas, Despesas e Poupança",
+          txAllTitle: "📜 Todos os movimentos",
+          expTitle: "🧾 Despesas e Talões (IndexedDB)",
+          expArchiveTitle: "📊 Arquivo de despesas e talões",
+          shopTitle: "🛒 Mercado — 8 categorias × 300 produtos",
+          shopAiBasket: "🧠 IA Carrinho de 4 semanas",
+          shopSearch: "🔍 Pesquisar em 2.400 produtos...",
+          shopCustom: "+ Novo produto...",
+          shopAdd: "Adicionar",
+          shopListTitle: "📋 Lista de compras",
+          euTitle: "🇪🇺 Salários mínimos na Europa",
+          calcTitle: "🧮 Calculadora",
+          fcTitle: "📈 Previsões Financeiras a 12 Meses",
+          fcAutoBtn: "🧠 IA Auto-previsão",
+          goalsTitle: "💎 Metas financeiras",
+          pricingTitle: "💳 Planos e Ativação PRO",
+          contactTitle: "📩 Contactos e Privacidade"
+        },
+        nl: {
+          tabShifts: "Diensten", tabMoney: "Bewegingen", tabExpenses: "Uitgaven", tabShop: "Markt", tabEuWages: "EU Min. Loon",
+          tabCalc: "Rekenmachine", tabForecast: "Prognoses", tabGoals: "Doelen", tabPricing: "Koop PRO", tabContact: "Contact",
+          offlineBadge: "🔒 100% Lokaal op apparaat (geen server)",
+          activateProBtn: "🔑 Activeer PRO-sleutel",
+          backupBtn: "💾 Back-up",
+          installBtn: "📲 Installeren",
+          aiPlaceholder: "AI-assistent: voer een opdracht in...",
+          aiSend: "🧠 Verstuur",
+          aiTrain: "🎓 Trainen",
+          aiReady: "🧠 AI leert lokaal ({n} regels).",
+          trialActive: "⏳ Gratis proef: nog {d} dagen",
+          trialExpired: "⌛ Proefperiode verlopen • Activeer PRO",
+          proUnlocked: "✅ PRO-LICENTIE ACTIEF",
+          profileTitle: "👤 Profiel, Netto uurloon, Auto & Huur",
+          aiAdvice: "🧠 AI-tip",
+          saveSettings: "💾 Instellingen opslaan",
+          scheduleTitle: "📅 Weekrooster",
+          txTitle: "💸 Bewegingen — Inkomsten, Uitgaven & Sparen",
+          txAllTitle: "📜 Alle bewegingen",
+          expTitle: "🧾 Uitgaven & Bonnen (IndexedDB)",
+          expArchiveTitle: "📊 Archief van uitgaven en bonnen",
+          shopTitle: "🛒 Markt — 8 categorieën × 300 producten",
+          shopAiBasket: "🧠 AI 4-weken boodschappenmand",
+          shopSearch: "🔍 Zoek in 2.400 producten...",
+          shopCustom: "+ Nieuw product...",
+          shopAdd: "Toevoegen",
+          shopListTitle: "📋 Boodschappenlijst",
+          euTitle: "🇪🇺 Minimumlonen in Europa",
+          calcTitle: "🧮 Rekenmachine",
+          fcTitle: "📈 12-Maanden Financiële Prognoses",
+          fcAutoBtn: "🧠 AI Auto-prognose",
+          goalsTitle: "💎 Persoonlijke financiële doelen",
+          pricingTitle: "💳 Plannen & PRO Activeren",
+          contactTitle: "📩 Contact & Privacy"
+        },
+        ro: {
+          tabShifts: "Schimburi", tabMoney: "Tranzacții", tabExpenses: "Cheltuieli", tabShop: "Piață", tabEuWages: "Sal. Min. UE",
+          tabCalc: "Calculator", tabForecast: "Prognoze", tabGoals: "Obiective", tabPricing: "Cumpără PRO", tabContact: "Contact",
+          offlineBadge: "🔒 100% Local pe dispozitiv (fără server)",
+          activateProBtn: "🔑 Activează cheia PRO",
+          backupBtn: "💾 Backup",
+          installBtn: "📲 Instalează",
+          aiPlaceholder: "Asistent AI: scrie o comandă...",
+          aiSend: "🧠 Trimite",
+          aiTrain: "🎓 Antrenează",
+          aiReady: "🧠 AI învață local ({n} reguli).",
+          trialActive: "⏳ Probă gratuită: {d} zile rămase",
+          trialExpired: "⌛ Perioada de probă a expirat • Activează PRO",
+          proUnlocked: "✅ LICENȚĂ PRO ACTIVĂ",
+          profileTitle: "👤 Profil, Tarif net, Mașină & Chirie",
+          aiAdvice: "🧠 Sfat AI",
+          saveSettings: "💾 Salvează setările",
+          scheduleTitle: "📅 Program săptămânal",
+          txTitle: "💸 Tranzacții — Venituri, Cheltuieli & Economii",
+          txAllTitle: "📜 Toate tranzacțiile",
+          expTitle: "🧾 Cheltuieli & Bonuri (IndexedDB)",
+          expArchiveTitle: "📊 Arhiva cheltuielilor și bonurilor",
+          shopTitle: "🛒 Piață — 8 categorii × 300 produse",
+          shopAiBasket: "🧠 AI Coș pe 4 săptămâni",
+          shopSearch: "🔍 Caută în 2.400 produse...",
+          shopCustom: "+ Produs nou...",
+          shopAdd: "Adaugă",
+          shopListTitle: "📋 Listă de cumpărături",
+          euTitle: "🇪🇺 Salarii minime în Europa",
+          calcTitle: "🧮 Calculator",
+          fcTitle: "📈 Prognoze Financiare pe 12 Luni",
+          fcAutoBtn: "🧠 AI Auto-prognoză",
+          goalsTitle: "💎 Obiective financiare",
+          pricingTitle: "💳 Planuri și Activare PRO",
+          contactTitle: "📩 Contact & Confidențialitate"
+        },
+        el: {
+          tabShifts: "Βάρδιες", tabMoney: "Κινήσεις", tabExpenses: "Έξοδα", tabShop: "Αγορά", tabEuWages: "Κατώτατοι ΕΕ",
+          tabCalc: "Αριθμομηχανή", tabForecast: "Προβλέψεις", tabGoals: "Στόχοι", tabPricing: "Αγορά PRO", tabContact: "Επικοινωνία",
+          offlineBadge: "🔒 100% Τοπικά στη συσκευή (χωρίς διακομιστή)",
+          activateProBtn: "🔑 Ενεργοποίηση κλειδιού PRO",
+          backupBtn: "💾 Αντίγραφο",
+          installBtn: "📲 Εγκατάσταση",
+          aiPlaceholder: "Βοηθός AI: δώστε εντολή...",
+          aiSend: "🧠 Αποστολή",
+          aiTrain: "🎓 Εκπαίδευση",
+          aiReady: "🧠 Το AI μαθαίνει τοπικά ({n} κανόνες).",
+          trialActive: "⏳ Δωρεάν δοκιμή: {d} ημέρες",
+          trialExpired: "⌛ Η δοκιμή έληξε • Ενεργοποιήστε PRO",
+          proUnlocked: "✅ ΑΔΕΙΑ PRO ΕΝΕΡΓΗ",
+          profileTitle: "👤 Προφίλ, Καθαρή αμοιβή, Αυτοκίνητο & Ενοίκιο",
+          aiAdvice: "🧠 Συμβουλή AI",
+          saveSettings: "💾 Αποθήκευση ρυθμίσεων",
+          scheduleTitle: "📅 Εβδομαδιαίο πρόγραμμα",
+          txTitle: "💸 Κινήσεις — Έσοδα, Έξοδα & Αποταμίευση",
+          txAllTitle: "📜 Όλες οι κινήσεις",
+          expTitle: "🧾 Έξοδα & Αποδείξεις (IndexedDB)",
+          expArchiveTitle: "📊 Αρχείο εξόδων και αποδείξεων",
+          shopTitle: "🛒 Αγορά — 8 κατηγορίες × 300 προϊόντα",
+          shopAiBasket: "🧠 AI Καλάθι 4 εβδομάδων",
+          shopSearch: "🔍 Αναζήτηση σε 2.400 προϊόντα...",
+          shopCustom: "+ Νέο προϊόν...",
+          shopAdd: "Προσθήκη",
+          shopListTitle: "📋 Λίστα αγορών",
+          euTitle: "🇪🇺 Κατώτατοι μισθοί στην Ευρώπη",
+          calcTitle: "🧮 Αριθμομηχανή",
+          fcTitle: "📈 12μηνες Οικονομικές Προβλέψεις",
+          fcAutoBtn: "🧠 AI Αυτόματη πρόβλεψη",
+          goalsTitle: "💎 Προσωπικοί στόχοι",
+          pricingTitle: "💳 Πλάνα & Ενεργοποίηση PRO",
+          contactTitle: "📩 Επικοινωνία & Απόρρητο"
+        },
+        hu: {
+          tabShifts: "Műszakok", tabMoney: "Mozgások", tabExpenses: "Kiadások", tabShop: "Bevásárlás", tabEuWages: "EU Min. bér",
+          tabCalc: "Számológép", tabForecast: "Előrejelzés", tabGoals: "Célok", tabPricing: "PRO Vétel", tabContact: "Kapcsolat",
+          offlineBadge: "🔒 100% Helyi az eszközön (szerver nélkül)",
+          activateProBtn: "🔑 PRO kulcs aktiválása",
+          backupBtn: "💾 Mentés",
+          installBtn: "📲 Telepítés",
+          aiPlaceholder: "AI Asszisztens: írj be parancsot...",
+          aiSend: "🧠 Küldés",
+          aiTrain: "🎓 Tanítás",
+          aiReady: "🧠 Az AI helyben tanul ({n} szabály).",
+          trialActive: "⏳ Próbaidőszak: {d} nap van hátra",
+          trialExpired: "⌛ Próbaidőszak lejárt • Aktiváld a PRO-t",
+          proUnlocked: "✅ PRO LICENC AKTÍV",
+          profileTitle: "👤 Profil, Nettó órabér, Autó & Bérleti díj",
+          aiAdvice: "🧠 AI Tipp",
+          saveSettings: "💾 Beállítások mentése",
+          scheduleTitle: "📅 Heti beosztás",
+          txTitle: "💸 Mozgások — Bevételek, Kiadások & Megtakarítás",
+          txAllTitle: "📜 Összes mozgás",
+          expTitle: "🧾 Kiadások & Blokkok (IndexedDB)",
+          expArchiveTitle: "📊 Kiadások és blokkok archívuma",
+          shopTitle: "🛒 Bevásárlás — 8 kategória × 300 termék",
+          shopAiBasket: "🧠 AI 4 hetes kosár",
+          shopSearch: "🔍 Keresés 2 400 termék között...",
+          shopCustom: "+ Új termék...",
+          shopAdd: "Hozzáad",
+          shopListTitle: "📋 Bevásárlólista",
+          euTitle: "🇪🇺 Minimálbérek Európában",
+          calcTitle: "🧮 Számológép",
+          fcTitle: "📈 12 Hónapos Pénzügyi Előrejelzés",
+          fcAutoBtn: "🧠 AI Auto-előrejelzés",
+          goalsTitle: "💎 Személyes pénzügyi célok",
+          pricingTitle: "💳 Csomagok & PRO Aktiválás",
+          contactTitle: "📩 Kapcsolat & Adatvédelem"
+        },
+        sv: {
+          tabShifts: "Skift", tabMoney: "Flöden", tabExpenses: "Utgifter", tabShop: "Butik", tabEuWages: "EU Minimilön",
+          tabCalc: "Kalkylator", tabForecast: "Prognoser", tabGoals: "Mål", tabPricing: "Köp PRO", tabContact: "Kontakt",
+          offlineBadge: "🔒 100% Lokalt på enheten (ingen server)",
+          activateProBtn: "🔑 Aktivera PRO-nyckel",
+          backupBtn: "💾 Säkerhetskopia",
+          installBtn: "📲 Installera",
+          aiPlaceholder: "AI-assistent: ange ett kommando...",
+          aiSend: "🧠 Skicka",
+          aiTrain: "🎓 Träna",
+          aiReady: "🧠 AI lär sig lokalt ({n} regler).",
+          trialActive: "⏳ Gratis test: {d} dagar kvar",
+          trialExpired: "⌛ Testperioden slut • Aktivera PRO",
+          proUnlocked: "✅ PRO-LICENS AKTIV",
+          profileTitle: "👤 Profil, Nettolön, Bil & Hyra",
+          aiAdvice: "🧠 AI-tips",
+          saveSettings: "💾 Spara inställningar",
+          scheduleTitle: "📅 Veckoschema",
+          txTitle: "💸 Flöden — Inkomster, Utgifter & Sparande",
+          txAllTitle: "📜 Alla poster",
+          expTitle: "🧾 Utgifter & Kvitton (IndexedDB)",
+          expArchiveTitle: "📊 Arkiv för utgifter och kvitton",
+          shopTitle: "🛒 Butik — 8 kategorier × 300 varor",
+          shopAiBasket: "🧠 AI 4-veckors matkasse",
+          shopSearch: "🔍 Sök bland 2 400 varor...",
+          shopCustom: "+ Ny vara...",
+          shopAdd: "Lägg till",
+          shopListTitle: "📋 Inköpslista",
+          euTitle: "🇪🇺 Minimilöner i Europa",
+          calcTitle: "🧮 Kalkylator",
+          fcTitle: "📈 12-Månaders Ekonomisk Prognos",
+          fcAutoBtn: "🧠 AI Auto-prognos",
+          goalsTitle: "💎 Personliga sparmål",
+          pricingTitle: "💳 Planer & Aktivera PRO",
+          contactTitle: "📩 Kontakt & Integritet"
+        },
+        da: {
+          tabShifts: "Vagter", tabMoney: "Bevægelser", tabExpenses: "Udgifter", tabShop: "Indkøb", tabEuWages: "EU Mindsteløn",
+          tabCalc: "Lommeregner", tabForecast: "Prognoser", tabGoals: "Mål", tabPricing: "Køb PRO", tabContact: "Kontakt",
+          offlineBadge: "🔒 100% Lokalt på enheden (ingen server)",
+          activateProBtn: "🔑 Aktiver PRO-nøgle",
+          backupBtn: "💾 Backup",
+          installBtn: "📲 Installer",
+          aiPlaceholder: "AI-assistent: indtast en kommando...",
+          aiSend: "🧠 Send",
+          aiTrain: "🎓 Træn",
+          aiReady: "🧠 AI lærer lokalt ({n} regler).",
+          trialActive: "⏳ Gratis prøve: {d} dage tilbage",
+          trialExpired: "⌛ Prøveperioden er udløbet • Aktiver PRO",
+          proUnlocked: "✅ PRO-LICENS AKTIV",
+          profileTitle: "👤 Profil, Nettoløn, Bil & Husleje",
+          aiAdvice: "🧠 AI-råd",
+          saveSettings: "💾 Gem indstillinger",
+          scheduleTitle: "📅 Ugeplan",
+          txTitle: "💸 Bevægelser — Indtægter, Udgifter & Opsparing",
+          txAllTitle: "📜 Alle bevægelser",
+          expTitle: "🧾 Udgifter & Kvitteringer (IndexedDB)",
+          expArchiveTitle: "📊 Arkiv over udgifter og kvitteringer",
+          shopTitle: "🛒 Indkøb — 8 kategorier × 300 varer",
+          shopAiBasket: "🧠 AI 4-ugers indkøbskurv",
+          shopSearch: "🔍 Søg blandt 2.400 varer...",
+          shopCustom: "+ Ny vare...",
+          shopAdd: "Tilføj",
+          shopListTitle: "📋 Indkøbsliste",
+          euTitle: "🇪🇺 Mindstelønninger i Europa",
+          calcTitle: "🧮 Lommeregner",
+          fcTitle: "📈 12-Måneders Økonomisk Prognose",
+          fcAutoBtn: "🧠 AI Auto-prognose",
+          goalsTitle: "💎 Personlige mål",
+          pricingTitle: "💳 Planer & PRO-aktivering",
+          contactTitle: "📩 Kontakt & Privatliv"
+        },
+        fi: {
+          tabShifts: "Vuorot", tabMoney: "Tapahtumat", tabExpenses: "Menot", tabShop: "Kauppa", tabEuWages: "EU Minimit",
+          tabCalc: "Laskin", tabForecast: "Ennusteet", tabGoals: "Tavoitteet", tabPricing: "Osta PRO", tabContact: "Yhteystiedot",
+          offlineBadge: "🔒 100% Paikallisesti laitteella (ei palvelinta)",
+          activateProBtn: "🔑 Aktivoi PRO-avain",
+          backupBtn: "💾 Varmuuskopio",
+          installBtn: "📲 Asenna",
+          aiPlaceholder: "AI-avustaja: anna komento...",
+          aiSend: "🧠 Lähetä",
+          aiTrain: "🎓 Opeta",
+          aiReady: "🧠 AI oppii paikallisesti ({n} sääntöä).",
+          trialActive: "⏳ Ilmainen kokeilu: {d} päivää jäljellä",
+          trialExpired: "⌛ Kokeilu päättynyt • Aktivoi PRO",
+          proUnlocked: "✅ PRO-LISENSSI AKTIIVINEN",
+          profileTitle: "👤 Profiili, Nettopalkka, Auto & Vuokra",
+          aiAdvice: "🧠 AI-vinkki",
+          saveSettings: "💾 Tallenna asetukset",
+          scheduleTitle: "📅 Viikkoaikataulu",
+          txTitle: "💸 Tapahtumat — Tulot, Menot & Säästöt",
+          txAllTitle: "📜 Kaikki tapahtumat",
+          expTitle: "🧾 Menot & Kuitit (IndexedDB)",
+          expArchiveTitle: "📊 Menojen ja kuittien arkisto",
+          shopTitle: "🛒 Kauppa — 8 kategoriaa × 300 tuotetta",
+          shopAiBasket: "🧠 AI 4 viikon ostoskori",
+          shopSearch: "🔍 Hae 2 400 tuotteesta...",
+          shopCustom: "+ Uusi tuote...",
+          shopAdd: "Lisää",
+          shopListTitle: "📋 Ostoslista",
+          euTitle: "🇪🇺 Vähimmäispalkat Euroopassa",
+          calcTitle: "🧮 Laskin",
+          fcTitle: "📈 12 Kuukauden Talousennuste",
+          fcAutoBtn: "🧠 AI Auto-ennuste",
+          goalsTitle: "💎 Henkilökohtaiset tavoitteet",
+          pricingTitle: "💳 Paketit & PRO-aktivointi",
+          contactTitle: "📩 Yhteystiedot & Tietosuoja"
+        },
+        no: {
+          tabShifts: "Vakter", tabMoney: "Bevegelser", tabExpenses: "Utgifter", tabShop: "Butikk", tabEuWages: "EU Minstelønn",
+          tabCalc: "Kalkulator", tabForecast: "Prognoser", tabGoals: "Mål", tabPricing: "Kjøp PRO", tabContact: "Kontakt",
+          offlineBadge: "🔒 100% Lokalt på enheten (ingen server)",
+          activateProBtn: "🔑 Aktiver PRO-nøkkel",
+          backupBtn: "💾 Sikkerhetskopi",
+          installBtn: "📲 Installer",
+          aiPlaceholder: "AI-assistent: skriv en kommando...",
+          aiSend: "🧠 Send",
+          aiTrain: "🎓 Tren",
+          aiReady: "🧠 AI lærer lokalt ({n} regler).",
+          trialActive: "⏳ Gratis prøve: {d} dager igjen",
+          trialExpired: "⌛ Prøveperioden er utløpt • Aktiver PRO",
+          proUnlocked: "✅ PRO-LISENS AKTIV",
+          profileTitle: "👤 Profil, Nettolønn, Bil & Leie",
+          aiAdvice: "🧠 AI-tips",
+          saveSettings: "💾 Lagre innstillinger",
+          scheduleTitle: "📅 Ukeplan",
+          txTitle: "💸 Bevegelser — Inntekter, Utgifter & Sparing",
+          txAllTitle: "📜 Alle bevegelser",
+          expTitle: "🧾 Utgifter & Kvitteringer (IndexedDB)",
+          expArchiveTitle: "📊 Arkiv over utgifter og kvitteringer",
+          shopTitle: "🛒 Butikk — 8 kategorier × 300 varer",
+          shopAiBasket: "🧠 AI 4-ukers handlekurv",
+          shopSearch: "🔍 Søk i 2 400 varer...",
+          shopCustom: "+ Ny vare...",
+          shopAdd: "Legg til",
+          shopListTitle: "📋 Handleliste",
+          euTitle: "🇪🇺 Minstelønn i Europa",
+          calcTitle: "🧮 Kalkulator",
+          fcTitle: "📈 12-Måneders Økonomisk Prognose",
+          fcAutoBtn: "🧠 AI Auto-prognose",
+          goalsTitle: "💎 Personlige mål",
+          pricingTitle: "💳 Planer & PRO-aktivering",
+          contactTitle: "📩 Kontakt & Personvern"
+        },
+        hr: {
+          tabShifts: "Smjene", tabMoney: "Promet", tabExpenses: "Troškovi", tabShop: "Trgovina", tabEuWages: "Min. plaće EU",
+          tabCalc: "Kalkulator", tabForecast: "Prognoze", tabGoals: "Ciljevi", tabPricing: "Kupi PRO", tabContact: "Kontakt",
+          offlineBadge: "🔒 100% Lokalno na uređaju (bez poslužitelja)",
+          activateProBtn: "🔑 Aktiviraj PRO ključ",
+          backupBtn: "💾 Sigurnosna kopija",
+          installBtn: "📲 Instaliraj",
+          aiPlaceholder: "AI Asistent: unesi naredbu...",
+          aiSend: "🧠 Pošalji",
+          aiTrain: "🎓 Trening",
+          aiReady: "🧠 AI uči lokalno ({n} pravila).",
+          trialActive: "⏳ Probni period: preostalo {d} dana",
+          trialExpired: "⌛ Probni period je istekao • Aktiviraj PRO",
+          proUnlocked: "✅ PRO LICENCA AKTIVNA",
+          profileTitle: "👤 Profil, Neto satnica, Auto i Stanarina",
+          aiAdvice: "🧠 AI Savjet",
+          saveSettings: "💾 Spremi postavke",
+          scheduleTitle: "📅 Tjedni raspored",
+          txTitle: "💸 Promet — Prihodi, Rashodi i Štednja",
+          txAllTitle: "📜 Sve stavke",
+          expTitle: "🧾 Troškovi i Računi (IndexedDB)",
+          expArchiveTitle: "📊 Arhiva troškova i računa",
+          shopTitle: "🛒 Trgovina — 8 kategorija × 300 artikala",
+          shopAiBasket: "🧠 AI Košarica za 4 tjedna",
+          shopSearch: "🔍 Pretraži 2 400 artikala...",
+          shopCustom: "+ Novi artikl...",
+          shopAdd: "Dodaj",
+          shopListTitle: "📋 Popis za kupnju",
+          euTitle: "🇪🇺 Minimalne plaće u Europi",
+          calcTitle: "🧮 Kalkulator",
+          fcTitle: "📈 12-Mjesečne Financijske Prognoze",
+          fcAutoBtn: "🧠 AI Auto-prognoza",
+          goalsTitle: "💎 Osobni financijski ciljevi",
+          pricingTitle: "💳 Planovi i Aktivacija PRO",
+          contactTitle: "📩 Kontakt i Privatnost"
+        },
+        sr: {
+          tabShifts: "Smene", tabMoney: "Promene", tabExpenses: "Troškovi", tabShop: "Kupovina", tabEuWages: "Min. plate EU",
+          tabCalc: "Kalkulator", tabForecast: "Prognoze", tabGoals: "Ciljevi", tabPricing: "Kupi PRO", tabContact: "Kontakt",
+          offlineBadge: "🔒 100% Lokalno na uređaju (bez servera)",
+          activateProBtn: "🔑 Aktiviraj PRO ključ",
+          backupBtn: "💾 Rezervna kopija",
+          installBtn: "📲 Instaliraj",
+          aiPlaceholder: "AI Asistent: unesi komandu...",
+          aiSend: "🧠 Pošalji",
+          aiTrain: "🎓 Trening",
+          aiReady: "🧠 AI uči lokalno ({n} pravila).",
+          trialActive: "⏳ Probni period: preostalo {d} dana",
+          trialExpired: "⌛ Probni period je istekao • Aktiviraj PRO",
+          proUnlocked: "✅ PRO LICENCA AKTIVNA",
+          profileTitle: "👤 Profil, Neto satnica, Auto i Kirija",
+          aiAdvice: "🧠 AI Savet",
+          saveSettings: "💾 Sačuvaj podešavanja",
+          scheduleTitle: "📅 Nedeljni raspored",
+          txTitle: "💸 Promene — Prihodi, Rashodi i Štednja",
+          txAllTitle: "📜 Sve stavke",
+          expTitle: "🧾 Troškovi i Računi (IndexedDB)",
+          expArchiveTitle: "📊 Arhiva troškova i računa",
+          shopTitle: "🛒 Kupovina — 8 kategorija × 300 artikala",
+          shopAiBasket: "🧠 AI Korpa za 4 nedelje",
+          shopSearch: "🔍 Pretraži 2 400 artikala...",
+          shopCustom: "+ Novi artikal...",
+          shopAdd: "Dodaj",
+          shopListTitle: "📋 Spisak za kupovinu",
+          euTitle: "🇪🇺 Minimalne plate u Evropi",
+          calcTitle: "🧮 Kalkulator",
+          fcTitle: "📈 12-Mesečne Finansijske Prognoze",
+          fcAutoBtn: "🧠 AI Auto-prognoza",
+          goalsTitle: "💎 Lični finansijski ciljevi",
+          pricingTitle: "💳 Planovi i Aktivacija PRO",
+          contactTitle: "📩 Kontakt i Privatnost"
+        },
+        sl: {
+          tabShifts: "Izmene", tabMoney: "Premiki", tabExpenses: "Stroški", tabShop: "Nakup", tabEuWages: "Min. plače EU",
+          tabCalc: "Kalkulator", tabForecast: "Napovedi", tabGoals: "Cilji", tabPricing: "Kupi PRO", tabContact: "Stik",
+          offlineBadge: "🔒 100% Lokalno na napravi (brez strežnika)",
+          activateProBtn: "🔑 Aktiviraj PRO ključ",
+          backupBtn: "💾 Varnostna kopija",
+          installBtn: "📲 Namesti",
+          aiPlaceholder: "AI Asistent: vnesi ukaz...",
+          aiSend: "🧠 Pošlji",
+          aiTrain: "🎓 Učenje",
+          aiReady: "🧠 AI se uči lokalno ({n} pravil).",
+          trialActive: "⏳ Brezplačni preizkus: še {d} dni",
+          trialExpired: "⌛ Preizkus je potekel • Aktiviraj PRO",
+          proUnlocked: "✅ PRO LICENCA AKTIVNA",
+          profileTitle: "👤 Profil, Neto urna postavka, Avto & Najemnina",
+          aiAdvice: "🧠 AI Nasvet",
+          saveSettings: "💾 Shrani nastavitve",
+          scheduleTitle: "📅 Tedenski urnik",
+          txTitle: "💸 Premiki — Prihodki, Odhodki & Prihranki",
+          txAllTitle: "📜 Vsi premiki",
+          expTitle: "🧾 Stroški & Računi (IndexedDB)",
+          expArchiveTitle: "📊 Arhiv stroškov in računov",
+          shopTitle: "🛒 Nakup — 8 kategorij × 300 izdelkov",
+          shopAiBasket: "🧠 AI 4-tedenska košarica",
+          shopSearch: "🔍 Išči med 2.400 izdelki...",
+          shopCustom: "+ Nov izdelek...",
+          shopAdd: "Dodaj",
+          shopListTitle: "📋 Nakupovalni seznam",
+          euTitle: "🇪🇺 Minimalne plače v Evropi",
+          calcTitle: "🧮 Kalkulator",
+          fcTitle: "📈 12-Mesečne Finančne Napovedi",
+          fcAutoBtn: "🧠 AI Samodejna napoved",
+          goalsTitle: "💎 Osebni finančni cilji",
+          pricingTitle: "💳 Paketi & Aktivacija PRO",
+          contactTitle: "📩 Stik & Zasebnost"
+        },
+        uk: {
+          tabShifts: "Зміни", tabMoney: "Рух коштів", tabExpenses: "Витрати", tabShop: "Магазин", tabEuWages: "Мін. зарпл. ЄС",
+          tabCalc: "Калькулятор", tabForecast: "Прогнози", tabGoals: "Цілі", tabPricing: "Купити PRO", tabContact: "Контакти",
+          offlineBadge: "🔒 100% Локально на пристрої (без сервера)",
+          activateProBtn: "🔑 Активувати PRO ключ",
+          backupBtn: "💾 Резерв",
+          installBtn: "📲 Встановити",
+          aiPlaceholder: "ШІ Асистент: введіть команду...",
+          aiSend: "🧠 Надіслати",
+          aiTrain: "🎓 Навчання",
+          aiReady: "🧠 ШІ навчається локально ({n} правил).",
+          trialActive: "⏳ Безкоштовний тест: залишилось {d} дн.",
+          trialExpired: "⌛ Тестовий період завершено • Активуйте PRO",
+          proUnlocked: "✅ PRO ЛІЦЕНЗІЯ АКТИВНА",
+          profileTitle: "👤 Профіль, Нетто ставка, Авто та Оренда",
+          aiAdvice: "🧠 Порада ШІ",
+          saveSettings: "💾 Зберегти налаштування",
+          scheduleTitle: "📅 Тижневий графік",
+          txTitle: "💸 Рух коштів — Доходи, Витрати та Заощадження",
+          txAllTitle: "📜 Усі операції",
+          expTitle: "🧾 Витрати та Чеки (IndexedDB)",
+          expArchiveTitle: "📊 Архів витрат і чеків",
+          shopTitle: "🛒 Магазин — 8 категорій × 300 товарів",
+          shopAiBasket: "🧠 ШІ Кошик на 4 тижні",
+          shopSearch: "🔍 Пошук серед 2 400 товарів...",
+          shopCustom: "+ Новий товар...",
+          shopAdd: "Додати",
+          shopListTitle: "📋 Список покупок",
+          euTitle: "🇪🇺 Мінімальні зарплати в Європі",
+          calcTitle: "🧮 Калькулятор",
+          fcTitle: "📈 12-Місячні Фінансові Прогнози",
+          fcAutoBtn: "🧠 ШІ Авто-прогноз",
+          goalsTitle: "💎 Особисті фінансові цілі",
+          pricingTitle: "💳 Тарифи та Активація PRO",
+          contactTitle: "📩 Контакти та Конфіденційність"
+        },
+        lt: {
+          tabShifts: "Pamainos", tabMoney: "Operacijos", tabExpenses: "Išlaidos", tabShop: "Parduotuvė", tabEuWages: "ES Min. algos",
+          tabCalc: "Skaičiuotuvas", tabForecast: "Prognozės", tabGoals: "Tikslai", tabPricing: "Pirkti PRO", tabContact: "Kontaktai",
+          offlineBadge: "🔒 100% Vietoje įrenginyje (be serverio)",
+          activateProBtn: "🔑 Aktyvuoti PRO raktą",
+          backupBtn: "💾 Atsarginė",
+          installBtn: "📲 Įdiegti",
+          aiPlaceholder: "DI Asistentas: įveskite komandą...",
+          aiSend: "🧠 Siųsti",
+          aiTrain: "🎓 Mokyti",
+          aiReady: "🧠 DI mokosi vietoje ({n} taisyklių).",
+          trialActive: "⏳ Nemokamas bandymas: liko {d} d.",
+          trialExpired: "⌛ Bandymas baigėsi • Aktyvuokite PRO",
+          proUnlocked: "✅ PRO LICENCIJA AKTYVI",
+          profileTitle: "👤 Profilis, Neto tarifas, Auto ir Nuoma",
+          aiAdvice: "🧠 DI Patarimas",
+          saveSettings: "💾 Išsaugoti nustatymus",
+          scheduleTitle: "📅 Savaitinis grafikas",
+          txTitle: "💸 Operacijos — Pajamos, Išlaidos ir Santaupos",
+          txAllTitle: "📜 Visos operacijos",
+          expTitle: "🧾 Išlaidos ir Čekiai (IndexedDB)",
+          expArchiveTitle: "📊 Išlaidų ir čekių archyvas",
+          shopTitle: "🛒 Parduotuvė — 8 kategorijos × 300 prekių",
+          shopAiBasket: "🧠 DI 4 savaičių krepšelis",
+          shopSearch: "🔍 Ieškoti tarp 2 400 prekių...",
+          shopCustom: "+ Nauja prekė...",
+          shopAdd: "Pridėti",
+          shopListTitle: "📋 Pirkinių sąrašas",
+          euTitle: "🇪🇺 Minimalūs atlyginimai Europoje",
+          calcTitle: "🧮 Skaičiuotuvas",
+          fcTitle: "📈 12 Mėnesių Finansinės Prognozės",
+          fcAutoBtn: "🧠 DI Auto-prognozė",
+          goalsTitle: "💎 Asmeniniai tikslai",
+          pricingTitle: "💳 Planai ir PRO Aktyvavimas",
+          contactTitle: "📩 Kontaktai ir Privatumas"
+        },
+        lv: {
+          tabShifts: "Maiņas", tabMoney: "Darījumi", tabExpenses: "Izdevumi", tabShop: "Veikals", tabEuWages: "ES Min. algas",
+          tabCalc: "Kalkulators", tabForecast: "Prognozes", tabGoals: "Mērķi", tabPricing: "Pirkt PRO", tabContact: "Kontakti",
+          offlineBadge: "🔒 100% Lokāli ierīcē (bez servera)",
+          activateProBtn: "🔑 Aktivizēt PRO atslēgu",
+          backupBtn: "💾 Dublējums",
+          installBtn: "📲 Instalēt",
+          aiPlaceholder: "AI Asistents: ievadiet komandu...",
+          aiSend: "🧠 Sūtīt",
+          aiTrain: "🎓 Apmācīt",
+          aiReady: "🧠 AI mācās lokāli ({n} kārtulas).",
+          trialActive: "⏳ Bezmaksas izmēģinājums: atlikušas {d} d.",
+          trialExpired: "⌛ Izmēģinājums beidzies • Aktivizējiet PRO",
+          proUnlocked: "✅ PRO LICENCE AKTĪVA",
+          profileTitle: "👤 Profils, Neto likme, Auto & Īre",
+          aiAdvice: "🧠 AI Padoms",
+          saveSettings: "💾 Saglabāt iestatījumus",
+          scheduleTitle: "📅 Nedēļas grafiks",
+          txTitle: "💸 Darījumi — Ieņēmumi, Izdevumi & Uzkrājumi",
+          txAllTitle: "📜 Visi darījumi",
+          expTitle: "🧾 Izdevumi & Čeki (IndexedDB)",
+          expArchiveTitle: "📊 Izdevumu un čeku arhīvs",
+          shopTitle: "🛒 Veikals — 8 kategorijas × 300 preces",
+          shopAiBasket: "🧠 AI 4 nedēļu grozs",
+          shopSearch: "🔍 Meklēt starp 2 400 precēm...",
+          shopCustom: "+ Jauna prece...",
+          shopAdd: "Pievienot",
+          shopListTitle: "📋 Iepirkumu saraksts",
+          euTitle: "🇪🇺 Minimālās algas Eiropā",
+          calcTitle: "🧮 Kalkulators",
+          fcTitle: "📈 12 Mēnešu Finanšu Prognozes",
+          fcAutoBtn: "🧠 AI Auto-prognoze",
+          goalsTitle: "💎 Personīgie finanšu mērķi",
+          pricingTitle: "💳 Plāni & PRO Aktivizēšana",
+          contactTitle: "📩 Kontakti & Privātums"
+        },
+        et: {
+          tabShifts: "Vahetused", tabMoney: "Tehingud", tabExpenses: "Kulud", tabShop: "Pood", tabEuWages: "EL Miinimum",
+          tabCalc: "Kalkulaator", tabForecast: "Prognoosid", tabGoals: "Eesmärgid", tabPricing: "Osta PRO", tabContact: "Kontakt",
+          offlineBadge: "🔒 100% Kohalikult seadmes (serverita)",
+          activateProBtn: "🔑 Aktiveeri PRO võti",
+          backupBtn: "💾 Varukoopia",
+          installBtn: "📲 Paigalda",
+          aiPlaceholder: "AI Assistent: sisesta käsklus...",
+          aiSend: "🧠 Saada",
+          aiTrain: "🎓 Treeni",
+          aiReady: "🧠 AI õpib kohapeal ({n} reeglit).",
+          trialActive: "⏳ Tasuta proov: {d} päeva jäänud",
+          trialExpired: "⌛ Prooviperiood läbi • Aktiveeri PRO",
+          proUnlocked: "✅ PRO LITSENTSI AKTIIVNE",
+          profileTitle: "👤 Profiil, Netopalk, Auto & Üür",
+          aiAdvice: "🧠 AI Nõuanne",
+          saveSettings: "💾 Salvesta seaded",
+          scheduleTitle: "📅 Nädala graafik",
+          txTitle: "💸 Tehingud — Tulud, Kulud & Säästud",
+          txAllTitle: "📜 Kõik tehingud",
+          expTitle: "🧾 Kulud & Kviitungid (IndexedDB)",
+          expArchiveTitle: "📊 Kulude ja kviitungite arhiiv",
+          shopTitle: "🛒 Pood — 8 kategooriat × 300 toodet",
+          shopAiBasket: "🧠 AI 4-nädala ostukorv",
+          shopSearch: "🔍 Otsi 2 400 toote seast...",
+          shopCustom: "+ Uus toode...",
+          shopAdd: "Lisa",
+          shopListTitle: "📋 Ostunimekiri",
+          euTitle: "🇪🇺 Miinimumpalgad Euroopas",
+          calcTitle: "🧮 Kalkulaator",
+          fcTitle: "📈 12 Kuu Finantsprognoosid",
+          fcAutoBtn: "🧠 AI Auto-prognoos",
+          goalsTitle: "💎 Isiklikud eesmärgid",
+          pricingTitle: "💳 Paketid & PRO Aktiveerimine",
+          contactTitle: "📩 Kontakt & Privaatsus"
+        }
       };
+
+      function tr(key, vars) {
+        const d = FULL_I18N[state.lang] || FULL_I18N.bg;
+        const fb = FULL_I18N.bg;
+        let str = (d && d[key]) || (fb && fb[key]) || key;
+        if (vars) {
+          Object.keys(vars).forEach(k => {
+            str = str.replace(new RegExp("\\{" + k + "\\}", "g"), String(vars[k]));
+          });
+        }
+        return str;
+      }
 
       // OFFLINE CRYPTOGRAPHIC LICENSE KEY VALIDATOR
       // Key format: SN-EU-XXXX-YYYY where YYYY = checksum of XXXX with secret salt "SHIFTNOVA2026"
@@ -895,13 +1803,13 @@
 
         if (unlocked) {
           badge.style.color = "var(--green)";
-          badge.textContent = "✅ PRO ЛИЦЕНЗ АКТИВИРАН (Пълен достъп)";
+          badge.textContent = tr("proUnlocked");
           actBtn.classList.add("hidden");
         } else {
           badge.style.color = daysLeft > 0 ? "var(--primary)" : "var(--red)";
           badge.textContent = daysLeft > 0
-            ? `⏳ Безплатен тест: остават ${daysLeft} дни`
-            : "⌛ Тестовият период изтече • Активирай PRO";
+            ? tr("trialActive", { d: daysLeft })
+            : tr("trialExpired");
           actBtn.classList.remove("hidden");
         }
 
@@ -988,11 +1896,16 @@
       }
 
       function applyLanguage() {
-        const dict = I18N[state.lang] || I18N.bg;
         document.querySelectorAll("[data-i18n]").forEach(el => {
           const k = el.getAttribute("data-i18n");
-          if (dict[k]) el.textContent = dict[k];
+          if (k) el.textContent = tr(k);
         });
+        document.getElementById("aiInput").placeholder = tr("aiPlaceholder");
+        document.getElementById("shopSearchInput").placeholder = tr("shopSearch");
+        document.getElementById("customProdInput").placeholder = tr("shopCustom");
+        document.getElementById("aiLearnedCount").parentElement.innerHTML =
+          tr("aiReady", { n: `<b id="aiLearnedCount">${(state.aiRules || []).length}</b>` });
+        updateLicenseUi();
       }
 
       document.getElementById("langSelect").addEventListener("change", e => { state.lang = e.target.value; saveState(); applyLanguage(); });
