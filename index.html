@@ -780,7 +780,7 @@
           activateProBtn: "🔑 Activate PRO Key",
           backupBtn: "💾 Backup",
           installBtn: "📲 Install",
-          aiPlaceholder: "AI Assistant: enter command (e.g. "expense 45 food", "learn: rent = 600 expense")...",
+          aiPlaceholder: "AI Assistant: enter command (e.g. \"expense 45 food\", \"learn: rent = 600 expense\")...",
           aiSend: "🧠 Send",
           aiTrain: "🎓 Train",
           aiReady: "🧠 AI learns locally on device ({n} rules).",
@@ -1609,7 +1609,7 @@
         let str = (d && d[key]) || (fb && fb[key]) || key;
         if (vars) {
           Object.keys(vars).forEach(k => {
-            str = str.replace(new RegExp("\{" + k + "\}", "g"), String(vars[k]));
+            str = str.replace(new RegExp("\\{" + k + "\\}", "g"), String(vars[k]));
           });
         }
         return str;
