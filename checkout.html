@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShiftNova AI — Покупка на PRO Лиценз</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0e1627;
+      --panel2: #131f36;
+      --line: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --accent: #a855f7;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(56,189,248,0.12), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(168,85,247,0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 14px 48px;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 14px 18px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(168,85,247,0.22));
+      border: 1px solid rgba(56,189,248,0.35);
+    }
+    .lang-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    select, input {
+      background: var(--panel2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 4vw, 32px);
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 22px;
+      font-size: 15px;
+    }
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .plan {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+    }
+    .plan:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56,189,248,0.45);
+    }
+    .plan.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(56,189,248,0.22);
+      background: linear-gradient(180deg, rgba(56,189,248,0.08), var(--panel));
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(34,197,94,0.15);
+      color: #86efac;
+      margin-bottom: 10px;
+    }
+    .price {
+      font-size: 28px;
+      font-weight: 800;
+      margin: 6px 0;
+      color: var(--primary);
+    }
+    .price small {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .plan ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .plan li { margin-bottom: 5px; }
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+    .pay-method {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--panel2);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .pay-method.selected {
+      border-color: var(--green);
+      background: rgba(34,197,94,0.1);
+    }
+    .detail-box {
+      background: var(--panel2);
+      border: 1px dashed rgba(56,189,248,0.35);
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 13.5px;
+      margin: 12px 0 16px;
+    }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      word-break: break-all;
+    }
+    .detail-row:last-child { margin-bottom: 0; }
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .btn-ghost {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .copy-ok {
+      color: #86efac;
+      font-size: 12.5px;
+      min-height: 18px;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="brand-badge">⚡</div>
+        <div>
+          <strong id="tBrandTitle">ShiftNova AI — Офлайн PRO Лиценз</strong>
+          <div style="font-size:12px;color:var(--muted)" id="tBrandSub">Смени, бюджет, бележки и пазар • 100% локално на устройството</div>
+        </div>
+      </div>
+      <div class="lang-box">
+        <label for="langSelect" style="font-size:12px;color:var(--muted)">🌐</label>
+        <select id="langSelect">
+          <option value="bg">🇧🇬 Български</option>
+          <option value="cs">🇨🇿 Čeština</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="de">🇩🇪 Deutsch</option>
+          <option value="sk">🇸🇰 Slovenčina</option>
+          <option value="pl">🇵🇱 Polski</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="it">🇮🇹 Italiano</option>
+          <option value="pt">🇵🇹 Português</option>
+          <option value="nl">🇳🇱 Nederlands</option>
+          <option value="ro">🇷🇴 Română</option>
+          <option value="el">🇬🇷 Ελληνικά</option>
+          <option value="hu">🇭🇺 Magyar</option>
+          <option value="sv">🇸🇪 Svenska</option>
+          <option value="da">🇩🇰 Dansk</option>
+          <option value="fi">🇫🇮 Suomi</option>
+          <option value="no">🇳🇴 Norsk</option>
+          <option value="hr">🇭🇷 Hrvatski</option>
+          <option value="sr">🇷🇸 Srpski</option>
+          <option value="sl">🇸🇮 Slovenščina</option>
+          <option value="uk">🇺🇦 Українська</option>
+          <option value="lt">🇱🇹 Lietuvių</option>
+          <option value="lv">🇱🇻 Latviešu</option>
+          <option value="et">🇪🇪 Eesti</option>
+        </select>
+      </div>
+    </div>
+
+    <h1 id="tHeroTitle">Избери своя PRO план за офлайн приложението</h1>
+    <p class="subtitle" id="tHeroSub">След плащане получаваш персонален ключ <b>SNPRO-...</b> и отключваш пълния достъп без абонамент или външен сървър.</p>
+
+    <div class="plans" id="plansContainer">
+      <div class="plan" data-plan="monthly" data-price="€4.90 / мес." data-code="PRO-1M">
+        <span class="tag">START</span>
+        <div style="font-weight:700;font-size:17px" id="p1Title">Месечен PRO</div>
+        <div class="price">€4.90 <small id="p1Per">/ месец</small></div>
+        <ul id="p1List">
+          <li>Пълен достъп до смени, приходи и разходи</li>
+          <li>Касови бележки и 4-седмичен списък за пазар</li>
+          <li>Офлайн работа и архив на устройството</li>
+        </ul>
+      </div>
+
+      <div class="plan active" data-plan="annual" data-price="€29.00 / год." data-code="PRO-1Y">
+        <span class="tag" style="background:rgba(56,189,248,0.18);color:#7dd3fc">BEST VALUE</span>
+        <div style="font-weight:700;font-size:17px" id="p2Title">Годишен PRO</div>
+        <div class="price">€29.00 <small id="p2Per">/ година</small></div>
+        <ul id="p2List">
+          <li>Всичко от месечния PRO план</li>
+          <li>12-месечни прогнози, цели и калкулатор</li>
+          <li>Спестяваш над 50% спрямо месечен план</li>
+        </ul>
+      </div>
+
+      <div class="plan" data-plan="lifetime" data-price="€59.00 еднократно" data-code="PRO-LIFE">
+        <span class="tag" style="background:rgba(168,85,247,0.2);color:#d8b4fe">LIFETIME</span>
+        <div style="font-weight:700;font-size:17px" id="p3Title">Доживотен PRO</div>
+        <div class="price">€59.00 <small id="p3Per">еднократно</small></div>
+        <ul id="p3List">
+          <li>Еднократно плащане без подновяване</li>
+          <li>Пълни функции на офлайн версията</li>
+          <li>Идеален за дългосрочно ползване</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="checkout-grid">
+      <div class="card">
+        <h2 id="tMethodTitle">1. Начин на плащане</h2>
+        <div class="pay-method selected" data-method="revolut">
+          <div><strong>💳 Revolut / Банков превод (SEPA / IBAN)</strong><div style="font-size:12px;color:var(--muted)">EUR / CZK • Бързо потвърждение</div></div>
+          <span>✔</span>
+        </div>
+        <div class="pay-method" data-method="wise">
+          <div><strong>🌍 Wise / Международен превод</strong><div style="font-size:12px;color:var(--muted)">Удобно за цяла Европа</div></div>
+          <span></span>
+        </div>
+        <div class="pay-method" data-method="card">
+          <div><strong>💎 Директен линк / Карта / PayPal</strong><div style="font-size:12px;color:var(--muted)">По заявка или директен линк за плащане</div></div>
+          <span></span>
+        </div>
+
+        <div class="detail-box" id="paymentDetails">
+          <div class="detail-row"><span style="color:var(--muted)" id="lblPlanSel">Избран план:</span><strong id="valPlanSel">Годишен PRO (€29.00 / год.)</strong></div>
+          <div class="detail-row"><span style="color:var(--muted)" id="lblRefSel">Основание / Референция:</span><strong id="valRefSel">SN-PRO-1Y</strong></div>
+          <div class="detail-row"><span style="color:var(--muted)">Email / Контакт:</span><strong id="valContactSel">venelinkolev7@gmail.com</strong></div>
+        </div>
+
+        <button type="button" class="btn" id="btnCopyOrder">📋 Копирай данните за поръчката</button>
+        <button type="button" class="btn-ghost" id="btnBackApp">⬅ Обратно към приложението</button>
+        <div class="copy-ok" id="copyStatus"></div>
+      </div>
+
+      <div class="card">
+        <h2 id="tStep2Title">2. Как получаваш PRO ключа</h2>
+        <p style="font-size:13.5px;color:var(--muted);margin-top:0" id="tStep2Desc">
+          Понеже приложението работи 100% офлайн без външен сървър, ключът се генерира за избрания план и се активира директно в приложението.
+        </p>
+        <div class="detail-box">
+          <div class="detail-row"><span>1.</span><span>Избери план и копирай референцията (<b>SN-PRO-...</b>).</span></div>
+          <div class="detail-row"><span>2.</span><span>Изпрати плащането и посочи референцията или имейла си.</span></div>
+          <div class="detail-row"><span>3.</span><span>Въведи получения <b>SNPRO-...</b> ключ в бутона <b>„Активирай PRO ключ“</b>.</span></div>
+        </div>
+        <label style="display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px" id="lblBuyerEmail">Твоят имейл (по избор, за да го имаш при заявката):</label>
+        <input type="email" id="buyerEmailInput" placeholder="name@example.com" style="width:100%;margin-bottom:10px" />
+        <p class="note" id="tPrivacyNote">
+          🔒 Никакви банкови данни или карти не се въвеждат и не се съхраняват на тази страница.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CHECKOUT_I18N = {
+      bg: {
+        brandTitle: "ShiftNova AI — Офлайн PRO Лиценз",
+        brandSub: "Смени, бюджет, бележки и пазар • 100% локално на устройството",
+        heroTitle: "Избери своя PRO план за офлайн приложението",
+        heroSub: "След плащане получаваш персонален ключ <b>SNPRO-...</b> и отключваш пълния достъп без абонамент или външен сървър.",
+        p1Title: "Месечен PRO", p1Per: "/ месец",
+        p2Title: "Годишен PRO", p2Per: "/ година",
+        p3Title: "Доживотен PRO", p3Per: "еднократно",
+        methodTitle: "1. Начин на плащане",
+        lblPlanSel: "Избран план:",
+        lblRefSel: "Основание / Референция:",
+        btnCopyOrder: "📋 Копирай данните за поръчката",
+        btnBackApp: "⬅ Обратно към приложението",
+        step2Title: "2. Как получаваш PRO ключа",
+        step2Desc: "Понеже приложението работи 100% офлайн без външен сървър, ключът се генерира за избрания план и се активира директно в приложението.",
+        lblBuyerEmail: "Твоят имейл (по избор, за да го имаш при заявката):",
+        privacyNote: "🔒 Никакви банкови данни или карти не се въвеждат и не се съхраняват на тази страница.",
+        copied: "✅ Данните за поръчката са копирани!"
+      },
+      cs: {
+        brandTitle: "ShiftNova AI — Offline PRO Licence",
+        brandSub: "Směny, rozpočet, účtenky a nákup • 100% lokálně v zařízení",
+        heroTitle: "Vyberte svůj PRO plán pro offline aplikaci",
+        heroSub: "Po platbě získáte klíč <b>SNPRO-...</b> a odemknete plný přístup bez externího serveru.",
+        p1Title: "Měsíční PRO", p1Per: "/ měsíc",
+        p2Title: "Roční PRO", p2Per: "/ rok",
+        p3Title: "Doživotní PRO", p3Per: "jednorázově",
+        methodTitle: "1. Způsob platby",
+        lblPlanSel: "Vybraný plán:",
+        lblRefSel: "Variabilní symbol / Reference:",
+        btnCopyOrder: "📋 Kopírovat údaje objednávky",
+        btnBackApp: "⬅ Zpět do aplikace",
+        step2Title: "2. Jak získáte PRO klíč",
+        step2Desc: "Aplikace běží 100% offline bez serveru, klíč se zadává přímo v aplikaci.",
+        lblBuyerEmail: "Váš e-mail (nepovinné):",
+        privacyNote: "🔒 Na této stránce se nezadávají ani neukládají žádné údaje o kartě.",
+        copied: "✅ Údaje objednávky zkopírovány!"
+      },
+      en: {
+        brandTitle: "ShiftNova AI — Offline PRO License",
+        brandSub: "Shifts, budget, receipts & market • 100% local on device",
+        heroTitle: "Choose your PRO plan for the offline app",
+        heroSub: "After payment you receive an <b>SNPRO-...</b> key and unlock full access locally with no external server.",
+        p1Title: "Monthly PRO", p1Per: "/ month",
+        p2Title: "Annual PRO", p2Per: "/ year",
+        p3Title: "Lifetime PRO", p3Per: "one-time",
+        methodTitle: "1. Payment method",
+        lblPlanSel: "Selected plan:",
+        lblRefSel: "Reference code:",
+        btnCopyOrder: "📋 Copy order details",
+        btnBackApp: "⬅ Back to app",
+        step2Title: "2. How you get your PRO key",
+        step2Desc: "Because the app runs 100% offline without a server, you enter your key directly inside the app.",
+        lblBuyerEmail: "Your email (optional):",
+        privacyNote: "🔒 No card or bank details are entered or stored on this page.",
+        copied: "✅ Order details copied!"
+      },
+      de: {
+        brandTitle: "ShiftNova AI — Offline PRO-Lizenz",
+        brandSub: "Schichten, Budget, Belege & Markt • 100% lokal auf dem Gerät",
+        heroTitle: "Wähle deinen PRO-Plan für die Offline-App",
+        heroSub: "Nach Zahlung erhältst du einen <b>SNPRO-...</b>-Schlüssel für den vollen lokalen Zugriff.",
+        p1Title: "Monatlich PRO", p1Per: "/ Monat",
+        p2Title: "Jährlich PRO", p2Per: "/ Jahr",
+        p3Title: "Lebenslang PRO", p3Per: "einmalig",
+        methodTitle: "1. Zahlungsart",
+        lblPlanSel: "Gewählter Plan:",
+        lblRefSel: "Referenz:",
+        btnCopyOrder: "📋 Bestelldaten kopieren",
+        btnBackApp: "⬅ Zurück zur App",
+        step2Title: "2. So erhältst du den PRO-Schlüssel",
+        step2Desc: "Die App läuft 100% offline ohne Server; der Schlüssel wird direkt in der App aktiviert.",
+        lblBuyerEmail: "Deine E-Mail (optional):",
+        privacyNote: "🔒 Auf dieser Seite werden keine Karten- oder Bankdaten gespeichert.",
+        copied: "✅ Bestelldaten kopiert!"
+      }
+    };
+
+    let currentLang = localStorage.getItem("shiftnova_retail_eu_v1") ? (JSON.parse(localStorage.getItem("shiftnova_retail_eu_v1")).lang || "bg") : "bg";
+    let selectedPlan = { id: "annual", title: "Годишен PRO", price: "€29.00 / год.", code: "PRO-1Y" };
+    let selectedMethod = "revolut";
+
+    function applyCheckoutLang(lang) {
+      currentLang = lang;
+      document.getElementById("langSelect").value = CHECKOUT_I18N[lang] ? lang : "en";
+      const d = CHECKOUT_I18N[lang] || CHECKOUT_I18N.en;
+      document.getElementById("tBrandTitle").textContent = d.brandTitle;
+      document.getElementById("tBrandSub").textContent = d.brandSub;
+      document.getElementById("tHeroTitle").textContent = d.heroTitle;
+      document.getElementById("tHeroSub").innerHTML = d.heroSub;
+      document.getElementById("p1Title").textContent = d.p1Title;
+      document.getElementById("p1Per").textContent = d.p1Per;
+      document.getElementById("p2Title").textContent = d.p2Title;
+      document.getElementById("p2Per").textContent = d.p2Per;
+      document.getElementById("p3Title").textContent = d.p3Title;
+      document.getElementById("p3Per").textContent = d.p3Per;
+      document.getElementById("tMethodTitle").textContent = d.methodTitle;
+      document.getElementById("lblPlanSel").textContent = d.lblPlanSel;
+      document.getElementById("lblRefSel").textContent = d.lblRefSel;
+      document.getElementById("btnCopyOrder").textContent = d.btnCopyOrder;
+      document.getElementById("btnBackApp").textContent = d.btnBackApp;
+      document.getElementById("tStep2Title").textContent = d.step2Title;
+      document.getElementById("tStep2Desc").textContent = d.step2Desc;
+      document.getElementById("lblBuyerEmail").textContent = d.lblBuyerEmail;
+      document.getElementById("tPrivacyNote").textContent = d.privacyNote;
+      refreshSummary();
+    }
+
+    function refreshSummary() {
+      const planTitleEl = document.querySelector(`.plan[data-plan="${selectedPlan.id}"] div[style*="font-weight:700"]`);
+      const titleText = planTitleEl ? planTitleEl.textContent : selectedPlan.title;
+      document.getElementById("valPlanSel").textContent = `${titleText} (${selectedPlan.price})`;
+      document.getElementById("valRefSel").textContent = `SN-${selectedPlan.code}`;
+    }
+
+    document.querySelectorAll(".plan").forEach(el => {
+      el.addEventListener("click", () => {
+        document.querySelectorAll(".plan").forEach(p => p.classList.remove("active"));
+        el.classList.add("active");
+        selectedPlan = {
+          id: el.dataset.plan,
+          title: el.querySelector('div[style*="font-weight:700"]').textContent,
+          price: el.dataset.price,
+          code: el.dataset.code
+        };
+        refreshSummary();
+      });
+    });
+
+    document.querySelectorAll(".pay-method").forEach(el => {
+      el.addEventListener("click", () => {
+        document.querySelectorAll(".pay-method").forEach(m => {
+          m.classList.remove("selected");
+          m.lastElementChild.textContent = "";
+        });
+        el.classList.add("selected");
+        el.lastElementChild.textContent = "✔";
+        selectedMethod = el.dataset.method;
+      });
+    });
+
+    document.getElementById("btnCopyOrder").addEventListener("click", async () => {
+      const email = document.getElementById("buyerEmailInput").value.trim();
+      const txt = [
+        "ShiftNova AI PRO Order",
+        `Plan: ${selectedPlan.title} (${selectedPlan.price})`,
+        `Reference: SN-${selectedPlan.code}`,
+        `Method: ${selectedMethod.toUpperCase()}`,
+        email ? `Buyer Email: ${email}` : ""
+      ].filter(Boolean).join("\n");
+      try { await navigator.clipboard.writeText(txt); } catch (e) {}
+      const d = CHECKOUT_I18N[currentLang] || CHECKOUT_I18N.en;
+      document.getElementById("copyStatus").textContent = d.copied;
+    });
+
+    document.getElementById("btnBackApp").addEventListener("click", () => {
+      window.location.href = "./index.html";
+    });
+
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      applyCheckoutLang(e.target.value);
+    });
+
+    applyCheckoutLang(currentLang);
+  </script>
+</body>
+</html>
