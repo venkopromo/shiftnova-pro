@@ -1760,7 +1760,15 @@
       let state = createDefaultState();
       try {
         const raw = localStorage.getItem(RETAIL_STATE_KEY);
-        if (raw) state = Object.assign(createDefaultState(), JSON.parse(raw));
+        if (raw) {
+          state = Object.assign(createDefaultState(), JSON.parse(raw));
+          if (state.profile) {
+            const legacyNames = ["Потребител", "User", "Uživatel", "Benutzer"];
+            const legacyPlants = ["Завод / Фирма", "Фирма / Завод", "Company / Plant", "Firma / Závod", "Firma / Werk"];
+            if (legacyNames.includes((state.profile.name || "").trim())) state.profile.name = "";
+            if (legacyPlants.includes((state.profile.workplace || "").trim())) state.profile.workplace = "";
+          }
+        }
       } catch (e) {}
 
       let pendingReceiptData = null;
