@@ -1615,11 +1615,12 @@
         return str;
       }
 
-      // OFFLINE CRYPTOGRAPHIC LICENSE KEY VALIDATOR
-      // Key format: SN-EU-XXXX-YYYY where YYYY = checksum of XXXX with secret salt "SHIFTNOVA2026"
-      function computeLicenseChecksum(seed) {
-        const clean = String(seed || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-        const str = "SHIFTNOVA2026:" + clean;
+      // OFFLINE CRYPTOGRAPHIC LICENSE KEY VALIDATOR (v12)
+      // Key format: SNPRO-<TIER>-<SEED>-<CHECKSUM>
+      function computeLicenseChecksum(tier, seed) {
+        const cleanTier = String(tier || "").toUpperCase();
+        const cleanSeed = String(seed || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+        const str = "SHIFTNOVA2026:" + cleanTier + ":" + cleanSeed;
         let h = 2166136261;
         for (let i = 0; i < str.length; i++) {
           h ^= str.charCodeAt(i);
@@ -1628,19 +1629,43 @@
         return (h >>> 0).toString(36).toUpperCase().padStart(6, "0").slice(0, 6);
       }
 
-      function verifyOfflineLicenseKey(key) {
+      function parseOfflineLicenseKey(key) {
         const raw = String(key || "").trim().toUpperCase();
         const parts = raw.split("-");
-        if (parts.length !== 4 || parts[0] !== "SN" || parts[1] !== "EU") return false;
+        if (parts.length !== 4 || parts[0] !== "SNPRO") return null;
+
+        const tier = parts[1];
         const seed = parts[2];
         const sig = parts[3];
-        if (seed.length < 4 || sig.length !== 6) return false;
-        return computeLicenseChecksum(seed) === sig;
+
+        if (!["1M", "1Y", "LIFE"].includes(tier)) return null;
+        if (seed.length < 4 || sig.length !== 6) return null;
+        if (computeLicenseChecksum(tier, seed) !== sig) return null;
+
+        return { tier, seed };
+      }
+
+      function verifyOfflineLicenseKey(key) {
+        return parseOfflineLicenseKey(key) !== null;
       }
 
       function isProUnlocked() {
         const savedKey = localStorage.getItem(RETAIL_LICENSE_KEY);
-        return verifyOfflineLicenseKey(savedKey);
+        const parsed = parseOfflineLicenseKey(savedKey);
+        if (!parsed) return false;
+
+        if (parsed.tier === "LIFE") return true;
+
+        const actKey = RETAIL_LICENSE_KEY + "_activated_at";
+        let activatedAt = Number(localStorage.getItem(actKey));
+        if (!activatedAt) {
+          activatedAt = Date.now();
+          localStorage.setItem(actKey, String(activatedAt));
+        }
+
+        const validDays = parsed.tier === "1M" ? 30 : 365;
+        const elapsedDays = (Date.now() - activatedAt) / 86400000;
+        return elapsedDays <= validDays;
       }
 
       function getTrialDaysRemaining() {
@@ -1824,6 +1849,7 @@
       function handleActivateLicense(rawKey) {
         if (verifyOfflineLicenseKey(rawKey)) {
           localStorage.setItem(RETAIL_LICENSE_KEY, rawKey.trim().toUpperCase());
+          localStorage.setItem(RETAIL_LICENSE_KEY + "_activated_at", String(Date.now()));
           updateLicenseUi();
           renderAll();
           document.getElementById("licenseModal").classList.remove("open");
