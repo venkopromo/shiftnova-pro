@@ -219,6 +219,23 @@
 
     <!-- TAB 1: SHIFTS -->
     <div id="tab-shifts" class="tab-pane">
+      <!-- FAMILY / 2-PERSON SWITCHER & SYNC BAR -->
+      <div class="card" style="padding:10px 14px;background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%);border-color:#bfdbfe;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnSwitchMe">👤 <span id="lblSwitchMeName">Аз</span></button>
+            <button type="button" class="btn btn-sm" id="btnSwitchPartner" style="background:#e2e8f0;color:#1e293b;">👥 <span id="lblSwitchPartnerName">Партньор</span></button>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span id="familySyncBadge" style="font-size:11.5px;font-weight:800;color:var(--muted);">⚪ Локален режим</span>
+            <button type="button" class="btn btn-cyber btn-sm" id="btnOpenFamilyModal">🔗 Свържи акаунти</button>
+          </div>
+        </div>
+        <div id="combinedHouseholdBar" class="hidden" style="margin-top:8px;padding-top:8px;border-top:1px dashed #93c5fd;font-size:12px;font-weight:800;color:#1e3a8a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+          <span id="combinedHouseholdText">👨‍👩‍👧 Общ семеен доход за месеца: 0.00 €</span>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-title">
           <span data-i18n="profileTitle">👤 Профил, Нето ставка, Кола &amp; Наем</span>
@@ -620,6 +637,37 @@
     </div>
   </div>
 
+  <!-- FAMILY / PARTNER PAIRING MODAL -->
+  <div class="modal-backdrop" id="familyModal">
+    <div class="modal-card">
+      <div class="card-title"><span>👥 Свързване на 2 акаунта (Семеен режим)</span><button type="button" class="btn btn-sm" id="btnCloseFamilyModal">✕</button></div>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:0;">Води смените и заплатите на <b>2 човека</b> от един телефон или свържи <b>2 отделни телефона</b> чрез общ код за синхронизация в реално време.</p>
+
+      <div id="familyConnectedBox" class="hidden" style="background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:12px;padding:12px;margin-bottom:12px;">
+        <div style="font-size:12px;font-weight:800;color:#065f46;">✅ Свързана семейна стая (Код за споделяне):</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;">
+          <span id="activeFamilyRoomCode" style="font-family:monospace;font-size:18px;font-weight:900;color:#047857;letter-spacing:1px;">SN-XXXXXX</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnCopyFamilyCode">📋 Копирай</button>
+            <button type="button" class="btn btn-sm" id="btnSyncFamilyNow">🔄 Синхронизирай</button>
+          </div>
+        </div>
+        <div style="margin-top:10px;display:flex;justify-content:flex-end;">
+          <button type="button" class="btn btn-danger btn-sm" id="btnLeaveFamilyRoom">🔌 Прекъсни връзката</button>
+        </div>
+      </div>
+
+      <div id="familySetupBox">
+        <button type="button" class="btn btn-primary" style="width:100%;margin-bottom:12px;" id="btnCreateFamilyRoom">✨ Създай нов код за свързване</button>
+        <div style="text-align:center;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:10px;">— ИЛИ ВЪВЕДИ КОДА НА ПАРТНЬОРА —</div>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="inpJoinFamilyCode" placeholder="Напр. SN-48291A" style="flex:1;padding:10px;border:1.5px solid var(--border);border-radius:10px;font-weight:800;text-transform:uppercase;" />
+          <button type="button" class="btn btn-cyber" id="btnJoinFamilyRoom">🔗 Свържи</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: VIEW RECEIPT -->
   <div class="modal-backdrop" id="receiptViewerModal">
     <div class="modal-card">
@@ -665,7 +713,7 @@
       const IDB_NAME = "ShiftNovaRetailReceiptsDB";
       const IDB_STORE = "receipts";
 
-      function getDepartments() { return Array.isArray(state.departments) ? state.departments : []; }
+      function getDepartments(personKey) { const st = getPersonStore(personKey); return Array.isArray(st.departments) ? st.departments : []; }
 
       const EUROPEAN_LANGUAGES = [
         { code: "bg", flag: "🇧🇬", name: "Български" },
@@ -1833,7 +1881,26 @@
           customProducts: {},
           activeCategoryIdx: 0,
           goals: [],
-          aiRules: []
+          aiRules: [],
+          activePerson: "me",
+          familyRoomCode: "",
+          familyRole: "host",
+          partnerData: {
+            carExtraEnabled: false,
+            rentDeductEnabled: false,
+            rentAmountEur: 0,
+            weekConfigs: {},
+            departments: [],
+            profile: {
+              name: "",
+              workplace: "",
+              hours: "",
+              rateEur: "",
+              carBonusEur: "",
+              dept: ""
+            },
+            shifts: {}
+          }
         };
       }
 
@@ -1856,10 +1923,37 @@
       let continuousVoiceActive = false;
       let activeRecognition = null;
 
-      function saveState() {
+      function ensurePartnerData() {
+        if (!state.partnerData || typeof state.partnerData !== "object") {
+          state.partnerData = {
+            carExtraEnabled: false,
+            rentDeductEnabled: false,
+            rentAmountEur: 0,
+            weekConfigs: {},
+            departments: [],
+            profile: { name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", dept: "" },
+            shifts: {}
+          };
+        }
+        if (!state.partnerData.profile) state.partnerData.profile = { name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", dept: "" };
+        if (!state.partnerData.shifts) state.partnerData.shifts = {};
+        if (!state.partnerData.weekConfigs) state.partnerData.weekConfigs = {};
+        if (!Array.isArray(state.partnerData.departments)) state.partnerData.departments = [];
+      }
+
+      function getPersonStore(personKey) {
+        ensurePartnerData();
+        const who = personKey || state.activePerson || "me";
+        return who === "partner" ? state.partnerData : state;
+      }
+
+      function saveState(skipCloudPush) {
         try {
           localStorage.setItem(RETAIL_STATE_KEY, JSON.stringify(state));
         } catch (e) {}
+        if (!skipCloudPush && state.familyRoomCode) {
+          scheduleFamilyPush();
+        }
       }
 
       function showToast(msg) {
@@ -2256,7 +2350,8 @@
 
       // PROFILE & SHIFTS
       function renderProfileInputs() {
-        const p = state.profile || {};
+        const st = getPersonStore();
+        const p = st.profile || {};
         const cur = getCurrencyObj();
         const depts = getDepartments();
         const deptSel = document.getElementById("inpPersonDept");
@@ -2274,11 +2369,12 @@
         const name = prompt("Въведи име на отдел:");
         if (!name || !name.trim()) return;
         const clean = name.trim();
-        if (!Array.isArray(state.departments)) state.departments = [];
-        if (!state.departments.includes(clean)) {
-          state.departments.push(clean);
+        const st = getPersonStore();
+        if (!Array.isArray(st.departments)) st.departments = [];
+        if (!st.departments.includes(clean)) {
+          st.departments.push(clean);
         }
-        state.profile.dept = clean;
+        st.profile.dept = clean;
         saveState();
         renderAll();
         showToast("✅ Отделът е добавен!");
@@ -2287,18 +2383,20 @@
       document.getElementById("btnDelDepartment").addEventListener("click", () => {
         const curDept = document.getElementById("inpPersonDept").value;
         if (!curDept) return;
-        state.departments = getDepartments().filter(d => d !== curDept);
-        state.profile.dept = state.departments[0] || "";
+        const st = getPersonStore();
+        st.departments = getDepartments().filter(d => d !== curDept);
+        st.profile.dept = st.departments[0] || "";
         saveState();
         renderAll();
         showToast("🗑️ Отделът е премахнат!");
       });
 
       document.getElementById("btnSavePerson").addEventListener("click", () => {
+        const st = getPersonStore();
         const rawRate = document.getElementById("inpPersonRate").value.trim();
         const rawHours = document.getElementById("inpPersonHours").value.trim();
         const rawBonus = document.getElementById("inpPersonCarBonus").value.trim();
-        state.profile = {
+        st.profile = {
           name: document.getElementById("inpPersonName").value.trim(),
           workplace: document.getElementById("inpPersonWorkplace").value.trim(),
           dept: document.getElementById("inpPersonDept").value,
@@ -2311,8 +2409,9 @@
         showToast("💾 Настройките са запазени!");
       });
       document.getElementById("btnClearProfile").addEventListener("click", () => {
-        state.departments = [];
-        state.profile = { name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", dept: "" };
+        const st = getPersonStore();
+        st.departments = [];
+        st.profile = { name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", dept: "" };
         saveState();
         renderAll();
         showToast("🧹 Полетата са изчистени!");
@@ -2320,22 +2419,26 @@
 
       document.getElementById("shiftYearSelect").addEventListener("change", e => { state.selectedYear = Number(e.target.value); saveState(); renderAll(); });
       document.getElementById("shiftMonthSelect").addEventListener("change", e => { state.selectedMonth = e.target.value; saveState(); renderAll(); });
-      document.getElementById("chkCarExtraMonth").addEventListener("change", e => { state.carExtraEnabled = e.target.checked; saveState(); renderAll(); });
-      document.getElementById("chkRentDeductMonth").addEventListener("change", e => { state.rentDeductEnabled = e.target.checked; saveState(); renderAll(); });
-      document.getElementById("inpRentAmountMonth").addEventListener("change", e => { state.rentAmountEur = toBaseEur(e.target.value); saveState(); renderAll(); });
+      document.getElementById("chkCarExtraMonth").addEventListener("change", e => { getPersonStore().carExtraEnabled = e.target.checked; saveState(); renderAll(); });
+      document.getElementById("chkRentDeductMonth").addEventListener("change", e => { getPersonStore().rentDeductEnabled = e.target.checked; saveState(); renderAll(); });
+      document.getElementById("inpRentAmountMonth").addEventListener("change", e => { getPersonStore().rentAmountEur = toBaseEur(e.target.value); saveState(); renderAll(); });
 
-      function getWeekConfig(ymStr, wIdx) {
+      function getWeekConfig(ymStr, wIdx, personKey) {
+        const st = getPersonStore(personKey);
         const k = `${ymStr}|w${wIdx}`;
-        const ex = state.weekConfigs[k] || {};
+        const ex = (st.weekConfigs || {})[k] || {};
         return {
           shift: ex.shift || "1",
-          dept: getDepartments().includes(ex.dept) ? ex.dept : (state.profile.dept || ""),
+          dept: getDepartments(personKey).includes(ex.dept) ? ex.dept : ((st.profile && st.profile.dept) || ""),
           advTaken: !!ex.advTaken,
           advAmountEur: ex.advAmountEur !== undefined ? Number(ex.advAmountEur) : 50
         };
       }
 
-      function computeMonthWork(y, m) {
+      function computeMonthWork(y, m, personKey) {
+        const st = getPersonStore(personKey);
+        const prof = st.profile || {};
+        const shiftsMap = st.shifts || {};
         const ymStr = `${y}-${String(m).padStart(2, "0")}`;
         const daysInMonth = new Date(y, m, 0).getDate();
         const weeks = [];
@@ -2346,12 +2449,12 @@
           const dow = dt.getDay();
           const isWk = dow >= 1 && dow <= 5;
           const dateStr = `${ymStr}-${String(d).padStart(2, "0")}`;
-          const rec = state.shifts[dateStr];
+          const rec = shiftsMap[dateStr];
           if (rec && rec.status === "ok") {
             workedDays++;
-            const h = Number(rec.hours || state.profile.hours || 0);
+            const h = Number(rec.hours || prof.hours || 0);
             hrsTotal += h;
-            workPayEur += h * Number(state.profile.rateEur || 0);
+            workPayEur += h * Number(prof.rateEur || 0);
           }
           cur.push({ d, dow, isWk, dateStr, rec });
           if (dow === 0 || d === daysInMonth) {
@@ -2362,28 +2465,90 @@
 
         let advancesEur = 0;
         weeks.forEach((_, wIdx) => {
-          const wc = getWeekConfig(ymStr, wIdx);
+          const wc = getWeekConfig(ymStr, wIdx, personKey);
           if (wc.advTaken) advancesEur += Number(wc.advAmountEur || 0);
         });
 
-        const carExtraEur = state.carExtraEnabled ? Number(state.profile.carBonusEur || 0) : 0;
-        const rentDeductEur = state.rentDeductEnabled ? Number(state.rentAmountEur || 0) : 0;
+        const carExtraEur = st.carExtraEnabled ? Number(prof.carBonusEur || 0) : 0;
+        const rentDeductEur = st.rentDeductEnabled ? Number(st.rentAmountEur || 0) : 0;
         const netSalaryEur = workPayEur + carExtraEur - advancesEur - rentDeductEur;
 
         return { ymStr, weeks, workedDays, hrsTotal, workPayEur, carExtraEur, advancesEur, rentDeductEur, netSalaryEur };
       }
 
+      function renderFamilyBar() {
+        ensurePartnerData();
+        const isPartner = state.activePerson === "partner";
+        const btnMe = document.getElementById("btnSwitchMe");
+        const btnPartner = document.getElementById("btnSwitchPartner");
+        const meName = (state.profile && state.profile.name) ? state.profile.name : "Аз";
+        const partnerName = (state.partnerData.profile && state.partnerData.profile.name) ? state.partnerData.profile.name : "Партньор";
+
+        document.getElementById("lblSwitchMeName").textContent = meName;
+        document.getElementById("lblSwitchPartnerName").textContent = partnerName;
+
+        if (btnMe && btnPartner) {
+          btnMe.className = isPartner ? "btn btn-sm" : "btn btn-primary btn-sm";
+          btnMe.style.background = isPartner ? "#e2e8f0" : "";
+          btnMe.style.color = isPartner ? "#1e293b" : "";
+
+          btnPartner.className = isPartner ? "btn btn-primary btn-sm" : "btn btn-sm";
+          btnPartner.style.background = isPartner ? "" : "#e2e8f0";
+          btnPartner.style.color = isPartner ? "" : "#1e293b";
+        }
+
+        const badge = document.getElementById("familySyncBadge");
+        const connBox = document.getElementById("familyConnectedBox");
+        const setupBox = document.getElementById("familySetupBox");
+        const codeEl = document.getElementById("activeFamilyRoomCode");
+
+        if (state.familyRoomCode) {
+          badge.style.color = "var(--green)";
+          badge.textContent = `🟢 Свързани (${state.familyRoomCode})`;
+          if (connBox) connBox.classList.remove("hidden");
+          if (setupBox) setupBox.classList.add("hidden");
+          if (codeEl) codeEl.textContent = state.familyRoomCode;
+        } else {
+          badge.style.color = "var(--muted)";
+          badge.textContent = "⚪ Локален режим (2 профила)";
+          if (connBox) connBox.classList.add("hidden");
+          if (setupBox) setupBox.classList.remove("hidden");
+        }
+
+        const y = Number(state.selectedYear);
+        const m = Number(state.selectedMonth);
+        const metMe = computeMonthWork(y, m, "me");
+        const metPartner = computeMonthWork(y, m, "partner");
+        const hasPartnerData = metPartner.workedDays > 0 || (state.partnerData.profile && state.partnerData.profile.name);
+        const combBar = document.getElementById("combinedHouseholdBar");
+        if (combBar) {
+          if (hasPartnerData || state.familyRoomCode) {
+            combBar.classList.remove("hidden");
+            combBar.style.display = "flex";
+            const totalNet = metMe.netSalaryEur + metPartner.netSalaryEur;
+            document.getElementById("combinedHouseholdText").innerHTML =
+              `👨‍👩‍👧 Общо за ${String(m).padStart(2, "0")}.${y}: <b>${escapeHtml(meName)}</b> (${formatMoney(metMe.netSalaryEur)}) + <b>${escapeHtml(partnerName)}</b> (${formatMoney(metPartner.netSalaryEur)}) = <span style="color:var(--green);font-size:13px;">${formatMoney(totalNet)}</span>`;
+          } else {
+            combBar.classList.add("hidden");
+            combBar.style.display = "none";
+          }
+        }
+      }
+
       function renderWeeklyShifts() {
+        renderFamilyBar();
+        const st = getPersonStore();
+        const prof = st.profile || {};
         const y = Number(state.selectedYear);
         const m = Number(state.selectedMonth);
         const dayNames = ["Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
         const met = computeMonthWork(y, m);
         const cur = getCurrencyObj();
 
-        document.getElementById("chkCarExtraMonth").checked = !!state.carExtraEnabled;
-        document.getElementById("lblCarBonusVal").textContent = formatMoney(state.profile.carBonusEur);
-        document.getElementById("chkRentDeductMonth").checked = !!state.rentDeductEnabled;
-        document.getElementById("inpRentAmountMonth").value = Math.round(state.rentAmountEur * cur.rateFromEur);
+        document.getElementById("chkCarExtraMonth").checked = !!st.carExtraEnabled;
+        document.getElementById("lblCarBonusVal").textContent = formatMoney(prof.carBonusEur);
+        document.getElementById("chkRentDeductMonth").checked = !!st.rentDeductEnabled;
+        document.getElementById("inpRentAmountMonth").value = Math.round((st.rentAmountEur || 0) * cur.rateFromEur);
 
         document.getElementById("shiftKpiGrid").innerHTML = `
           <div class="kpi-box"><div class="kpi-lbl">${tr("kpiWorked")}</div><div class="kpi-val" style="color:var(--green);">${met.workedDays} ${tr("daysShort")} (${met.hrsTotal.toFixed(1)} ${tr("hrsShort")})</div></div>
@@ -2431,11 +2596,11 @@
                 const cls = isOk ? "status-ok" : (isOff ? "status-off" : (it.isWk ? "" : "weekend"));
                 const badge = isOk ? tr("stOk") : (isOff ? tr("stOff") : tr("stFree"));
                 const dept = it.rec ? (it.rec.dept || wcfg.dept) : wcfg.dept;
-                const h = it.rec ? (it.rec.hours || state.profile.hours || 0) : (state.profile.hours || 0);
+                const h = it.rec ? (it.rec.hours || prof.hours || 0) : (prof.hours || 0);
                 return `<div class="day-row-card ${cls}" data-day="${it.dateStr}" data-widx="${wIdx}">
                   <div>
                     <div style="font-size:12.5px;font-weight:800;">${it.d}.${String(m).padStart(2, "0")} (${dayNames[it.dow]})${dept ? ` • <b>${escapeHtml(dept)}</b>` : ""}</div>
-                    <div style="font-size:11px;color:var(--muted);">${h}ч ${isOk ? "• +" + formatMoney(h * (Number(state.profile.rateEur) || 0)) : ""}</div>
+                    <div style="font-size:11px;color:var(--muted);">${h}ч ${isOk ? "• +" + formatMoney(h * (Number(prof.rateEur) || 0)) : ""}</div>
                   </div>
                   <div style="display:flex;align-items:center;gap:6px;">
                     <span class="day-badge">${badge}</span>
@@ -2455,63 +2620,65 @@
       }
 
       document.getElementById("weeklyShiftsContainer").addEventListener("change", e => {
+        const st = getPersonStore();
         const ymStr = `${state.selectedYear}-${String(state.selectedMonth).padStart(2, "0")}`;
         const sSel = e.target.closest("[data-wk-shift-sel]");
         if (sSel) {
           const wIdx = Number(sSel.dataset.wkShiftSel), k = `${ymStr}|w${wIdx}`, cur = getWeekConfig(ymStr, wIdx);
-          cur.shift = sSel.value; state.weekConfigs[k] = cur;
-          (window._wks[wIdx] || []).forEach(it => { if (state.shifts[it.dateStr]) state.shifts[it.dateStr].shift = cur.shift; });
+          cur.shift = sSel.value; st.weekConfigs[k] = cur;
+          (window._wks[wIdx] || []).forEach(it => { if (st.shifts[it.dateStr]) st.shifts[it.dateStr].shift = cur.shift; });
           saveState(); renderAll(); return;
         }
         const dSel = e.target.closest("[data-wk-dept-sel]");
         if (dSel) {
           const wIdx = Number(dSel.dataset.wkDeptSel), k = `${ymStr}|w${wIdx}`, cur = getWeekConfig(ymStr, wIdx);
-          cur.dept = dSel.value; state.weekConfigs[k] = cur;
-          (window._wks[wIdx] || []).forEach(it => { if (state.shifts[it.dateStr]) state.shifts[it.dateStr].dept = cur.dept; });
+          cur.dept = dSel.value; st.weekConfigs[k] = cur;
+          (window._wks[wIdx] || []).forEach(it => { if (st.shifts[it.dateStr]) st.shifts[it.dateStr].dept = cur.dept; });
           saveState(); renderAll(); return;
         }
         const aInp = e.target.closest("[data-adv-amt]");
         if (aInp) {
           const wIdx = Number(aInp.dataset.advAmt), k = `${ymStr}|w${wIdx}`, cur = getWeekConfig(ymStr, wIdx);
-          cur.advAmountEur = toBaseEur(aInp.value) || 0; state.weekConfigs[k] = cur;
+          cur.advAmountEur = toBaseEur(aInp.value) || 0; st.weekConfigs[k] = cur;
           saveState(); renderAll();
         }
       });
 
       document.getElementById("weeklyShiftsContainer").addEventListener("click", e => {
         if (e.target.closest("[data-adv-amt]") || e.target.closest("[data-wk-dept-sel]") || e.target.closest("[data-wk-shift-sel]")) return;
+        const st = getPersonStore();
         const ymStr = `${state.selectedYear}-${String(state.selectedMonth).padStart(2, "0")}`;
         const advBox = e.target.closest("[data-adv-toggle]");
         if (advBox) {
           const wIdx = Number(advBox.dataset.advToggle), k = `${ymStr}|w${wIdx}`, cur = getWeekConfig(ymStr, wIdx);
-          cur.advTaken = !cur.advTaken; state.weekConfigs[k] = cur;
+          cur.advTaken = !cur.advTaken; st.weekConfigs[k] = cur;
           saveState(); renderAll(); return;
         }
         const fw = e.target.closest("[data-fill-wk]");
         if (fw) {
           const idx = Number(fw.dataset.fillWk), wcfg = getWeekConfig(ymStr, idx);
           (window._wks[idx] || []).forEach(it => {
-            if (it.isWk) state.shifts[it.dateStr] = { status: "ok", shift: wcfg.shift, dept: wcfg.dept, hours: Number(state.profile.hours) || 8 };
+            if (it.isWk) st.shifts[it.dateStr] = { status: "ok", shift: wcfg.shift, dept: wcfg.dept, hours: Number(st.profile.hours) || 8 };
           });
           saveState(); renderAll(); return;
         }
         const cw = e.target.closest("[data-clr-wk]");
         if (cw) {
           const idx = Number(cw.dataset.clrWk);
-          (window._wks[idx] || []).forEach(it => delete state.shifts[it.dateStr]);
+          (window._wks[idx] || []).forEach(it => delete st.shifts[it.dateStr]);
           saveState(); renderAll(); return;
         }
         const ed = e.target.closest("[data-ed-day]");
         if (ed) {
           e.stopPropagation();
-          const ds = ed.dataset.edDay, rec = state.shifts[ds] || {};
+          const ds = ed.dataset.edDay, rec = st.shifts[ds] || {};
           document.getElementById("editDayKey").value = ds;
           document.getElementById("editDayTitle").textContent = `📅 ${ds}`;
           document.getElementById("editDayStatus").value = rec.status || "ok";
           document.getElementById("editDayShift").value = rec.shift || "1";
-          document.getElementById("editDayHours").value = rec.hours || Number(state.profile.hours) || 8;
+          document.getElementById("editDayHours").value = rec.hours || Number(st.profile.hours) || 8;
           document.getElementById("editDayDeptSelect").innerHTML = getDepartments().length ? getDepartments().map(d =>
-            `<option value="${escapeHtml(d)}" ${d === (rec.dept || state.profile.dept) ? "selected" : ""}>${escapeHtml(d)}</option>`
+            `<option value="${escapeHtml(d)}" ${d === (rec.dept || st.profile.dept) ? "selected" : ""}>${escapeHtml(d)}</option>`
           ).join("") : `<option value="">—</option>`;
           document.getElementById("editDayModal").classList.add("open");
           return;
@@ -2519,17 +2686,18 @@
         const rowCard = e.target.closest("[data-day]");
         if (rowCard) {
           const ds = rowCard.dataset.day, wIdx = Number(rowCard.dataset.widx);
-          const wcfg = getWeekConfig(ymStr, wIdx), prev = state.shifts[ds] || {};
+          const wcfg = getWeekConfig(ymStr, wIdx), prev = st.shifts[ds] || {};
           const nextStatus = prev.status === "ok" ? "off" : "ok";
-          state.shifts[ds] = { status: nextStatus, shift: wcfg.shift, dept: prev.dept || wcfg.dept, hours: prev.hours || Number(state.profile.hours) || 8 };
+          st.shifts[ds] = { status: nextStatus, shift: wcfg.shift, dept: prev.dept || wcfg.dept, hours: prev.hours || Number(st.profile.hours) || 8 };
           saveState(); renderAll();
         }
       });
 
       document.getElementById("btnCloseEditDay").addEventListener("click", () => document.getElementById("editDayModal").classList.remove("open"));
       document.getElementById("btnSaveDayShift").addEventListener("click", () => {
+        const st = getPersonStore();
         const ds = document.getElementById("editDayKey").value;
-        state.shifts[ds] = {
+        st.shifts[ds] = {
           status: document.getElementById("editDayStatus").value,
           shift: document.getElementById("editDayShift").value,
           hours: parseFloat(document.getElementById("editDayHours").value) || 8,
@@ -2538,7 +2706,8 @@
         saveState(); document.getElementById("editDayModal").classList.remove("open"); renderAll();
       });
       document.getElementById("btnClearDayShift").addEventListener("click", () => {
-        delete state.shifts[document.getElementById("editDayKey").value];
+        const st = getPersonStore();
+        delete st.shifts[document.getElementById("editDayKey").value];
         saveState(); document.getElementById("editDayModal").classList.remove("open"); renderAll();
       });
 
@@ -2548,8 +2717,10 @@
         let prevY = y, prevM = m - 1;
         if (prevM === 0) { prevM = 12; prevY -= 1; }
 
-        const prevMet = computeMonthWork(prevY, prevM);
-        const curMet = computeMonthWork(y, m);
+        const prevMetMe = computeMonthWork(prevY, prevM, "me");
+        const curMetMe = computeMonthWork(y, m, "me");
+        const prevMetPartner = computeMonthWork(prevY, prevM, "partner");
+        const curMetPartner = computeMonthWork(y, m, "partner");
         let extraInc = 0, expenses = 0, savings = 0;
 
         (state.transactions || []).forEach(t => {
@@ -2561,7 +2732,7 @@
           }
         });
 
-        const totalIncome = prevMet.netSalaryEur + curMet.advancesEur + extraInc;
+        const totalIncome = prevMetMe.netSalaryEur + curMetMe.advancesEur + prevMetPartner.netSalaryEur + curMetPartner.advancesEur + extraInc;
         const netBalance = totalIncome - expenses - savings;
         return { ymStr, totalIncome, expenses, savings, netBalance };
       }
@@ -3122,10 +3293,192 @@
         document.getElementById("aiLearnedCount").textContent = (state.aiRules || []).length;
       }
 
+      // FAMILY / 2-ACCOUNT REAL-TIME FIREBASE SYNC
+      let _familyPushTimer = null;
+      function scheduleFamilyPush() {
+        if (!state.familyRoomCode) return;
+        clearTimeout(_familyPushTimer);
+        _familyPushTimer = setTimeout(() => pushFamilyStateToFirebase(), 700);
+      }
+
+      function packPersonNode(st) {
+        return {
+          carExtraEnabled: !!st.carExtraEnabled,
+          rentDeductEnabled: !!st.rentDeductEnabled,
+          rentAmountEur: Number(st.rentAmountEur || 0),
+          weekConfigs: st.weekConfigs || {},
+          departments: st.departments || [],
+          profile: st.profile || { name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", dept: "" },
+          shifts: st.shifts || {},
+          updatedAt: Date.now()
+        };
+      }
+
+      async function pushFamilyStateToFirebase() {
+        const code = (state.familyRoomCode || "").trim().toUpperCase();
+        if (!code) return;
+        ensurePartnerData();
+        const role = state.familyRole || "host";
+        const url = `${FIREBASE_LICENSES_URL}/family_rooms/${encodeURIComponent(code)}.json`;
+
+        try {
+          const myNodeKey = role === "guest" ? "guest" : "host";
+          const otherNodeKey = role === "guest" ? "host" : "guest";
+          const body = {
+            [myNodeKey]: packPersonNode(state),
+            [otherNodeKey]: packPersonNode(state.partnerData),
+            lastUpdatedBy: getOrCreateDeviceId(),
+            updatedAt: Date.now()
+          };
+          await fetch(url, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+          });
+        } catch (e) {}
+      }
+
+      async function pullFamilyStateFromFirebase(silent) {
+        const code = (state.familyRoomCode || "").trim().toUpperCase();
+        if (!code) return;
+        ensurePartnerData();
+        const role = state.familyRole || "host";
+        const url = `${FIREBASE_LICENSES_URL}/family_rooms/${encodeURIComponent(code)}.json`;
+
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) return;
+          const room = await res.json();
+          if (!room) return;
+
+          const myNode = role === "guest" ? room.guest : room.host;
+          const partnerNode = role === "guest" ? room.host : room.guest;
+
+          if (myNode && typeof myNode === "object") {
+            state.carExtraEnabled = !!myNode.carExtraEnabled;
+            state.rentDeductEnabled = !!myNode.rentDeductEnabled;
+            state.rentAmountEur = Number(myNode.rentAmountEur || 0);
+            state.weekConfigs = myNode.weekConfigs || {};
+            state.departments = Array.isArray(myNode.departments) ? myNode.departments : [];
+            state.profile = Object.assign({ name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", dept: "" }, myNode.profile || {});
+            state.shifts = myNode.shifts || {};
+          }
+
+          if (partnerNode && typeof partnerNode === "object") {
+            state.partnerData = {
+              carExtraEnabled: !!partnerNode.carExtraEnabled,
+              rentDeductEnabled: !!partnerNode.rentDeductEnabled,
+              rentAmountEur: Number(partnerNode.rentAmountEur || 0),
+              weekConfigs: partnerNode.weekConfigs || {},
+              departments: Array.isArray(partnerNode.departments) ? partnerNode.departments : [],
+              profile: Object.assign({ name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", dept: "" }, partnerNode.profile || {}),
+              shifts: partnerNode.shifts || {}
+            };
+          }
+
+          saveState(true);
+          renderAll();
+          if (!silent) showToast("🔄 Данните на двамата са синхронизирани!");
+        } catch (e) {
+          if (!silent) showToast("🌐 Няма интернет връзка за синхронизация.");
+        }
+      }
+
+      document.getElementById("btnSwitchMe").addEventListener("click", () => {
+        state.activePerson = "me";
+        saveState(true);
+        renderAll();
+      });
+      document.getElementById("btnSwitchPartner").addEventListener("click", () => {
+        state.activePerson = "partner";
+        saveState(true);
+        renderAll();
+      });
+
+      document.getElementById("btnOpenFamilyModal").addEventListener("click", () => {
+        renderFamilyBar();
+        document.getElementById("familyModal").classList.add("open");
+      });
+      document.getElementById("btnCloseFamilyModal").addEventListener("click", () => {
+        document.getElementById("familyModal").classList.remove("open");
+      });
+
+      document.getElementById("btnCreateFamilyRoom").addEventListener("click", async () => {
+        if (!isProUnlocked() && getTrialDaysRemaining() <= 0) {
+          showToast("🔒 Свързването на акаунти изисква активен PRO ключ!");
+          document.getElementById("licenseModal").classList.add("open");
+          return;
+        }
+        const code = "SN-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+        state.familyRoomCode = code;
+        state.familyRole = "host";
+        saveState(true);
+        await pushFamilyStateToFirebase();
+        renderFamilyBar();
+        showToast("✅ Създаден код за свързване: " + code);
+      });
+
+      document.getElementById("btnJoinFamilyRoom").addEventListener("click", async () => {
+        if (!isProUnlocked() && getTrialDaysRemaining() <= 0) {
+          showToast("🔒 Свързването на акаунти изисква активен PRO ключ!");
+          document.getElementById("licenseModal").classList.add("open");
+          return;
+        }
+        const code = (document.getElementById("inpJoinFamilyCode").value || "").trim().toUpperCase();
+        if (!code || code.length < 5) {
+          showToast("⚠️ Въведи валиден код (напр. SN-XXXXXX).");
+          return;
+        }
+        try {
+          const res = await fetch(`${FIREBASE_LICENSES_URL}/family_rooms/${encodeURIComponent(code)}.json`, { cache: "no-store" });
+          const room = await res.json();
+          if (!room) {
+            showToast("❌ Не е намерена стая с този код.");
+            return;
+          }
+          state.familyRoomCode = code;
+          state.familyRole = "guest";
+          saveState(true);
+          if (!room.guest) {
+            await pushFamilyStateToFirebase();
+          }
+          await pullFamilyStateFromFirebase(true);
+          renderFamilyBar();
+          showToast("🎉 Акаунтите са свързани успешно!");
+        } catch (e) {
+          showToast("🌐 Нужен е интернет за свързване на акаунтите.");
+        }
+      });
+
+      document.getElementById("btnCopyFamilyCode").addEventListener("click", async () => {
+        if (!state.familyRoomCode) return;
+        try { await navigator.clipboard.writeText(state.familyRoomCode); } catch (e) {}
+        showToast("📋 Кодът е копиран: " + state.familyRoomCode);
+      });
+
+      document.getElementById("btnSyncFamilyNow").addEventListener("click", () => {
+        pullFamilyStateFromFirebase(false);
+      });
+
+      document.getElementById("btnLeaveFamilyRoom").addEventListener("click", () => {
+        state.familyRoomCode = "";
+        state.familyRole = "host";
+        saveState(true);
+        renderFamilyBar();
+        showToast("🔌 Връзката е прекъсната.");
+      });
+
+      setInterval(() => {
+        if (state.familyRoomCode && !document.hidden) {
+          pullFamilyStateFromFirebase(true);
+        }
+      }, 25000);
+
       updateLicenseUi();
       populateSelectors();
       renderAll();
       syncLicenseWithFirebase();
+      if (state.familyRoomCode) pullFamilyStateFromFirebase(true);
     })();
   </script>
 </body>
