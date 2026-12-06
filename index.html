@@ -246,10 +246,13 @@
           <div class="field"><label data-i18n="lblWorkplace">Фирма / Завод</label><input type="text" id="inpPersonWorkplace" /></div>
           <div class="field">
             <label data-i18n="lblDept">Отдел по подразбиране</label>
-            <div style="display:flex;gap:5px;">
-              <select id="inpPersonDept" style="flex:1;"></select>
-              <button type="button" class="btn btn-primary btn-sm" id="btnAddDepartment" title="Добави нов отдел">+</button>
-              <button type="button" class="btn btn-danger btn-sm" id="btnDelDepartment" title="Изтрий избрания отдел">✕</button>
+            <div class="dept-compact-wrap" style="position:relative;display:flex;align-items:center;gap:4px;">
+              <input type="text" id="inpPersonDept" list="deptSuggestionsList" placeholder="Цъкни и напиши отдел..." autocomplete="off" style="flex:1;padding-right:54px;" />
+              <datalist id="deptSuggestionsList"></datalist>
+              <div style="position:absolute;right:5px;display:flex;gap:2px;">
+                <button type="button" id="btnAddDepartment" title="Запази / добави отдел" style="border:none;background:#e0f2fe;color:#0284c7;border-radius:7px;width:22px;height:24px;font-size:13px;font-weight:900;cursor:pointer;line-height:1;">+</button>
+                <button type="button" id="btnDelDepartment" title="Изчисти отдела" style="border:none;background:#ffe4e6;color:#be123c;border-radius:7px;width:22px;height:24px;font-size:12px;font-weight:900;cursor:pointer;line-height:1;">✕</button>
+              </div>
             </div>
           </div>
         </div>
@@ -321,7 +324,7 @@
       </div>
     </div>
 
-    <!-- TAB 3: EXPENSES & RECEIPTS (Stored in IndexedDB directly on device!) -->
+    <!-- TAB 3: EXPENSES & RECEIPTS -->
     <div id="tab-expenses" class="tab-pane hidden">
       <div class="card">
         <div class="card-title"><span data-i18n="expTitle">🧾 Разходи &amp; Касови бележки (IndexedDB на телефона)</span></div>
@@ -388,13 +391,14 @@
       <div class="card">
         <div class="card-title">
           <span data-i18n="euTitle">🇪🇺 Минимални работни заплати в Европа (Бруто и Нето)</span>
-          <div style="display:flex;gap:6px;align-items:center;">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
             <select id="euWageYearSelect" class="pill-select">
               <option value="2024">2024 г.</option>
               <option value="2025">2025 г.</option>
-              <option value="2026" selected>2026 г.</option>
+              <option value="2026">2026 г.</option>
+              <option value="2027" selected>2027 г.</option>
             </select>
-            <button type="button" class="btn btn-primary btn-sm" id="btnToggleEuWageCurr">Валута: EUR (€)</button>
+            <select id="euWageCurrSelect" class="pill-select" title="Валута в таблицата"></select>
           </div>
         </div>
         <div class="table-wrap">
@@ -597,7 +601,7 @@
       </div>
       <div class="grid-2" style="margin-bottom:10px;">
         <div class="field"><label>Часове</label><input type="number" id="editDayHours" step="0.5" /></div>
-        <div class="field"><label>Отдел</label><select id="editDayDeptSelect"></select></div>
+        <div class="field"><label>Отдел</label><input type="text" id="editDayDeptSelect" list="deptSuggestionsList" placeholder="Напиши отдел..." autocomplete="off" /></div>
       </div>
       <div style="display:flex;gap:8px;">
         <button type="button" class="btn btn-primary" style="flex:1;" id="btnSaveDayShift">✓ Запази</button>
@@ -704,7 +708,6 @@
     (function() {
       "use strict";
 
-      // COMPLETELY ISOLATED STORAGE KEYS (Never conflicts with your personal Firebase app!)
       const RETAIL_STATE_KEY = "shiftnova_retail_eu_v1_state";
       const RETAIL_TRIAL_START_KEY = "shiftnova_retail_eu_v1_trial_start";
       const RETAIL_LICENSE_KEY = "shiftnova_retail_eu_v1_license";
@@ -722,7 +725,10 @@
       const IDB_NAME = "ShiftNovaRetailReceiptsDB";
       const IDB_STORE = "receipts";
 
-      function getDepartments(personKey) { const st = getPersonStore(personKey); return Array.isArray(st.departments) ? st.departments : []; }
+      function getDepartments(personKey) {
+        const st = getPersonStore(personKey);
+        return Array.isArray(st.departments) ? st.departments : [];
+      }
 
       const EUROPEAN_LANGUAGES = [
         { code: "bg", flag: "🇧🇬", name: "Български" },
@@ -752,10 +758,9 @@
         { code: "et", flag: "🇪🇪", name: "Eesti" }
       ];
 
-      // Base internal currency is EUR (1.0), supporting all major European currencies without BGN
       const EUROPEAN_CURRENCIES = [
         { code: "EUR", symbol: "€", rateFromEur: 1 },
-        { code: "CZK", symbol: "Kč", rateFromEur: 25.20 },
+        { code: "CZK", symbol: "Kč", rateFromEur: 24.36 },
         { code: "PLN", symbol: "zł", rateFromEur: 4.30 },
         { code: "HUF", symbol: "Ft", rateFromEur: 395.0 },
         { code: "RON", symbol: "lei", rateFromEur: 4.97 },
@@ -822,11 +827,35 @@
           { country: "🇷🇴 Румъния", grossEur: 865, netEur: 545 },
           { country: "🇭🇺 Унгария", grossEur: 765, netEur: 508 },
           { country: "🇧🇬 България (EUR)", grossEur: 620, netEur: 481 }
+        ],
+        "2027": [
+          { country: "🇱🇺 Люксембург", grossEur: 2877, netEur: 2385 },
+          { country: "🇮🇪 Ирландия", grossEur: 2520, netEur: 2210 },
+          { country: "🇳🇱 Нидерландия", grossEur: 2385, netEur: 2105 },
+          { country: "🇩🇪 Германия", grossEur: 2350, netEur: 1835 },
+          { country: "🇧🇪 Белгия", grossEur: 2234, netEur: 1930 },
+          { country: "🇫🇷 Франция", grossEur: 1867, netEur: 1475 },
+          { country: "🇸🇮 Словения", grossEur: 1545, netEur: 1245 },
+          { country: "🇪🇸 Испания", grossEur: 1495, netEur: 1315 },
+          { country: "🇱🇹 Литва", grossEur: 1245, netEur: 965 },
+          { country: "🇭🇷 Хърватия", grossEur: 1130, netEur: 885 },
+          { country: "🇵🇱 Полша", grossEur: 1165, netEur: 880 },
+          { country: "🇨🇾 Кипър", grossEur: 1120, netEur: 945 },
+          { country: "🇬🇷 Гърция", grossEur: 1110, netEur: 925 },
+          { country: "🇵🇹 Португалия", grossEur: 1125, netEur: 990 },
+          { country: "🇲🇹 Малта", grossEur: 1030, netEur: 885 },
+          { country: "🇪🇪 Естония", grossEur: 995, netEur: 825 },
+          { country: "🇨🇿 Чехия", grossEur: 988, netEur: 840 },
+          { country: "🇸🇰 Словакия", grossEur: 972, netEur: 785 },
+          { country: "🇭🇺 Унгария", grossEur: 880, netEur: 585 },
+          { country: "🇷🇴 Румъния", grossEur: 895, netEur: 565 },
+          { country: "🇱🇻 Латвия", grossEur: 820, netEur: 665 },
+          { country: "🇧🇬 България (EUR)", grossEur: 660, netEur: 512 }
         ]
       };
 
       const FULL_I18N = {
-        bg: {lblMeLabel: "Аз", lblPartnerLabel: "Партньор", btnLinkAccounts: "🔗 Свържи акаунти", famLocalMode: "⚪ Локален режим (2 профила)", famConnectedStatus: "🟢 Свързани ({code})", famModalTitle: "👥 Свързване на 2 акаунта и Имена", famModalDesc: "Води смените и бюджета на 2 човека от един телефон или свържи 2 отделни телефона в реално време чрез общ код.", famNamesHeader: "✏️ Имена на профилите (Аз и Партньор)", btnSaveNames: "💾 Запази имената", famConnectedLbl: "✅ Свързана семейна стая (Код за споделяне):", btnCopy: "📋 Копирай", btnSync: "🔄 Синхронизирай", btnDisconnect: "🔌 Прекъсни", btnCreateRoom: "✨ Създай нов код за свързване", famOrEnterCode: "— ИЛИ ВЪВЕДИ КОДА НА ПАРТНЬОРА —", btnConnect: "🔗 Свържи", budgetSharedTitle: "👨‍👩‍👧 Общ бюджет", budgetMeTitle: "👤 Бюджет", budgetPartnerTitle: "👥 Бюджет", incomeLbl: "Приходи", expenseLbl: "Разходи", netLbl: "Остатък", btnClearFields: "🧹 Изчисти полетата", haveKeyTitle: "🔑 Вече имаш лицензен ключ? Въведи го тук:", phLicenseKey: "Напр. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Активирай PRO", orderKeyTitle: "Поръчай лицензен ключ:", btnOrderEmail: "✉️ Поръчка по Email", licModalTitle: "🔑 Активиране на PRO Лиценз", licModalDesc: "Въведи твоя офлайн лицензен ключ, за да отключиш касовите бележки (снимка/PDF), 12-месечните прогнози и неограничения достъп.", licModalLbl: "Лицензен ключ", licModalBtn: "✅ Отключи PRO версията", lblTxType: "Тип", optIncome: "💰 Приход (+)", optExpense: "💸 Разход (-)", optSaving: "💎 Спестяване", lblTxRepeat: "Повторение", optOnce: "Еднократно", optMonthly: "🔁 Всеки месец", lblTxAmount: "Сума", lblTxNote: "Описание", lblTxDate: "Дата", phTxNote: "Заплата / Наем / Ток / Храна", phGoalTitle: "Автомобил / Резерв", btnAddTx: "+ Запиши движение", kpiInc: "💰 Приходи", kpiExp: "💸 Разходи", kpiNetBal: "🏦 Чист баланс", noMovements: "Няма записани движения.", totalPrefix: "Общо", noExpenses: "Няма записани разходи.", receiptsLockMsg: "🔒 В безплатния тестов период качването и прегледът на снимки/PDF бележки са заключени. Активирай PRO ключ!", productsWord: "продукта", addToListBtn: "+ В списъка", shopListEmpty: "Списъкът за пазаруване е празен.", currPrefix: "Валута", hrShort: "ч", thCountry: "Държава", thGross: "Бруто / мес.", thNetMo: "Нето / мес. (оц.)", thNetHr: "Нето / час (оц.)", forecastLockMsg: "🔒 В безплатния тестов период 12-месечните прогнози са заключени. Активирай PRO ключ от таб „Покупка PRO“.", lblGoalTitle: "Име на целта", lblGoalTarget: "Целева сума", lblGoalSaved: "Събрани до момента", btnAddGoal: "+ Добави цел", noGoals: "Няма добавени цели.", oneTimeBadge: "еднокр.", plTrial1: "✓ 7 дни тест без регистрация", plTrial2: "✓ Смени, заплата, движения, калкулатор", plTrial3: "✕ Без бележки, прогнози, пазар, цели и архив", shopLockMsg: "🔒 В 7-дневния тестов период модул „Пазар“ е заключен. Активирай PRO ключ от таб „Покупка PRO“.", euLockMsg: "🔒 В 7-дневния тестов период справката за МРЗ в Европа е заключена. Активирай PRO ключ!", goalsLockMsg: "🔒 В 7-дневния тестов период модул „Цели“ е заключен. Активирай PRO ключ!", backupLockMsg: "🔒 В 7-дневния тестов период JSON архивът е заключен. Активирай PRO ключ!", perMonthBadge: "/ 30 дни", perYearBadge: "/ год.", pl1m1: "✓ Пълен PRO достъп за 30 дни", pl1m2: "✓ Бележки, прогнози, пазар, МРЗ и цели", pl1m3: "✓ JSON архив и ИИ обучение", pl1y1: "✓ Всички PRO функции за 365 дни", pl1y2: "✓ Неограничени бележки и ИИ прогнози", pl1y3: "✓ Приоритетни обновления", plLife1: "✓ Безсрочен доживотен PRO ключ", plLife2: "✓ Всички модули + бъдещи екстри завинаги", plLife3: "✓ Директна поддръжка по имейл", plSupp1: "✓ Всичко от PRO Lifetime", plSupp2: "✓ Приоритетни обновления", plSupp3: "✓ Директна поддръжка по имейл", countryCz: "📍 Чехия", supportLabel: "✉️ Поддръжка и лицензи:", gdprTitle: "GDPR и Защита на данните:", gdprBody: "Тази версия на ShiftNova AI работи изцяло офлайн на вашето устройство. Никакви лични данни, заплати или касови бележки не се изпращат към външни сървъри.", lblYear: "📆 Година", lblMonth: "🗓️ Месец", carBonusShort: "Бонус транспорт", rentShort: "Квартира / Наем", lblCarBonus: "🚗 Бонус транспорт / мес.", lblRate: "Нето ставка / час", lblHours: "Часове / смяна", lblWorkplace: "Фирма / Завод", lblDept: "Отдел по подразбиране", lblName: "Име", m01: "01 • Януари", m02: "02 • Февруари", m03: "03 • Март", m04: "04 • Април", m05: "05 • Май", m06: "06 • Юни", m07: "07 • Юли", m08: "08 • Август", m09: "09 • Септември", m10: "10 • Октомври", m11: "11 • Ноември", m12: "12 • Декември", yrSuffix: "г.", kpiWorked: "✅ Отработени", daysShort: "дни", hrsShort: "ч", kpiAdvances: "💵 Петъчни аванси", kpiNetSalary: "💰 Чиста заплата", weekLabel: "Седмица", autoFill: "⚡ Автоматично попълване", clearBtn: "Изчисти", lblWeekShift: "🔄 Смяна за седмицата", lblWeekDept: "🏭 Отдел за седмицата", shift1: "1-ва Първа ☀️", shift2: "2-ра Втора 🌆", shift3: "3-та Нощна 🌙", fridayAdvance: "Петъчен аванс", stOk: "ОК", stOff: "Неработен", stFree: "Свободен", 
+        bg: {lblMeLabel: "Аз", lblPartnerLabel: "Партньор", btnLinkAccounts: "🔗 Свържи акаунти", famLocalMode: "⚪ Локален режим (2 профила)", famConnectedStatus: "🟢 Свързани ({code})", famModalTitle: "👥 Свързване на 2 акаунта и Имена", famModalDesc: "Води смените и бюджета на 2 човека от един телефон или свържи 2 отделни телефона в реално време чрез общ код.", famNamesHeader: "✏️ Имена на профилите (Аз и Партньор)", btnSaveNames: "💾 Запази имената", famConnectedLbl: "✅ Свързана семейна стая (Код за споделяне):", btnCopy: "📋 Копирай", btnSync: "🔄 Синхронизирай", btnDisconnect: "🔌 Прекъсни", btnCreateRoom: "✨ Създай нов код за свързване", famOrEnterCode: "— ИЛИ ВЪВЕДИ КОДА НА ПАРТНЬОРА —", btnConnect: "🔗 Свържи", budgetSharedTitle: "👨‍👩‍👧 Общ бюджет", budgetMeTitle: "👤 Бюджет", budgetPartnerTitle: "👥 Бюджет", incomeLbl: "Приходи", expenseLbl: "Разходи", netLbl: "Остатък", btnClearFields: "🧹 Изчисти полетата", haveKeyTitle: "🔑 Вече имаш лицензен ключ? Въведи го тук:", phLicenseKey: "Напр. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Активирай PRO", orderKeyTitle: "Поръчай лицензен ключ:", btnOrderEmail: "✉️ Поръчка по Email", licModalTitle: "🔑 Активиране на PRO Лиценз", licModalDesc: "Въведи твоя офлайн лицензен ключ, за да отключиш касовите бележки (снимка/PDF), 12-месечните прогнози и неограничения достъп.", licModalLbl: "Лицензен ключ", licModalBtn: "✅ Отключи PRO версията", lblTxType: "Тип", optIncome: "💰 Приход (+)", optExpense: "💸 Разход (-)", optSaving: "💎 Спестяване", lblTxRepeat: "Повторение", optOnce: "Еднократно", optMonthly: "🔁 Всеки месец", lblTxAmount: "Сума", lblTxNote: "Описание", lblTxDate: "Дата", phTxNote: "Заплата / Наем / Ток / Храна", phGoalTitle: "Автомобил / Резерв", btnAddTx: "+ Запиши движение", kpiInc: "💰 Приходи", kpiExp: "💸 Разходи", kpiNetBal: "🏦 Чист баланс", noMovements: "Няма записани движения.", totalPrefix: "Общо", noExpenses: "Няма записани разходи.", receiptsLockMsg: "🔒 В безплатния тестов период качването и прегледът на снимки/PDF бележки са заключени. Активирай PRO ключ!", productsWord: "продукта", addToListBtn: "+ В списъка", shopListEmpty: "Списъкът за пазаруване е празен.", currPrefix: "Валута", hrShort: "ч", thCountry: "Държава", thGross: "Бруто / мес.", thNetMo: "Нето / мес. (оц.)", thNetHr: "Нето / час (оц.)", forecastLockMsg: "🔒 В безплатния тестов период 12-месечните прогнози са заключени. Активирай PRO ключ от таб „Покупка PRO“.", lblGoalTitle: "Име на целта", lblGoalTarget: "Целева сума", lblGoalSaved: "Събрани до момента", btnAddGoal: "+ Добави цел", noGoals: "Няма добавени цели.", oneTimeBadge: "еднокр.", plTrial1: "✓ 7 дни тест без регистрация", plTrial2: "✓ Смени, заплата, движения, калкулатор", plTrial3: "✕ Без бележки, прогнози, пазар, цели и архив", shopLockMsg: "🔒 В 7-дневния тестов период модул „Пазар“ е заключен. Активирай PRO ключ от таб „Покупка PRO“.", euLockMsg: "🔒 В 7-дневния тестов период справката за МРЗ в Европа е заключена. Активирай PRO ключ!", goalsLockMsg: "🔒 В 7-дневния тестов период модул „Цели“ е заключен. Активирай PRO ключ!", backupLockMsg: "🔒 В 7-дневния тестов период JSON архивът е заключен. Активирай PRO ключ!", perMonthBadge: "/ 30 дни", perYearBadge: "/ год.", pl1m1: "✓ Пълен PRO достъп за 30 дни", pl1m2: "✓ Бележки, прогнози, пазар, МРЗ и цели", pl1m3: "✓ JSON архив и ИИ обучение", pl1y1: "✓ Всички PRO функции за 365 дни", pl1y2: "✓ Неограничени бележки и ИИ прогнози", pl1y3: "✓ Приоритетни обновления", plLife1: "✓ Безсрочен доживотен PRO ключ", plLife2: "✓ Всички модули + бъдещи екстри завинаги", plLife3: "✓ Директна поддръжка по имейл", plSupp1: "✓ Всичко от PRO Lifetime", plSupp2: "✓ Приоритетни обновления", plSupp3: "✓ Директна поддръжка по имейл", countryCz: "📍 Чехия", supportLabel: "✉️ Поддръжка и лицензи:", gdprTitle: "GDPR и Защита на данните:", gdprBody: "Тази версия на ShiftNova AI работи изцяло офлайн на вашето устройство. Никакви лични данни, заплати или касови бележки не се изпращат към външни сървъри.", lblYear: "📆 Година", lblMonth: "🗓️ Месец", carBonusShort: "Бонус транспорт", rentShort: "Квартира / Наем", lblCarBonus: "🚗 Бонус транспорт / мес.", lblRate: "Нето ставка / час", lblHours: "Часове / смяна", lblWorkplace: "Фирма / Завод", lblDept: "Отдел по подразбиране", lblName: "Име", m01: "01 • Януари", m02: "02 • Февруари", m03: "03 • Март", m04: "04 • Април", m05: "05 • Май", m06: "06 • Юни", m07: "07 • Юли", m08: "08 • Август", m09: "09 • Септември", m10: "10 • Октомври", m11: "11 • Ноември", m12: "12 • Декември", yrSuffix: "г.", kpiWorked: "✅ Отработени", daysShort: "дни", hrsShort: "ч", kpiAdvances: "💵 Петъчни аванси", kpiNetSalary: "💰 Чиста заплата", weekLabel: "Седмица", autoFill: "⚡ Автоматично попълване", clearBtn: "Изчисти", lblWeekShift: "🔄 Смяна за седмицата", lblWeekDept: "🏭 Отдел за седмицата", shift1: "1-ва Първа ☀️", shift2: "2-ра Втора 🌆", shift3: "3-та Нощна 🌙", fridayAdvance: "Петъчен аванс", stOk: "ОК", stOff: "Неработен", stFree: "Свободен",
           tabShifts: "Смени", tabMoney: "Движения", tabExpenses: "Разходи", tabShop: "Пазар", tabEuWages: "МРЗ Европа",
           tabCalc: "Калкулатор", tabForecast: "Прогнози", tabGoals: "Цели", tabPricing: "Покупка PRO", tabContact: "Контакти",
           offlineBadge: "🔒 100% Локално на устройството (без сървър)",
@@ -862,14 +891,14 @@
           pricingTitle: "💳 Планове и Активиране на PRO Лиценз",
           contactTitle: "📩 Контакти & Поверителност"
         },
-        cs: {lblMeLabel: "Já", lblPartnerLabel: "Partner", btnLinkAccounts: "🔗 Propojit účty", famLocalMode: "⚪ Lokální režim (2 profily)", famConnectedStatus: "🟢 Propojeno ({code})", famModalTitle: "👥 Propojení 2 účtů a Jména", famModalDesc: "Spravujte směny a rozpočet pro 2 osoby na jednom telefonu nebo propojte 2 telefony v reálném čase.", famNamesHeader: "✏️ Jména profilů (Já a Partner)", btnSaveNames: "💾 Uložit jména", famConnectedLbl: "✅ Propojená rodinná místnost (Kód):", btnCopy: "📋 Kopírovat", btnSync: "🔄 Synchronizovat", btnDisconnect: "🔌 Odpojit", btnCreateRoom: "✨ Vytvořit nový kód", famOrEnterCode: "— NEBO ZADEJTE KÓD PARTNERA —", btnConnect: "🔗 Propojit", budgetSharedTitle: "👨‍👩‍👧 Společný rozpočet", budgetMeTitle: "👤 Rozpočet", budgetPartnerTitle: "👥 Rozpočet", incomeLbl: "Příjmy", expenseLbl: "Výdaje", netLbl: "Zůstatek", btnClearFields: "🧹 Vymazat pole", haveKeyTitle: "🔑 Už máš licenční klíč? Zadej ho zde:", phLicenseKey: "Např. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Aktivovat PRO", orderKeyTitle: "Objednat licenční klíč:", btnOrderEmail: "✉️ Objednat e-mailem", licModalTitle: "🔑 Aktivace PRO licence", licModalDesc: "Zadej svůj offline licenční klíč pro odemknutí účtenek (foto/PDF), 12měsíčních prognóz a neomezeného přístupu.", licModalLbl: "Licenční klíč", licModalBtn: "✅ Odemknout PRO verzi", lblTxType: "Typ", optIncome: "💰 Příjem (+)", optExpense: "💸 Výdaj (-)", optSaving: "💎 Úspory", lblTxRepeat: "Opakování", optOnce: "Jednorázově", optMonthly: "🔁 Každý měsíc", lblTxAmount: "Částka", lblTxNote: "Popis", lblTxDate: "Datum", phTxNote: "Mzda / Nájem / Elektřina / Jídlo", phGoalTitle: "Auto / Rezerva", btnAddTx: "+ Uložit položku", kpiInc: "💰 Příjmy", kpiExp: "💸 Výdaje", kpiNetBal: "🏦 Čistý zůstatek", noMovements: "Žádné uložené pohyby.", totalPrefix: "Celkem", noExpenses: "Žádné uložené výdaje.", receiptsLockMsg: "🔒 Ve zkušební verzi je nahrávání a náhled účtenek uzamčen. Aktivujte PRO klíč!", productsWord: "produktů", addToListBtn: "+ Do seznamu", shopListEmpty: "Nákupní seznam je prázdný.", currPrefix: "Měna", hrShort: "hod", thCountry: "Země", thGross: "Hrubá / měs.", thNetMo: "Čistá / měs. (odhad)", thNetHr: "Čistá / hod. (odhad)", forecastLockMsg: "🔒 Ve zkušební verzi jsou 12měsíční prognózy uzamčeny. Aktivujte PRO klíč v záložce „Koupit PRO“.", lblGoalTitle: "Název cíle", lblGoalTarget: "Cílová částka", lblGoalSaved: "Naspořeno", btnAddGoal: "+ Přidat cíl", noGoals: "Žádné přidané cíle.", oneTimeBadge: "jednorázově", plTrial1: "✓ 7 dní testu bez registrace", plTrial2: "✓ Směny, mzda, pohyby, kalkulačka", plTrial3: "✕ Bez účtenek, prognóz, nákupu, cílů a zálohy", shopLockMsg: "🔒 Ve zkušební verzi je modul Nákup uzamčen. Aktivujte PRO klíč!", euLockMsg: "🔒 Ve zkušební verzi jsou Minimální mzdy v EU uzamčeny. Aktivujte PRO klíč!", goalsLockMsg: "🔒 Ve zkušební verzi jsou Finanční cíle uzamčeny. Aktivujte PRO klíč!", backupLockMsg: "🔒 Ve zkušební verzi je Záloha (.json) uzamčena. Aktivujte PRO klíč!", perMonthBadge: "/ 30 dní", perYearBadge: "/ rok", pl1m1: "✓ Plný PRO přístup na 30 dní", pl1m2: "✓ Účtenky, prognózy, nákup, mzdy a cíle", pl1m3: "✓ JSON záloha a učení AI", pl1y1: "✓ Všechny PRO funkce na 365 dní", pl1y2: "✓ Neomezené účtenky a AI prognózy", pl1y3: "✓ Prioritní aktualizace", plLife1: "✓ Doživotní PRO licenční klíč", plLife2: "✓ Všechny moduly + budoucí funkce navždy", plLife3: "✓ Přímá e-mailová podpora", plSupp1: "✓ Vše z PRO Lifetime", plSupp2: "✓ Prioritní aktualizace", plSupp3: "✓ Přímá e-mailová podpora", countryCz: "📍 Česko", supportLabel: "✉️ Podpora a licence:", gdprTitle: "GDPR a ochrana dat:", gdprBody: "Tato verze ShiftNova AI běží 100% offline ve vašem zařízení. Žádná osobní data, mzdy ani účtenky se neposílají na externí servery.", lblYear: "📆 Rok", lblMonth: "🗓️ Měsíc", carBonusShort: "Dopravní bonus", rentShort: "Ubytování / Nájem", lblCarBonus: "🚗 Dopravní bonus / měs.", lblRate: "Čistá sazba / hod", lblHours: "Hodiny / směna", lblWorkplace: "Firma / Závod", lblDept: "Výchozí oddělení", lblName: "Jméno", m01: "01 • Leden", m02: "02 • Únor", m03: "03 • Březen", m04: "04 • Duben", m05: "05 • Květen", m06: "06 • Červen", m07: "07 • Červenec", m08: "08 • Srpen", m09: "09 • Září", m10: "10 • Říjen", m11: "11 • Listopad", m12: "12 • Prosinec", yrSuffix: "", kpiWorked: "✅ Odpracováno", daysShort: "dní", hrsShort: "h", kpiAdvances: "💵 Páteční zálohy", kpiNetSalary: "💰 Čistá mzda", weekLabel: "Týden", autoFill: "⚡ Automaticky vyplnit", clearBtn: "Vymazat", lblWeekShift: "🔄 Směna pro týden", lblWeekDept: "🏭 Oddělení pro týden", shift1: "1. Ranní ☀️", shift2: "2. Odpolední 🌆", shift3: "3. Noční 🌙", fridayAdvance: "Páteční záloha", stOk: "OK", stOff: "Volno", stFree: "Nepracovní", 
+        cs: {lblMeLabel: "Já", lblPartnerLabel: "Partner", btnLinkAccounts: "🔗 Propojit účty", famLocalMode: "⚪ Lokální režim (2 profily)", famConnectedStatus: "🟢 Propojeno ({code})", famModalTitle: "👥 Propojení 2 účtů a Jména", famModalDesc: "Spravujte směny a rozpočet pro 2 osoby na jednom telefonu nebo propojte 2 telefony v reálném čase.", famNamesHeader: "✏️ Jména profilů (Já a Partner)", btnSaveNames: "💾 Uložit jména", famConnectedLbl: "✅ Propojená rodinná místnost (Kód):", btnCopy: "📋 Kopírovat", btnSync: "🔄 Synchronizovat", btnDisconnect: "🔌 Odpojit", btnCreateRoom: "✨ Vytvořit nový kód", famOrEnterCode: "— NEBO ZADEJTE KÓD PARTNERA —", btnConnect: "🔗 Propojit", budgetSharedTitle: "👨‍👩‍👧 Společný rozpočet", budgetMeTitle: "👤 Rozpočet", budgetPartnerTitle: "👥 Rozpočet", incomeLbl: "Příjmy", expenseLbl: "Výdaje", netLbl: "Zůstatek", btnClearFields: "🧹 Vymazat pole", haveKeyTitle: "🔑 Už máš licenční klíč? Zadej ho zde:", phLicenseKey: "Např. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Aktivovat PRO", orderKeyTitle: "Objednat licenční klíč:", btnOrderEmail: "✉️ Objednat e-mailem", licModalTitle: "🔑 Aktivace PRO licence", licModalDesc: "Zadej svůj offline licenční klíč pro odemknutí účtenek (foto/PDF), 12měsíčních prognóz a neomezeného přístupu.", licModalLbl: "Licenční klíč", licModalBtn: "✅ Odemknout PRO verzi", lblTxType: "Typ", optIncome: "💰 Příjem (+)", optExpense: "💸 Výdaj (-)", optSaving: "💎 Úspory", lblTxRepeat: "Opakování", optOnce: "Jednorázově", optMonthly: "🔁 Každý měsíc", lblTxAmount: "Částka", lblTxNote: "Popis", lblTxDate: "Datum", phTxNote: "Mzda / Nájem / Elektřina / Jídlo", phGoalTitle: "Auto / Rezerva", btnAddTx: "+ Uložit položku", kpiInc: "💰 Příjmy", kpiExp: "💸 Výdaje", kpiNetBal: "🏦 Čistý zůstatek", noMovements: "Žádné uložené pohyby.", totalPrefix: "Celkem", noExpenses: "Žádné uložené výdaje.", receiptsLockMsg: "🔒 Ve zkušební verzi je nahrávání a náhled účtenek uzamčen. Aktivujte PRO klíč!", productsWord: "produktů", addToListBtn: "+ Do seznamu", shopListEmpty: "Nákupní seznam je prázdný.", currPrefix: "Měna", hrShort: "hod", thCountry: "Země", thGross: "Hrubá / měs.", thNetMo: "Čistá / měs. (odhad)", thNetHr: "Čistá / hod. (odhad)", forecastLockMsg: "🔒 Ve zkušební verzi jsou 12měsíční prognózy uzamčeny. Aktivujte PRO klíč v záložce „Koupit PRO“.", lblGoalTitle: "Název cíle", lblGoalTarget: "Cílová částka", lblGoalSaved: "Naspořeno", btnAddGoal: "+ Přidat cíl", noGoals: "Žádné přidané cíle.", oneTimeBadge: "jednorázově", plTrial1: "✓ 7 dní testu bez registrace", plTrial2: "✓ Směny, mzda, pohyby, kalkulačka", plTrial3: "✕ Bez účtenek, prognóz, nákupu, cílů a zálohy", shopLockMsg: "🔒 Ve zkušební verzi je modul Nákup uzamčen. Aktivujte PRO klíč!", euLockMsg: "🔒 Ve zkušební verzi jsou Minimální mzdy v EU uzamčeny. Aktivujte PRO klíč!", goalsLockMsg: "🔒 Ve zkušební verzi jsou Finanční cíle uzamčeny. Aktivujte PRO klíč!", backupLockMsg: "🔒 Ve zkušební verzi je Záloha (.json) uzamčena. Aktivujte PRO klíč!", perMonthBadge: "/ 30 dní", perYearBadge: "/ rok", pl1m1: "✓ Plný PRO přístup na 30 dní", pl1m2: "✓ Účtenky, prognózy, nákup, mzdy a cíle", pl1m3: "✓ JSON záloha a učení AI", pl1y1: "✓ Všechny PRO funkce na 365 dní", pl1y2: "✓ Neomezené účtenky a AI prognózy", pl1y3: "✓ Prioritní aktualizace", plLife1: "✓ Doživotní PRO licenční klíč", plLife2: "✓ Všechny moduly + budoucí funkce navždy", plLife3: "✓ Přímá e-mailová podpora", plSupp1: "✓ Vše z PRO Lifetime", plSupp2: "✓ Prioritní aktualizace", plSupp3: "✓ Přímá e-mailová podpora", countryCz: "📍 Česko", supportLabel: "✉️ Podpora a licence:", gdprTitle: "GDPR a ochrana dat:", gdprBody: "Tato verze ShiftNova AI běží 100% offline ve vašem zařízení. Žádná osobní data, mzdy ani účtenky se neposílají na externí servery.", lblYear: "📆 Rok", lblMonth: "🗓️ Měsíc", carBonusShort: "Dopravní bonus", rentShort: "Ubytování / Nájem", lblCarBonus: "🚗 Dopravní bonus / měs.", lblRate: "Čistá sazba / hod", lblHours: "Hodiny / směna", lblWorkplace: "Firma / Závod", lblDept: "Výchozí oddělení", lblName: "Jméno", m01: "01 • Leden", m02: "02 • Únor", m03: "03 • Březen", m04: "04 • Duben", m05: "05 • Květen", m06: "06 • Červen", m07: "07 • Červenec", m08: "08 • Srpen", m09: "09 • Září", m10: "10 • Říjen", m11: "11 • Listopad", m12: "12 • Prosinec", yrSuffix: "", kpiWorked: "✅ Odpracováno", daysShort: "dní", hrsShort: "h", kpiAdvances: "💵 Páteční zálohy", kpiNetSalary: "💰 Čistá mzda", weekLabel: "Týden", autoFill: "⚡ Automaticky vyplnit", clearBtn: "Vymazat", lblWeekShift: "🔄 Směna pro týden", lblWeekDept: "🏭 Oddělení pro týden", shift1: "1. Ranní ☀️", shift2: "2. Odpolední 🌆", shift3: "3. Noční 🌙", fridayAdvance: "Páteční záloha", stOk: "OK", stOff: "Volno", stFree: "Nepracovní",
           tabShifts: "Směny", tabMoney: "Pohyby", tabExpenses: "Výdaje", tabShop: "Nákup", tabEuWages: "Min. mzdy EU",
           tabCalc: "Kalkulačka", tabForecast: "Prognózy", tabGoals: "Cíle", tabPricing: "Koupit PRO", tabContact: "Kontakty",
           offlineBadge: "🔒 100% Lokálně v zařízení (bez serveru)",
           activateProBtn: "🔑 Aktivovat PRO klíč",
           backupBtn: "💾 Záloha",
           installBtn: "📲 Instalovat",
-          aiPlaceholder: "AI Asistent: zadej příkaz (např. „výdaj 45 jídlo“, „nauč: nájem = 600 výdaj“)...",
+          aiPlaceholder: "AI Asistent: zadej příkaz...",
           aiSend: "🧠 Odeslat",
           aiTrain: "🎓 Trénink",
           aiReady: "🧠 AI se učí lokálně ({n} pravidel).",
@@ -898,14 +927,14 @@
           pricingTitle: "💳 Plány a Aktivace PRO Licence",
           contactTitle: "📩 Kontakty & Soukromí"
         },
-        en: {lblMeLabel: "Me", lblPartnerLabel: "Partner", btnLinkAccounts: "🔗 Link Accounts", famLocalMode: "⚪ Local mode (2 profiles)", famConnectedStatus: "🟢 Linked ({code})", famModalTitle: "👥 Link 2 Accounts & Names", famModalDesc: "Manage shifts and budgets for 2 people on one device or link 2 separate phones in real time with a shared code.", famNamesHeader: "✏️ Profile Names (Me & Partner)", btnSaveNames: "💾 Save Names", famConnectedLbl: "✅ Connected Family Room (Share Code):", btnCopy: "📋 Copy", btnSync: "🔄 Sync", btnDisconnect: "🔌 Disconnect", btnCreateRoom: "✨ Create New Sync Code", famOrEnterCode: "— OR ENTER PARTNER'S CODE —", btnConnect: "🔗 Connect", budgetSharedTitle: "👨‍👩‍👧 Shared Budget", budgetMeTitle: "👤 Budget", budgetPartnerTitle: "👥 Budget", incomeLbl: "Income", expenseLbl: "Expenses", netLbl: "Net", btnClearFields: "🧹 Clear fields", haveKeyTitle: "🔑 Already have a license key? Enter it here:", phLicenseKey: "E.g. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Activate PRO", orderKeyTitle: "Order a license key:", btnOrderEmail: "✉️ Order via Email", licModalTitle: "🔑 Activate PRO License", licModalDesc: "Enter your offline license key to unlock receipts (photo/PDF), 12-month forecasts, and unlimited access.", licModalLbl: "License key", licModalBtn: "✅ Unlock PRO Version", lblTxType: "Type", optIncome: "💰 Income (+)", optExpense: "💸 Expense (-)", optSaving: "💎 Savings", lblTxRepeat: "Repeat", optOnce: "One-time", optMonthly: "🔁 Every month", lblTxAmount: "Amount", lblTxNote: "Description", lblTxDate: "Date", phTxNote: "Salary / Rent / Electricity / Food", phGoalTitle: "Car / Emergency Fund", btnAddTx: "+ Record movement", kpiInc: "💰 Income", kpiExp: "💸 Expenses", kpiNetBal: "🏦 Net balance", noMovements: "No recorded movements.", totalPrefix: "Total", noExpenses: "No recorded expenses.", receiptsLockMsg: "🔒 During the free trial, uploading and viewing receipt photos/PDFs is locked. Activate a PRO key!", productsWord: "products", addToListBtn: "+ To list", shopListEmpty: "Shopping list is empty.", currPrefix: "Currency", hrShort: "hr", thCountry: "Country", thGross: "Gross / mo.", thNetMo: "Net / mo. (est.)", thNetHr: "Net / hr. (est.)", forecastLockMsg: "🔒 During the free trial, 12-month forecasts are locked. Activate a PRO key in the “Buy PRO” tab.", lblGoalTitle: "Goal name", lblGoalTarget: "Target amount", lblGoalSaved: "Saved so far", btnAddGoal: "+ Add goal", noGoals: "No goals added yet.", oneTimeBadge: "one-time", plTrial1: "✓ 7-day trial with no sign-up", plTrial2: "✓ Shifts, wages, movements, calculator", plTrial3: "✕ No receipts, forecasts, market, goals & backup", shopLockMsg: "🔒 During the 7-day free trial, the Market (300 items + AI basket) is locked. Activate a PRO key!", euLockMsg: "🔒 During the 7-day free trial, EU Minimum Wages is locked. Activate a PRO key!", goalsLockMsg: "🔒 During the 7-day free trial, Personal Financial Goals is locked. Activate a PRO key!", backupLockMsg: "🔒 During the 7-day free trial, JSON Backup & Transfer is locked. Activate a PRO key!", perMonthBadge: "/ 30 days", perYearBadge: "/ year", pl1m1: "✓ Full PRO access for 30 days", pl1m2: "✓ Receipts, forecasts, market, EU wages & goals", pl1m3: "✓ JSON backup & AI training", pl1y1: "✓ All PRO features for 365 days", pl1y2: "✓ Unlimited receipts & AI forecasts", pl1y3: "✓ Priority updates", plLife1: "✓ Unlimited lifetime PRO key", plLife2: "✓ All modules + future upgrades forever", plLife3: "✓ Direct email support", plSupp1: "✓ Everything in PRO Lifetime", plSupp2: "✓ Priority updates", plSupp3: "✓ Direct email support", countryCz: "📍 Czechia", supportLabel: "✉️ Support & licenses:", gdprTitle: "GDPR & Data Privacy:", gdprBody: "This edition of ShiftNova AI runs completely offline on your device. No personal data, wages, or receipts are sent to external servers.", lblYear: "📆 Year", lblMonth: "🗓️ Month", carBonusShort: "Transport bonus", rentShort: "Housing / Rent", lblCarBonus: "🚗 Transport bonus / mo.", lblRate: "Net rate / hour", lblHours: "Hours / shift", lblWorkplace: "Company / Plant", lblDept: "Default Department", lblName: "Name", m01: "01 • January", m02: "02 • February", m03: "03 • March", m04: "04 • April", m05: "05 • May", m06: "06 • June", m07: "07 • July", m08: "08 • August", m09: "09 • September", m10: "10 • October", m11: "11 • November", m12: "12 • December", yrSuffix: "", kpiWorked: "✅ Worked", daysShort: "days", hrsShort: "h", kpiAdvances: "💵 Friday advances", kpiNetSalary: "💰 Net salary", weekLabel: "Week", autoFill: "⚡ Auto-fill", clearBtn: "Clear", lblWeekShift: "🔄 Shift for week", lblWeekDept: "🏭 Department for week", shift1: "1st Morning ☀️", shift2: "2nd Afternoon 🌆", shift3: "3rd Night 🌙", fridayAdvance: "Friday advance", stOk: "OK", stOff: "Off", stFree: "Free", 
+        en: {lblMeLabel: "Me", lblPartnerLabel: "Partner", btnLinkAccounts: "🔗 Link Accounts", famLocalMode: "⚪ Local mode (2 profiles)", famConnectedStatus: "🟢 Linked ({code})", famModalTitle: "👥 Link 2 Accounts & Names", famModalDesc: "Manage shifts and budgets for 2 people on one device or link 2 separate phones in real time with a shared code.", famNamesHeader: "✏️ Profile Names (Me & Partner)", btnSaveNames: "💾 Save Names", famConnectedLbl: "✅ Connected Family Room (Share Code):", btnCopy: "📋 Copy", btnSync: "🔄 Sync", btnDisconnect: "🔌 Disconnect", btnCreateRoom: "✨ Create New Sync Code", famOrEnterCode: "— OR ENTER PARTNER'S CODE —", btnConnect: "🔗 Connect", budgetSharedTitle: "👨‍👩‍👧 Shared Budget", budgetMeTitle: "👤 Budget", budgetPartnerTitle: "👥 Budget", incomeLbl: "Income", expenseLbl: "Expenses", netLbl: "Net", btnClearFields: "🧹 Clear fields", haveKeyTitle: "🔑 Already have a license key? Enter it here:", phLicenseKey: "E.g. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Activate PRO", orderKeyTitle: "Order a license key:", btnOrderEmail: "✉️ Order via Email", licModalTitle: "🔑 Activate PRO License", licModalDesc: "Enter your offline license key to unlock receipts (photo/PDF), 12-month forecasts, and unlimited access.", licModalLbl: "License key", licModalBtn: "✅ Unlock PRO Version", lblTxType: "Type", optIncome: "💰 Income (+)", optExpense: "💸 Expense (-)", optSaving: "💎 Savings", lblTxRepeat: "Repeat", optOnce: "One-time", optMonthly: "🔁 Every month", lblTxAmount: "Amount", lblTxNote: "Description", lblTxDate: "Date", phTxNote: "Salary / Rent / Electricity / Food", phGoalTitle: "Car / Emergency Fund", btnAddTx: "+ Record movement", kpiInc: "💰 Income", kpiExp: "💸 Expenses", kpiNetBal: "🏦 Net balance", noMovements: "No recorded movements.", totalPrefix: "Total", noExpenses: "No recorded expenses.", receiptsLockMsg: "🔒 During the free trial, uploading and viewing receipt photos/PDFs is locked. Activate a PRO key!", productsWord: "products", addToListBtn: "+ To list", shopListEmpty: "Shopping list is empty.", currPrefix: "Currency", hrShort: "hr", thCountry: "Country", thGross: "Gross / mo.", thNetMo: "Net / mo. (est.)", thNetHr: "Net / hr. (est.)", forecastLockMsg: "🔒 During the free trial, 12-month forecasts are locked. Activate a PRO key in the “Buy PRO” tab.", lblGoalTitle: "Goal name", lblGoalTarget: "Target amount", lblGoalSaved: "Saved so far", btnAddGoal: "+ Add goal", noGoals: "No goals added yet.", oneTimeBadge: "one-time", plTrial1: "✓ 7-day trial with no sign-up", plTrial2: "✓ Shifts, wages, movements, calculator", plTrial3: "✕ No receipts, forecasts, market, goals & backup", shopLockMsg: "🔒 During the 7-day free trial, the Market (300 items + AI basket) is locked. Activate a PRO key!", euLockMsg: "🔒 During the 7-day free trial, EU Minimum Wages is locked. Activate a PRO key!", goalsLockMsg: "🔒 During the 7-day free trial, Personal Financial Goals is locked. Activate a PRO key!", backupLockMsg: "🔒 During the 7-day free trial, JSON Backup & Transfer is locked. Activate a PRO key!", perMonthBadge: "/ 30 days", perYearBadge: "/ year", pl1m1: "✓ Full PRO access for 30 days", pl1m2: "✓ Receipts, forecasts, market, EU wages & goals", pl1m3: "✓ JSON backup & AI training", pl1y1: "✓ All PRO features for 365 days", pl1y2: "✓ Unlimited receipts & AI forecasts", pl1y3: "✓ Priority updates", plLife1: "✓ Unlimited lifetime PRO key", plLife2: "✓ All modules + future upgrades forever", plLife3: "✓ Direct email support", plSupp1: "✓ Everything in PRO Lifetime", plSupp2: "✓ Priority updates", plSupp3: "✓ Direct email support", countryCz: "📍 Czechia", supportLabel: "✉️ Support & licenses:", gdprTitle: "GDPR & Data Privacy:", gdprBody: "This edition of ShiftNova AI runs completely offline on your device. No personal data, wages, or receipts are sent to external servers.", lblYear: "📆 Year", lblMonth: "🗓️ Month", carBonusShort: "Transport bonus", rentShort: "Housing / Rent", lblCarBonus: "🚗 Transport bonus / mo.", lblRate: "Net rate / hour", lblHours: "Hours / shift", lblWorkplace: "Company / Plant", lblDept: "Default Department", lblName: "Name", m01: "01 • January", m02: "02 • February", m03: "03 • March", m04: "04 • April", m05: "05 • May", m06: "06 • June", m07: "07 • July", m08: "08 • August", m09: "09 • September", m10: "10 • October", m11: "11 • November", m12: "12 • December", yrSuffix: "", kpiWorked: "✅ Worked", daysShort: "days", hrsShort: "h", kpiAdvances: "💵 Friday advances", kpiNetSalary: "💰 Net salary", weekLabel: "Week", autoFill: "⚡ Auto-fill", clearBtn: "Clear", lblWeekShift: "🔄 Shift for week", lblWeekDept: "🏭 Department for week", shift1: "1st Morning ☀️", shift2: "2nd Afternoon 🌆", shift3: "3rd Night 🌙", fridayAdvance: "Friday advance", stOk: "OK", stOff: "Off", stFree: "Free",
           tabShifts: "Shifts", tabMoney: "Movements", tabExpenses: "Expenses", tabShop: "Market", tabEuWages: "EU Min Wages",
           tabCalc: "Calculator", tabForecast: "Forecasts", tabGoals: "Goals", tabPricing: "Buy PRO", tabContact: "Contacts",
           offlineBadge: "🔒 100% Local on device (no server)",
           activateProBtn: "🔑 Activate PRO Key",
           backupBtn: "💾 Backup",
           installBtn: "📲 Install",
-          aiPlaceholder: "AI Assistant: enter command (e.g. \"expense 45 food\", \"learn: rent = 600 expense\")...",
+          aiPlaceholder: "AI Assistant: enter command...",
           aiSend: "🧠 Send",
           aiTrain: "🎓 Train",
           aiReady: "🧠 AI learns locally on device ({n} rules).",
@@ -934,14 +963,14 @@
           pricingTitle: "💳 Plans & PRO License Activation",
           contactTitle: "📩 Contacts & Privacy"
         },
-        de: {lblMeLabel: "Ich", lblPartnerLabel: "Partner", btnLinkAccounts: "🔗 Konten verknüpfen", famLocalMode: "⚪ Lokaler Modus (2 Profile)", famConnectedStatus: "🟢 Verbunden ({code})", famModalTitle: "👥 2 Konten verknüpfen & Namen", famModalDesc: "Verwalte Schichten und Budgets für 2 Personen auf einem Gerät oder verknüpfe 2 Smartphones in Echtzeit.", famNamesHeader: "✏️ Profilnamen (Ich & Partner)", btnSaveNames: "💾 Namen speichern", famConnectedLbl: "✅ Verbundener Familienraum (Code):", btnCopy: "📋 Kopieren", btnSync: "🔄 Synchronisieren", btnDisconnect: "🔌 Trennen", btnCreateRoom: "✨ Neuen Code erstellen", famOrEnterCode: "— ODER PARTNER-CODE EINGEBEN —", btnConnect: "🔗 Verbinden", budgetSharedTitle: "👨‍👩‍👧 Gemeinsames Budget", budgetMeTitle: "👤 Budget", budgetPartnerTitle: "👥 Budget", incomeLbl: "Einnahmen", expenseLbl: "Ausgaben", netLbl: "Netto", btnClearFields: "🧹 Felder leeren", haveKeyTitle: "🔑 Du hast bereits einen Lizenzschlüssel? Gib ihn hier ein:", phLicenseKey: "Z. B. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ PRO aktivieren", orderKeyTitle: "Lizenzschlüssel bestellen:", btnOrderEmail: "✉️ Per E-Mail bestellen", licModalTitle: "🔑 PRO-Lizenz aktivieren", licModalDesc: "Gib deinen Offline-Lizenzschlüssel ein, um Belege (Foto/PDF), 12-Monats-Prognosen und unbegrenzten Zugriff freizuschalten.", licModalLbl: "Lizenzschlüssel", licModalBtn: "✅ PRO-Version freischalten", lblTxType: "Typ", optIncome: "💰 Einnahme (+)", optExpense: "💸 Ausgabe (-)", optSaving: "💎 Sparen", lblTxRepeat: "Wiederholung", optOnce: "Einmalig", optMonthly: "🔁 Jeden Monat", lblTxAmount: "Betrag", lblTxNote: "Beschreibung", lblTxDate: "Datum", phTxNote: "Gehalt / Miete / Strom / Lebensmittel", phGoalTitle: "Auto / Rücklage", btnAddTx: "+ Buchung speichern", kpiInc: "💰 Einnahmen", kpiExp: "💸 Ausgaben", kpiNetBal: "🏦 Nettosaldo", noMovements: "Keine Buchungen vorhanden.", totalPrefix: "Gesamt", noExpenses: "Keine Ausgaben vorhanden.", receiptsLockMsg: "🔒 Im kostenlosen Testzeitraum sind Upload und Ansicht von Belegen/PDFs gesperrt. Aktiviere einen PRO-Schlüssel!", productsWord: "Produkte", addToListBtn: "+ Zur Liste", shopListEmpty: "Einkaufsliste ist leer.", currPrefix: "Währung", hrShort: "Std", thCountry: "Land", thGross: "Brutto / Mon.", thNetMo: "Netto / Mon. (ca.)", thNetHr: "Netto / Std. (ca.)", forecastLockMsg: "🔒 Im kostenlosen Testzeitraum sind 12-Monats-Prognosen gesperrt. Aktiviere einen PRO-Schlüssel im Tab „PRO kaufen“.", lblGoalTitle: "Zielname", lblGoalTarget: "Zielbetrag", lblGoalSaved: "Bisher gespart", btnAddGoal: "+ Ziel hinzufügen", noGoals: "Noch keine Ziele hinzugefügt.", oneTimeBadge: "einmalig", plTrial1: "✓ 7 Tage Test ohne Registrierung", plTrial2: "✓ Schichten, Lohn, Bewegungen, Rechner", plTrial3: "✕ Ohne Belege, Prognosen, Markt, Ziele & Backup", shopLockMsg: "🔒 In der Testphase ist der Markt gesperrt. Aktivieren Sie einen PRO-Schlüssel!", euLockMsg: "🔒 In der Testphase sind EU-Mindestlöhne gesperrt. Aktivieren Sie einen PRO-Schlüssel!", goalsLockMsg: "🔒 In der Testphase sind Finanzziele gesperrt. Aktivieren Sie einen PRO-Schlüssel!", backupLockMsg: "🔒 In der Testphase ist das JSON-Backup gesperrt. Aktivieren Sie einen PRO-Schlüssel!", perMonthBadge: "/ 30 Tage", perYearBadge: "/ Jahr", pl1m1: "✓ Voller PRO-Zugang für 30 Tage", pl1m2: "✓ Belege, Prognosen, Markt, Mindestlöhne & Ziele", pl1m3: "✓ JSON-Backup & KI-Training", pl1y1: "✓ Alle PRO-Funktionen für 365 Tage", pl1y2: "✓ Unbegrenzte Belege & KI-Prognosen", pl1y3: "✓ Prioritäts-Updates", plLife1: "✓ Lebenslanger PRO-Lizenzschlüssel", plLife2: "✓ Alle Module + zukünftige Updates für immer", plLife3: "✓ Direkter E-Mail-Support", plSupp1: "✓ Alles aus PRO Lifetime", plSupp2: "✓ Prioritäts-Updates", plSupp3: "✓ Direkter E-Mail-Support", countryCz: "📍 Tschechien", supportLabel: "✉️ Support & Lizenzen:", gdprTitle: "DSGVO & Datenschutz:", gdprBody: "Diese Version von ShiftNova AI läuft vollständig offline auf deinem Gerät. Es werden keine persönlichen Daten, Löhne oder Belege an externe Server gesendet.", lblYear: "📆 Jahr", lblMonth: "🗓️ Monat", carBonusShort: "Fahrtbonus", rentShort: "Wohnung / Miete", lblCarBonus: "🚗 Fahrtbonus / Mon.", lblRate: "Netto / Stunde", lblHours: "Stunden / Schicht", lblWorkplace: "Firma / Werk", lblDept: "Standardabteilung", lblName: "Name", m01: "01 • Januar", m02: "02 • Februar", m03: "03 • März", m04: "04 • April", m05: "05 • Mai", m06: "06 • Juni", m07: "07 • Juli", m08: "08 • August", m09: "09 • September", m10: "10 • Oktober", m11: "11 • November", m12: "12 • Dezember", yrSuffix: "", kpiWorked: "✅ Gearbeitet", daysShort: "Tage", hrsShort: "Std.", kpiAdvances: "💵 Freitagsvorschüsse", kpiNetSalary: "💰 Nettolohn", weekLabel: "Woche", autoFill: "⚡ Automatisch füllen", clearBtn: "Löschen", lblWeekShift: "🔄 Schicht für Woche", lblWeekDept: "🏭 Abteilung für Woche", shift1: "1. Frühschicht ☀️", shift2: "2. Spätschicht 🌆", shift3: "3. Nachtschicht 🌙", fridayAdvance: "Freitagsvorschuss", stOk: "OK", stOff: "Frei", stFree: "Offen", 
+        de: {lblMeLabel: "Ich", lblPartnerLabel: "Partner", btnLinkAccounts: "🔗 Konten verknüpfen", famLocalMode: "⚪ Lokaler Modus (2 Profile)", famConnectedStatus: "🟢 Verbunden ({code})", famModalTitle: "👥 2 Konten verknüpfen & Namen", famModalDesc: "Verwalte Schichten und Budgets für 2 Personen auf einem Gerät oder verknüpfe 2 Smartphones in Echtzeit.", famNamesHeader: "✏️ Profilnamen (Ich & Partner)", btnSaveNames: "💾 Namen speichern", famConnectedLbl: "✅ Verbundener Familienraum (Code):", btnCopy: "📋 Kopieren", btnSync: "🔄 Synchronisieren", btnDisconnect: "🔌 Trennen", btnCreateRoom: "✨ Neuen Code erstellen", famOrEnterCode: "— ODER PARTNER-CODE EINGEBEN —", btnConnect: "🔗 Verbinden", budgetSharedTitle: "👨‍👩‍👧 Gemeinsames Budget", budgetMeTitle: "👤 Budget", budgetPartnerTitle: "👥 Budget", incomeLbl: "Einnahmen", expenseLbl: "Ausgaben", netLbl: "Netto", btnClearFields: "🧹 Felder leeren", haveKeyTitle: "🔑 Du hast bereits einen Lizenzschlüssel? Gib ihn hier ein:", phLicenseKey: "Z. B. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ PRO aktivieren", orderKeyTitle: "Lizenzschlüssel bestellen:", btnOrderEmail: "✉️ Per E-Mail bestellen", licModalTitle: "🔑 PRO-Lizenz aktivieren", licModalDesc: "Gib deinen Offline-Lizenzschlüssel ein, um Belege (Foto/PDF), 12-Monats-Prognosen und unbegrenzten Zugriff freizuschalten.", licModalLbl: "Lizenzschlüssel", licModalBtn: "✅ PRO-Version freischalten", lblTxType: "Typ", optIncome: "💰 Einnahme (+)", optExpense: "💸 Ausgabe (-)", optSaving: "💎 Sparen", lblTxRepeat: "Wiederholung", optOnce: "Einmalig", optMonthly: "🔁 Jeden Monat", lblTxAmount: "Betrag", lblTxNote: "Beschreibung", lblTxDate: "Datum", phTxNote: "Gehalt / Miete / Strom / Lebensmittel", phGoalTitle: "Auto / Rücklage", btnAddTx: "+ Buchung speichern", kpiInc: "💰 Einnahmen", kpiExp: "💸 Ausgaben", kpiNetBal: "🏦 Nettosaldo", noMovements: "Keine Buchungen vorhanden.", totalPrefix: "Gesamt", noExpenses: "Keine Ausgaben vorhanden.", receiptsLockMsg: "🔒 Im kostenlosen Testzeitraum sind Upload und Ansicht von Belegen/PDFs gesperrt. Aktiviere einen PRO-Schlüssel!", productsWord: "Produkte", addToListBtn: "+ Zur Liste", shopListEmpty: "Einkaufsliste ist leer.", currPrefix: "Währung", hrShort: "Std", thCountry: "Land", thGross: "Brutto / Mon.", thNetMo: "Netto / Mon. (ca.)", thNetHr: "Netto / Std. (ca.)", forecastLockMsg: "🔒 Im kostenlosen Testzeitraum sind 12-Monats-Prognosen gesperrt. Aktiviere einen PRO-Schlüssel im Tab „PRO kaufen“.", lblGoalTitle: "Zielname", lblGoalTarget: "Zielbetrag", lblGoalSaved: "Bisher gespart", btnAddGoal: "+ Ziel hinzufügen", noGoals: "Noch keine Ziele hinzugefügt.", oneTimeBadge: "einmalig", plTrial1: "✓ 7 Tage Test ohne Registrierung", plTrial2: "✓ Schichten, Lohn, Bewegungen, Rechner", plTrial3: "✕ Ohne Belege, Prognosen, Markt, Ziele & Backup", shopLockMsg: "🔒 In der Testphase ist der Markt gesperrt. Aktivieren Sie einen PRO-Schlüssel!", euLockMsg: "🔒 In der Testphase sind EU-Mindestlöhne gesperrt. Aktivieren Sie einen PRO-Schlüssel!", goalsLockMsg: "🔒 In der Testphase sind Finanzziele gesperrt. Aktivieren Sie einen PRO-Schlüssel!", backupLockMsg: "🔒 In der Testphase ist das JSON-Backup gesperrt. Aktivieren Sie einen PRO-Schlüssel!", perMonthBadge: "/ 30 Tage", perYearBadge: "/ Jahr", pl1m1: "✓ Voller PRO-Zugang für 30 Tage", pl1m2: "✓ Belege, Prognosen, Markt, Mindestlöhne & Ziele", pl1m3: "✓ JSON-Backup & KI-Training", pl1y1: "✓ Alle PRO-Funktionen für 365 Tage", pl1y2: "✓ Unbegrenzte Belege & KI-Prognosen", pl1y3: "✓ Prioritäts-Updates", plLife1: "✓ Lebenslanger PRO-Lizenzschlüssel", plLife2: "✓ Alle Module + zukünftige Updates für immer", plLife3: "✓ Direkter E-Mail-Support", plSupp1: "✓ Alles aus PRO Lifetime", plSupp2: "✓ Prioritäts-Updates", plSupp3: "✓ Direkter E-Mail-Support", countryCz: "📍 Tschechien", supportLabel: "✉️ Support & Lizenzen:", gdprTitle: "DSGVO & Datenschutz:", gdprBody: "Diese Version von ShiftNova AI läuft vollständig offline auf deinem Gerät. Es werden keine persönlichen Daten, Löhne oder Belege an externe Server gesendet.", lblYear: "📆 Jahr", lblMonth: "🗓️ Monat", carBonusShort: "Fahrtbonus", rentShort: "Wohnung / Miete", lblCarBonus: "🚗 Fahrtbonus / Mon.", lblRate: "Netto / Stunde", lblHours: "Stunden / Schicht", lblWorkplace: "Firma / Werk", lblDept: "Standardabteilung", lblName: "Name", m01: "01 • Januar", m02: "02 • Februar", m03: "03 • März", m04: "04 • April", m05: "05 • Mai", m06: "06 • Juni", m07: "07 • Juli", m08: "08 • August", m09: "09 • September", m10: "10 • Oktober", m11: "11 • November", m12: "12 • Dezember", yrSuffix: "", kpiWorked: "✅ Gearbeitet", daysShort: "Tage", hrsShort: "Std.", kpiAdvances: "💵 Freitagsvorschüsse", kpiNetSalary: "💰 Nettolohn", weekLabel: "Woche", autoFill: "⚡ Automatisch füllen", clearBtn: "Löschen", lblWeekShift: "🔄 Schicht für Woche", lblWeekDept: "🏭 Abteilung für Woche", shift1: "1. Frühschicht ☀️", shift2: "2. Spätschicht 🌆", shift3: "3. Nachtschicht 🌙", fridayAdvance: "Freitagsvorschuss", stOk: "OK", stOff: "Frei", stFree: "Offen",
           tabShifts: "Schichten", tabMoney: "Umsätze", tabExpenses: "Ausgaben", tabShop: "Markt", tabEuWages: "EU-Mindestlohn",
           tabCalc: "Rechner", tabForecast: "Prognosen", tabGoals: "Ziele", tabPricing: "PRO Kaufen", tabContact: "Kontakte",
           offlineBadge: "🔒 100% Lokal auf dem Gerät (kein Server)",
           activateProBtn: "🔑 PRO-Schlüssel aktivieren",
           backupBtn: "💾 Backup",
           installBtn: "📲 Installieren",
-          aiPlaceholder: "KI-Assistent: Befehl eingeben (z. B. „Ausgabe 45 Essen“)...",
+          aiPlaceholder: "KI-Assistent: Befehl eingeben...",
           aiSend: "🧠 Senden",
           aiTrain: "🎓 Trainieren",
           aiReady: "🧠 KI lernt lokal auf dem Gerät ({n} Regeln).",
@@ -969,762 +998,6 @@
           goalsTitle: "💎 Persönliche Finanzziele",
           pricingTitle: "💳 Tarife & PRO-Lizenz aktivieren",
           contactTitle: "📩 Kontakt & Datenschutz"
-        },
-        sk: {haveKeyTitle: "🔑 Už máš licenčný kľúč? Zadaj ho tu:", phLicenseKey: "Napr. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Aktivovať PRO", orderKeyTitle: "Objednať licenčný kľúč:", btnOrderEmail: "✉️ Objednať e-mailom", licModalTitle: "🔑 Aktivácia PRO licencie", licModalDesc: "Zadaj svoj offline licenčný kľúč na odomknutie bločkov (foto/PDF), 12-mesačných prognóz a neobmedzeného prístupu.", licModalLbl: "Licenčný kľúč", licModalBtn: "✅ Odomknúť PRO verziu", 
-          tabShifts: "Zmeny", tabMoney: "Pohyby", tabExpenses: "Výdavky", tabShop: "Nákup", tabEuWages: "Min. mzdy EÚ",
-          tabCalc: "Kalkulačka", tabForecast: "Prognózy", tabGoals: "Ciele", tabPricing: "Kúpiť PRO", tabContact: "Kontakty",
-          offlineBadge: "🔒 100% Lokálne v zariadení (bez servera)",
-          activateProBtn: "🔑 Aktivovať PRO kľúč",
-          backupBtn: "💾 Záloha",
-          installBtn: "📲 Inštalovať",
-          aiPlaceholder: "AI Asistent: zadaj príkaz...",
-          aiSend: "🧠 Odoslať",
-          aiTrain: "🎓 Tréning",
-          aiReady: "🧠 AI sa učí lokálne ({n} pravidiel).",
-          trialActive: "⏳ Skúšobná verzia: zostáva {d} dní",
-          trialExpired: "⌛ Skúšobná doba vypršala • Aktivujte PRO",
-          proUnlocked: "✅ PRO LICENCIA AKTÍVNA",
-          profileTitle: "👤 Profil, Čistá sadzba, Auto & Nájom",
-          aiAdvice: "🧠 AI Tip",
-          saveSettings: "💾 Uložiť nastavenia",
-          scheduleTitle: "📅 Týždenný rozpis",
-          txTitle: "💸 Pohyby — Príjmy, Výdavky & Úspory",
-          txAllTitle: "📜 Všetky pohyby",
-          expTitle: "🧾 Výdavky & Bločky (IndexedDB)",
-          expArchiveTitle: "📊 Archív výdavkov a bločkov",
-          shopTitle: "🛒 Nákup — 8 kategórií × 300 položiek",
-          shopAiBasket: "🧠 AI 4-týždňový košík",
-          shopSearch: "🔍 Hľadať v 2 400 položkách...",
-          shopCustom: "+ Nová položka...",
-          shopAdd: "Pridať",
-          shopListTitle: "📋 Nákupný zoznam",
-          euTitle: "🇪🇺 Minimálne mzdy v Európe",
-          calcTitle: "🧮 Kalkulačka",
-          fcTitle: "📈 12-mesačné Finančné Prognózy",
-          fcAutoBtn: "🧠 AI Auto-prognóza",
-          goalsTitle: "💎 Osobné finančné ciele",
-          pricingTitle: "💳 Plány a Aktivácia PRO Licencie",
-          contactTitle: "📩 Kontakty & Súkromie"
-        },
-        pl: {haveKeyTitle: "🔑 Masz już klucz licencyjny? Wpisz go tutaj:", phLicenseKey: "Np. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Aktywuj PRO", orderKeyTitle: "Zamów klucz licencyjny:", btnOrderEmail: "✉️ Zamów przez E-mail", licModalTitle: "🔑 Aktywacja Licencji PRO", licModalDesc: "Wpisz swój klucz licencyjny offline, aby odblokować paragony (zdjęcie/PDF), 12-miesięczne prognozy i pełny dostęp.", licModalLbl: "Klucz licencyjny", licModalBtn: "✅ Odblokuj wersję PRO", 
-          tabShifts: "Zmiany", tabMoney: "Finanse", tabExpenses: "Wydatki", tabShop: "Zakupy", tabEuWages: "Płace min. UE",
-          tabCalc: "Kalkulator", tabForecast: "Prognozy", tabGoals: "Cele", tabPricing: "Kup PRO", tabContact: "Kontakt",
-          offlineBadge: "🔒 100% Lokalnie na urządzeniu (bez serwera)",
-          activateProBtn: "🔑 Aktywuj klucz PRO",
-          backupBtn: "💾 Kopia",
-          installBtn: "📲 Zainstaluj",
-          aiPlaceholder: "Asystent AI: wpisz polecenie...",
-          aiSend: "🧠 Wyślij",
-          aiTrain: "🎓 Trening",
-          aiReady: "🧠 AI uczy się lokalnie ({n} reguł).",
-          trialActive: "⏳ Okres próbny: zostało {d} dni",
-          trialExpired: "⌛ Okres próbny zakończony • Aktywuj PRO",
-          proUnlocked: "✅ LICENCJA PRO AKTYWNA",
-          profileTitle: "👤 Profil, Stawka netto, Auto i Czynsz",
-          aiAdvice: "🧠 Porada AI",
-          saveSettings: "💾 Zapisz ustawienia",
-          scheduleTitle: "📅 Harmonogram tygodniowy",
-          txTitle: "💸 Finanse — Przychody, Wydatki i Oszczędności",
-          txAllTitle: "📜 Wszystkie operacje",
-          expTitle: "🧾 Wydatki i Paragony (IndexedDB)",
-          expArchiveTitle: "📊 Archiwum wydatków i paragonów",
-          shopTitle: "🛒 Zakupy — 8 kategorii × 300 produktów",
-          shopAiBasket: "🧠 AI Koszyk na 4 tygodnie",
-          shopSearch: "🔍 Szukaj wśród 2 400 produktów...",
-          shopCustom: "+ Nowy produkt...",
-          shopAdd: "Dodaj",
-          shopListTitle: "📋 Lista zakupów",
-          euTitle: "🇪🇺 Płace minimalne w Europie",
-          calcTitle: "🧮 Kalkulator",
-          fcTitle: "📈 12-miesięczne Prognozy Finansowe",
-          fcAutoBtn: "🧠 AI Auto-prognoza",
-          goalsTitle: "💎 Osobiste cele finansowe",
-          pricingTitle: "💳 Plany i Aktywacja Licencji PRO",
-          contactTitle: "📩 Kontakt i Prywatność"
-        },
-        fr: {haveKeyTitle: "🔑 Vous avez déjà une clé de licence ? Entrez-la ici :", phLicenseKey: "Ex. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Activer PRO", orderKeyTitle: "Commander une clé de licence :", btnOrderEmail: "✉️ Commander par E-mail", licModalTitle: "🔑 Activer la Licence PRO", licModalDesc: "Entrez votre clé de licence hors ligne pour débloquer les reçus (photo/PDF), les prévisions sur 12 mois et l'accès illimité.", licModalLbl: "Clé de licence", licModalBtn: "✅ Débloquer la version PRO", 
-          tabShifts: "Postes", tabMoney: "Flux", tabExpenses: "Dépenses", tabShop: "Marché", tabEuWages: "SMIC Europe",
-          tabCalc: "Calculatrice", tabForecast: "Prévisions", tabGoals: "Objectifs", tabPricing: "Acheter PRO", tabContact: "Contacts",
-          offlineBadge: "🔒 100% Local sur l'appareil (sans serveur)",
-          activateProBtn: "🔑 Activer clé PRO",
-          backupBtn: "💾 Sauvegarde",
-          installBtn: "📲 Installer",
-          aiPlaceholder: "Assistant IA : entrez une commande...",
-          aiSend: "🧠 Envoyer",
-          aiTrain: "🎓 Entraîner",
-          aiReady: "🧠 L'IA apprend localement ({n} règles).",
-          trialActive: "⏳ Essai gratuit : {d} jours restants",
-          trialExpired: "⌛ Essai terminé • Activer PRO",
-          proUnlocked: "✅ LICENCE PRO ACTIVE",
-          profileTitle: "👤 Profil, Taux net, Voiture & Loyer",
-          aiAdvice: "🧠 Conseil IA",
-          saveSettings: "💾 Enregistrer",
-          scheduleTitle: "📅 Planning hebdomadaire",
-          txTitle: "💸 Flux — Revenus, Dépenses & Épargne",
-          txAllTitle: "📜 Toutes les opérations",
-          expTitle: "🧾 Dépenses & Reçus (IndexedDB)",
-          expArchiveTitle: "📊 Archive des dépenses et reçus",
-          shopTitle: "🛒 Marché — 8 catégories × 300 articles",
-          shopAiBasket: "🧠 IA Panier 4 semaines",
-          shopSearch: "🔍 Rechercher parmi 2 400 produits...",
-          shopCustom: "+ Nouvel article...",
-          shopAdd: "Ajouter",
-          shopListTitle: "📋 Liste de courses",
-          euTitle: "🇪🇺 Salaires minimums en Europe",
-          calcTitle: "🧮 Calculatrice",
-          fcTitle: "📈 Prévisions Financières sur 12 Mois",
-          fcAutoBtn: "🧠 IA Auto-prévision",
-          goalsTitle: "💎 Objectifs financiers",
-          pricingTitle: "💳 Offres et Activation Licence PRO",
-          contactTitle: "📩 Contacts & Confidentialité"
-        },
-        es: {haveKeyTitle: "🔑 ¿Ya tienes una clave de licencia? Ingrésala aquí:", phLicenseKey: "Ej. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Activar PRO", orderKeyTitle: "Pedir una clave de licencia:", btnOrderEmail: "✉️ Pedir por Email", licModalTitle: "🔑 Activar Licencia PRO", licModalDesc: "Ingresa tu clave de licencia sin conexión para desbloquear recibos (foto/PDF), previsiones a 12 meses y acceso ilimitado.", licModalLbl: "Clave de licencia", licModalBtn: "✅ Desbloquear versión PRO", 
-          tabShifts: "Turnos", tabMoney: "Movimientos", tabExpenses: "Gastos", tabShop: "Mercado", tabEuWages: "SMI Europa",
-          tabCalc: "Calculadora", tabForecast: "Previsiones", tabGoals: "Metas", tabPricing: "Comprar PRO", tabContact: "Contacto",
-          offlineBadge: "🔒 100% Local en el dispositivo (sin servidor)",
-          activateProBtn: "🔑 Activar clave PRO",
-          backupBtn: "💾 Copia",
-          installBtn: "📲 Instalar",
-          aiPlaceholder: "Asistente IA: escribe un comando...",
-          aiSend: "🧠 Enviar",
-          aiTrain: "🎓 Entrenar",
-          aiReady: "🧠 La IA aprende localmente ({n} reglas).",
-          trialActive: "⏳ Prueba gratis: quedan {d} días",
-          trialExpired: "⌛ Prueba finalizada • Activa PRO",
-          proUnlocked: "✅ LICENCIA PRO ACTIVA",
-          profileTitle: "👤 Perfil, Tarifa neta, Coche y Alquiler",
-          aiAdvice: "🧠 Consejo IA",
-          saveSettings: "💾 Guardar ajustes",
-          scheduleTitle: "📅 Horario semanal",
-          txTitle: "💸 Movimientos — Ingresos, Gastos y Ahorros",
-          txAllTitle: "📜 Todos los movimientos",
-          expTitle: "🧾 Gastos y Recibos (IndexedDB)",
-          expArchiveTitle: "📊 Archivo de gastos y recibos",
-          shopTitle: "🛒 Mercado — 8 categorías × 300 productos",
-          shopAiBasket: "🧠 IA Cesta de 4 semanas",
-          shopSearch: "🔍 Buscar entre 2.400 productos...",
-          shopCustom: "+ Nuevo producto...",
-          shopAdd: "Añadir",
-          shopListTitle: "📋 Lista de compras",
-          euTitle: "🇪🇺 Salarios mínimos en Europa",
-          calcTitle: "🧮 Calculadora",
-          fcTitle: "📈 Previsiones Financieras a 12 Meses",
-          fcAutoBtn: "🧠 IA Auto-previsión",
-          goalsTitle: "💎 Metas financieras",
-          pricingTitle: "💳 Planes y Activación PRO",
-          contactTitle: "📩 Contacto y Privacidad"
-        },
-        it: {haveKeyTitle: "🔑 Hai già una chiave di licenza? Inseriscila qui:", phLicenseKey: "Es. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Attiva PRO", orderKeyTitle: "Ordina una chiave di licenza:", btnOrderEmail: "✉️ Ordina via Email", licModalTitle: "🔑 Attivazione Licenza PRO", licModalDesc: "Inserisci la tua chiave offline per sbloccare scontrini (foto/PDF), previsioni a 12 mesi e accesso illimitato.", licModalLbl: "Chiave di licenza", licModalBtn: "✅ Sblocca versione PRO", 
-          tabShifts: "Turni", tabMoney: "Movimenti", tabExpenses: "Spese", tabShop: "Spesa", tabEuWages: "Minimi UE",
-          tabCalc: "Calcolatrice", tabForecast: "Previsioni", tabGoals: "Obiettivi", tabPricing: "Acquista PRO", tabContact: "Contatti",
-          offlineBadge: "🔒 100% Locale sul dispositivo (nessun server)",
-          activateProBtn: "🔑 Attiva chiave PRO",
-          backupBtn: "💾 Backup",
-          installBtn: "📲 Installa",
-          aiPlaceholder: "Assistente IA: inserisci un comando...",
-          aiSend: "🧠 Invia",
-          aiTrain: "🎓 Allena",
-          aiReady: "🧠 L'IA impara in locale ({n} regole).",
-          trialActive: "⏳ Prova gratuita: {d} giorni rimasti",
-          trialExpired: "⌛ Prova scaduta • Attiva PRO",
-          proUnlocked: "✅ LICENZA PRO ATTIVA",
-          profileTitle: "👤 Profilo, Netto/ora, Auto e Affitto",
-          aiAdvice: "🧠 Consiglio IA",
-          saveSettings: "💾 Salva impostazioni",
-          scheduleTitle: "📅 Programma settimanale",
-          txTitle: "💸 Movimenti — Entrate, Uscite e Risparmi",
-          txAllTitle: "📜 Tutti i movimenti",
-          expTitle: "🧾 Spese e Scontrini (IndexedDB)",
-          expArchiveTitle: "📊 Archivio spese e scontrini",
-          shopTitle: "🛒 Spesa — 8 categorie × 300 prodotti",
-          shopAiBasket: "🧠 IA Carrello 4 settimane",
-          shopSearch: "🔍 Cerca tra 2.400 prodotti...",
-          shopCustom: "+ Nuovo prodotto...",
-          shopAdd: "Aggiungi",
-          shopListTitle: "📋 Lista della spesa",
-          euTitle: "🇪🇺 Salari minimi in Europa",
-          calcTitle: "🧮 Calcolatrice",
-          fcTitle: "📈 Previsioni Finanziarie a 12 Mesi",
-          fcAutoBtn: "🧠 IA Auto-previsione",
-          goalsTitle: "💎 Obiettivi finanziari",
-          pricingTitle: "💳 Piani e Attivazione PRO",
-          contactTitle: "📩 Contatti e Privacy"
-        },
-        pt: {haveKeyTitle: "🔑 Já tens uma chave de licença? Insere-a aqui:", phLicenseKey: "Ex. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Ativar PRO", orderKeyTitle: "Encomendar chave de licença:", btnOrderEmail: "✉️ Encomendar por Email", licModalTitle: "🔑 Ativar Licença PRO", licModalDesc: "Insere a tua chave offline para desbloquear talões (foto/PDF), previsões a 12 meses e acesso ilimitado.", licModalLbl: "Chave de licença", licModalBtn: "✅ Desbloquear versão PRO", 
-          tabShifts: "Turnos", tabMoney: "Movimentos", tabExpenses: "Despesas", tabShop: "Mercado", tabEuWages: "Sal. Mín. UE",
-          tabCalc: "Calculadora", tabForecast: "Previsões", tabGoals: "Metas", tabPricing: "Comprar PRO", tabContact: "Contactos",
-          offlineBadge: "🔒 100% Local no dispositivo (sem servidor)",
-          activateProBtn: "🔑 Ativar chave PRO",
-          backupBtn: "💾 Cópia",
-          installBtn: "📲 Instalar",
-          aiPlaceholder: "Assistente IA: digite um comando...",
-          aiSend: "🧠 Enviar",
-          aiTrain: "🎓 Treinar",
-          aiReady: "🧠 IA aprende localmente ({n} regras).",
-          trialActive: "⏳ Teste grátis: {d} dias restantes",
-          trialExpired: "⌛ Teste expirado • Ativar PRO",
-          proUnlocked: "✅ LICENÇA PRO ATIVA",
-          profileTitle: "👤 Perfil, Valor Líquido, Carro e Renda",
-          aiAdvice: "🧠 Dica IA",
-          saveSettings: "💾 Guardar definições",
-          scheduleTitle: "📅 Escala semanal",
-          txTitle: "💸 Movimentos — Receitas, Despesas e Poupança",
-          txAllTitle: "📜 Todos os movimentos",
-          expTitle: "🧾 Despesas e Talões (IndexedDB)",
-          expArchiveTitle: "📊 Arquivo de despesas e talões",
-          shopTitle: "🛒 Mercado — 8 categorias × 300 produtos",
-          shopAiBasket: "🧠 IA Carrinho de 4 semanas",
-          shopSearch: "🔍 Pesquisar em 2.400 produtos...",
-          shopCustom: "+ Novo produto...",
-          shopAdd: "Adicionar",
-          shopListTitle: "📋 Lista de compras",
-          euTitle: "🇪🇺 Salários mínimos na Europa",
-          calcTitle: "🧮 Calculadora",
-          fcTitle: "📈 Previsões Financeiras a 12 Meses",
-          fcAutoBtn: "🧠 IA Auto-previsão",
-          goalsTitle: "💎 Metas financeiras",
-          pricingTitle: "💳 Planos e Ativação PRO",
-          contactTitle: "📩 Contactos e Privacidade"
-        },
-        nl: {haveKeyTitle: "🔑 Heb je al een licentiesleutel? Voer hem hier in:", phLicenseKey: "Bijv. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Activeer PRO", orderKeyTitle: "Bestel een licentiesleutel:", btnOrderEmail: "✉️ Bestellen via E-mail", licModalTitle: "🔑 PRO-licentie activeren", licModalDesc: "Voer je offline licentiesleutel in om bonnen (foto/PDF), 12-maanden prognoses en onbeperkte toegang te ontgrendelen.", licModalLbl: "Licentiesleutel", licModalBtn: "✅ PRO-versie ontgrendelen", 
-          tabShifts: "Diensten", tabMoney: "Bewegingen", tabExpenses: "Uitgaven", tabShop: "Markt", tabEuWages: "EU Min. Loon",
-          tabCalc: "Rekenmachine", tabForecast: "Prognoses", tabGoals: "Doelen", tabPricing: "Koop PRO", tabContact: "Contact",
-          offlineBadge: "🔒 100% Lokaal op apparaat (geen server)",
-          activateProBtn: "🔑 Activeer PRO-sleutel",
-          backupBtn: "💾 Back-up",
-          installBtn: "📲 Installeren",
-          aiPlaceholder: "AI-assistent: voer een opdracht in...",
-          aiSend: "🧠 Verstuur",
-          aiTrain: "🎓 Trainen",
-          aiReady: "🧠 AI leert lokaal ({n} regels).",
-          trialActive: "⏳ Gratis proef: nog {d} dagen",
-          trialExpired: "⌛ Proefperiode verlopen • Activeer PRO",
-          proUnlocked: "✅ PRO-LICENTIE ACTIEF",
-          profileTitle: "👤 Profiel, Netto uurloon, Auto & Huur",
-          aiAdvice: "🧠 AI-tip",
-          saveSettings: "💾 Instellingen opslaan",
-          scheduleTitle: "📅 Weekrooster",
-          txTitle: "💸 Bewegingen — Inkomsten, Uitgaven & Sparen",
-          txAllTitle: "📜 Alle bewegingen",
-          expTitle: "🧾 Uitgaven & Bonnen (IndexedDB)",
-          expArchiveTitle: "📊 Archief van uitgaven en bonnen",
-          shopTitle: "🛒 Markt — 8 categorieën × 300 producten",
-          shopAiBasket: "🧠 AI 4-weken boodschappenmand",
-          shopSearch: "🔍 Zoek in 2.400 producten...",
-          shopCustom: "+ Nieuw product...",
-          shopAdd: "Toevoegen",
-          shopListTitle: "📋 Boodschappenlijst",
-          euTitle: "🇪🇺 Minimumlonen in Europa",
-          calcTitle: "🧮 Rekenmachine",
-          fcTitle: "📈 12-Maanden Financiële Prognoses",
-          fcAutoBtn: "🧠 AI Auto-prognose",
-          goalsTitle: "💎 Persoonlijke financiële doelen",
-          pricingTitle: "💳 Plannen & PRO Activeren",
-          contactTitle: "📩 Contact & Privacy"
-        },
-        ro: {haveKeyTitle: "🔑 Ai deja o cheie de licență? Introdu-o aici:", phLicenseKey: "Ex. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Activează PRO", orderKeyTitle: "Comandă o cheie de licență:", btnOrderEmail: "✉️ Comandă prin Email", licModalTitle: "🔑 Activare Licență PRO", licModalDesc: "Introdu cheia ta offline pentru a debloca bonurile (foto/PDF), prognozele pe 12 luni și accesul nelimitat.", licModalLbl: "Cheie de licență", licModalBtn: "✅ Deblochează versiunea PRO", 
-          tabShifts: "Schimburi", tabMoney: "Tranzacții", tabExpenses: "Cheltuieli", tabShop: "Piață", tabEuWages: "Sal. Min. UE",
-          tabCalc: "Calculator", tabForecast: "Prognoze", tabGoals: "Obiective", tabPricing: "Cumpără PRO", tabContact: "Contact",
-          offlineBadge: "🔒 100% Local pe dispozitiv (fără server)",
-          activateProBtn: "🔑 Activează cheia PRO",
-          backupBtn: "💾 Backup",
-          installBtn: "📲 Instalează",
-          aiPlaceholder: "Asistent AI: scrie o comandă...",
-          aiSend: "🧠 Trimite",
-          aiTrain: "🎓 Antrenează",
-          aiReady: "🧠 AI învață local ({n} reguli).",
-          trialActive: "⏳ Probă gratuită: {d} zile rămase",
-          trialExpired: "⌛ Perioada de probă a expirat • Activează PRO",
-          proUnlocked: "✅ LICENȚĂ PRO ACTIVĂ",
-          profileTitle: "👤 Profil, Tarif net, Mașină & Chirie",
-          aiAdvice: "🧠 Sfat AI",
-          saveSettings: "💾 Salvează setările",
-          scheduleTitle: "📅 Program săptămânal",
-          txTitle: "💸 Tranzacții — Venituri, Cheltuieli & Economii",
-          txAllTitle: "📜 Toate tranzacțiile",
-          expTitle: "🧾 Cheltuieli & Bonuri (IndexedDB)",
-          expArchiveTitle: "📊 Arhiva cheltuielilor și bonurilor",
-          shopTitle: "🛒 Piață — 8 categorii × 300 produse",
-          shopAiBasket: "🧠 AI Coș pe 4 săptămâni",
-          shopSearch: "🔍 Caută în 2.400 produse...",
-          shopCustom: "+ Produs nou...",
-          shopAdd: "Adaugă",
-          shopListTitle: "📋 Listă de cumpărături",
-          euTitle: "🇪🇺 Salarii minime în Europa",
-          calcTitle: "🧮 Calculator",
-          fcTitle: "📈 Prognoze Financiare pe 12 Luni",
-          fcAutoBtn: "🧠 AI Auto-prognoză",
-          goalsTitle: "💎 Obiective financiare",
-          pricingTitle: "💳 Planuri și Activare PRO",
-          contactTitle: "📩 Contact & Confidențialitate"
-        },
-        el: {haveKeyTitle: "🔑 Έχετε ήδη κλειδί άδειας; Εισαγάγετέ το εδώ:", phLicenseKey: "Π.χ. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Ενεργοποίηση PRO", orderKeyTitle: "Παραγγελία κλειδιού άδειας:", btnOrderEmail: "✉️ Παραγγελία μέσω Email", licModalTitle: "🔑 Ενεργοποίηση Άδειας PRO", licModalDesc: "Εισαγάγετε το κλειδί σας εκτός σύνδεσης για να ξεκλειδώσετε αποδείξεις (φωτό/PDF), προβλέψεις 12 μηνών και απεριόριστη πρόσβαση.", licModalLbl: "Κλειδί άδειας", licModalBtn: "✅ Ξεκλείδωμα έκδοσης PRO", 
-          tabShifts: "Βάρδιες", tabMoney: "Κινήσεις", tabExpenses: "Έξοδα", tabShop: "Αγορά", tabEuWages: "Κατώτατοι ΕΕ",
-          tabCalc: "Αριθμομηχανή", tabForecast: "Προβλέψεις", tabGoals: "Στόχοι", tabPricing: "Αγορά PRO", tabContact: "Επικοινωνία",
-          offlineBadge: "🔒 100% Τοπικά στη συσκευή (χωρίς διακομιστή)",
-          activateProBtn: "🔑 Ενεργοποίηση κλειδιού PRO",
-          backupBtn: "💾 Αντίγραφο",
-          installBtn: "📲 Εγκατάσταση",
-          aiPlaceholder: "Βοηθός AI: δώστε εντολή...",
-          aiSend: "🧠 Αποστολή",
-          aiTrain: "🎓 Εκπαίδευση",
-          aiReady: "🧠 Το AI μαθαίνει τοπικά ({n} κανόνες).",
-          trialActive: "⏳ Δωρεάν δοκιμή: {d} ημέρες",
-          trialExpired: "⌛ Η δοκιμή έληξε • Ενεργοποιήστε PRO",
-          proUnlocked: "✅ ΑΔΕΙΑ PRO ΕΝΕΡΓΗ",
-          profileTitle: "👤 Προφίλ, Καθαρή αμοιβή, Αυτοκίνητο & Ενοίκιο",
-          aiAdvice: "🧠 Συμβουλή AI",
-          saveSettings: "💾 Αποθήκευση ρυθμίσεων",
-          scheduleTitle: "📅 Εβδομαδιαίο πρόγραμμα",
-          txTitle: "💸 Κινήσεις — Έσοδα, Έξοδα & Αποταμίευση",
-          txAllTitle: "📜 Όλες οι κινήσεις",
-          expTitle: "🧾 Έξοδα & Αποδείξεις (IndexedDB)",
-          expArchiveTitle: "📊 Αρχείο εξόδων και αποδείξεων",
-          shopTitle: "🛒 Αγορά — 8 κατηγορίες × 300 προϊόντα",
-          shopAiBasket: "🧠 AI Καλάθι 4 εβδομάδων",
-          shopSearch: "🔍 Αναζήτηση σε 2.400 προϊόντα...",
-          shopCustom: "+ Νέο προϊόν...",
-          shopAdd: "Προσθήκη",
-          shopListTitle: "📋 Λίστα αγορών",
-          euTitle: "🇪🇺 Κατώτατοι μισθοί στην Ευρώπη",
-          calcTitle: "🧮 Αριθμομηχανή",
-          fcTitle: "📈 12μηνες Οικονομικές Προβλέψεις",
-          fcAutoBtn: "🧠 AI Αυτόματη πρόβλεψη",
-          goalsTitle: "💎 Προσωπικοί στόχοι",
-          pricingTitle: "💳 Πλάνα & Ενεργοποίηση PRO",
-          contactTitle: "📩 Επικοινωνία & Απόρρητο"
-        },
-        hu: {haveKeyTitle: "🔑 Már van licenckulcsod? Írd be ide:", phLicenseKey: "Pl. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ PRO aktiválása", orderKeyTitle: "Licenckulcs rendelése:", btnOrderEmail: "✉️ Rendelés e-mailben", licModalTitle: "🔑 PRO Licenc Aktiválása", licModalDesc: "Add meg az offline licenckulcsodat a blokkok (fotó/PDF), a 12 hónapos előrejelzések és a korlátlan hozzáférés feloldásához.", licModalLbl: "Licenckulcs", licModalBtn: "✅ PRO verzió feloldása", 
-          tabShifts: "Műszakok", tabMoney: "Mozgások", tabExpenses: "Kiadások", tabShop: "Bevásárlás", tabEuWages: "EU Min. bér",
-          tabCalc: "Számológép", tabForecast: "Előrejelzés", tabGoals: "Célok", tabPricing: "PRO Vétel", tabContact: "Kapcsolat",
-          offlineBadge: "🔒 100% Helyi az eszközön (szerver nélkül)",
-          activateProBtn: "🔑 PRO kulcs aktiválása",
-          backupBtn: "💾 Mentés",
-          installBtn: "📲 Telepítés",
-          aiPlaceholder: "AI Asszisztens: írj be parancsot...",
-          aiSend: "🧠 Küldés",
-          aiTrain: "🎓 Tanítás",
-          aiReady: "🧠 Az AI helyben tanul ({n} szabály).",
-          trialActive: "⏳ Próbaidőszak: {d} nap van hátra",
-          trialExpired: "⌛ Próbaidőszak lejárt • Aktiváld a PRO-t",
-          proUnlocked: "✅ PRO LICENC AKTÍV",
-          profileTitle: "👤 Profil, Nettó órabér, Autó & Bérleti díj",
-          aiAdvice: "🧠 AI Tipp",
-          saveSettings: "💾 Beállítások mentése",
-          scheduleTitle: "📅 Heti beosztás",
-          txTitle: "💸 Mozgások — Bevételek, Kiadások & Megtakarítás",
-          txAllTitle: "📜 Összes mozgás",
-          expTitle: "🧾 Kiadások & Blokkok (IndexedDB)",
-          expArchiveTitle: "📊 Kiadások és blokkok archívuma",
-          shopTitle: "🛒 Bevásárlás — 8 kategória × 300 termék",
-          shopAiBasket: "🧠 AI 4 hetes kosár",
-          shopSearch: "🔍 Keresés 2 400 termék között...",
-          shopCustom: "+ Új termék...",
-          shopAdd: "Hozzáad",
-          shopListTitle: "📋 Bevásárlólista",
-          euTitle: "🇪🇺 Minimálbérek Európában",
-          calcTitle: "🧮 Számológép",
-          fcTitle: "📈 12 Hónapos Pénzügyi Előrejelzés",
-          fcAutoBtn: "🧠 AI Auto-előrejelzés",
-          goalsTitle: "💎 Személyes pénzügyi célok",
-          pricingTitle: "💳 Csomagok & PRO Aktiválás",
-          contactTitle: "📩 Kapcsolat & Adatvédelem"
-        },
-        sv: {haveKeyTitle: "🔑 Har du redan en licensnyckel? Ange den här:", phLicenseKey: "T.ex. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Aktivera PRO", orderKeyTitle: "Beställ licensnyckel:", btnOrderEmail: "✉️ Beställ via E-post", licModalTitle: "🔑 Aktivera PRO-licens", licModalDesc: "Ange din offline-licensnyckel för att låsa upp kvitton (foto/PDF), 12-månadersprognoser och obegränsad åtkomst.", licModalLbl: "Licensnyckel", licModalBtn: "✅ Lås upp PRO-versionen", 
-          tabShifts: "Skift", tabMoney: "Flöden", tabExpenses: "Utgifter", tabShop: "Butik", tabEuWages: "EU Minimilön",
-          tabCalc: "Kalkylator", tabForecast: "Prognoser", tabGoals: "Mål", tabPricing: "Köp PRO", tabContact: "Kontakt",
-          offlineBadge: "🔒 100% Lokalt på enheten (ingen server)",
-          activateProBtn: "🔑 Aktivera PRO-nyckel",
-          backupBtn: "💾 Säkerhetskopia",
-          installBtn: "📲 Installera",
-          aiPlaceholder: "AI-assistent: ange ett kommando...",
-          aiSend: "🧠 Skicka",
-          aiTrain: "🎓 Träna",
-          aiReady: "🧠 AI lär sig lokalt ({n} regler).",
-          trialActive: "⏳ Gratis test: {d} dagar kvar",
-          trialExpired: "⌛ Testperioden slut • Aktivera PRO",
-          proUnlocked: "✅ PRO-LICENS AKTIV",
-          profileTitle: "👤 Profil, Nettolön, Bil & Hyra",
-          aiAdvice: "🧠 AI-tips",
-          saveSettings: "💾 Spara inställningar",
-          scheduleTitle: "📅 Veckoschema",
-          txTitle: "💸 Flöden — Inkomster, Utgifter & Sparande",
-          txAllTitle: "📜 Alla poster",
-          expTitle: "🧾 Utgifter & Kvitton (IndexedDB)",
-          expArchiveTitle: "📊 Arkiv för utgifter och kvitton",
-          shopTitle: "🛒 Butik — 8 kategorier × 300 varor",
-          shopAiBasket: "🧠 AI 4-veckors matkasse",
-          shopSearch: "🔍 Sök bland 2 400 varor...",
-          shopCustom: "+ Ny vara...",
-          shopAdd: "Lägg till",
-          shopListTitle: "📋 Inköpslista",
-          euTitle: "🇪🇺 Minimilöner i Europa",
-          calcTitle: "🧮 Kalkylator",
-          fcTitle: "📈 12-Månaders Ekonomisk Prognos",
-          fcAutoBtn: "🧠 AI Auto-prognos",
-          goalsTitle: "💎 Personliga sparmål",
-          pricingTitle: "💳 Planer & Aktivera PRO",
-          contactTitle: "📩 Kontakt & Integritet"
-        },
-        da: {haveKeyTitle: "🔑 Har du allerede en licensnøgle? Indtast den her:", phLicenseKey: "F.eks. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Aktiver PRO", orderKeyTitle: "Bestil en licensnøgle:", btnOrderEmail: "✉️ Bestil via E-mail", licModalTitle: "🔑 Aktiver PRO-licens", licModalDesc: "Indtast din offline-licensnøgle for at låse op for kvitteringer (foto/PDF), 12-måneders prognoser og ubegrænset adgang.", licModalLbl: "Licensnøgle", licModalBtn: "✅ Lås op for PRO-versionen", 
-          tabShifts: "Vagter", tabMoney: "Bevægelser", tabExpenses: "Udgifter", tabShop: "Indkøb", tabEuWages: "EU Mindsteløn",
-          tabCalc: "Lommeregner", tabForecast: "Prognoser", tabGoals: "Mål", tabPricing: "Køb PRO", tabContact: "Kontakt",
-          offlineBadge: "🔒 100% Lokalt på enheden (ingen server)",
-          activateProBtn: "🔑 Aktiver PRO-nøgle",
-          backupBtn: "💾 Backup",
-          installBtn: "📲 Installer",
-          aiPlaceholder: "AI-assistent: indtast en kommando...",
-          aiSend: "🧠 Send",
-          aiTrain: "🎓 Træn",
-          aiReady: "🧠 AI lærer lokalt ({n} regler).",
-          trialActive: "⏳ Gratis prøve: {d} dage tilbage",
-          trialExpired: "⌛ Prøveperioden er udløbet • Aktiver PRO",
-          proUnlocked: "✅ PRO-LICENS AKTIV",
-          profileTitle: "👤 Profil, Nettoløn, Bil & Husleje",
-          aiAdvice: "🧠 AI-råd",
-          saveSettings: "💾 Gem indstillinger",
-          scheduleTitle: "📅 Ugeplan",
-          txTitle: "💸 Bevægelser — Indtægter, Udgifter & Opsparing",
-          txAllTitle: "📜 Alle bevægelser",
-          expTitle: "🧾 Udgifter & Kvitteringer (IndexedDB)",
-          expArchiveTitle: "📊 Arkiv over udgifter og kvitteringer",
-          shopTitle: "🛒 Indkøb — 8 kategorier × 300 varer",
-          shopAiBasket: "🧠 AI 4-ugers indkøbskurv",
-          shopSearch: "🔍 Søg blandt 2.400 varer...",
-          shopCustom: "+ Ny vare...",
-          shopAdd: "Tilføj",
-          shopListTitle: "📋 Indkøbsliste",
-          euTitle: "🇪🇺 Mindstelønninger i Europa",
-          calcTitle: "🧮 Lommeregner",
-          fcTitle: "📈 12-Måneders Økonomisk Prognose",
-          fcAutoBtn: "🧠 AI Auto-prognose",
-          goalsTitle: "💎 Personlige mål",
-          pricingTitle: "💳 Planer & PRO-aktivering",
-          contactTitle: "📩 Kontakt & Privatliv"
-        },
-        fi: {haveKeyTitle: "🔑 Onko sinulla jo lisenssiavain? Syötä se tähän:", phLicenseKey: "Esim. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Aktivoi PRO", orderKeyTitle: "Tilaa lisenssiavain:", btnOrderEmail: "✉️ Tilaa sähköpostilla", licModalTitle: "🔑 Aktivoi PRO-lisenssi", licModalDesc: "Syötä offline-lisenssiavaimesi avataksesi kuitit (kuva/PDF), 12 kuukauden ennusteet ja rajoittamattoman käytön.", licModalLbl: "Lisenssiavain", licModalBtn: "✅ Avaa PRO-versio", 
-          tabShifts: "Vuorot", tabMoney: "Tapahtumat", tabExpenses: "Menot", tabShop: "Kauppa", tabEuWages: "EU Minimit",
-          tabCalc: "Laskin", tabForecast: "Ennusteet", tabGoals: "Tavoitteet", tabPricing: "Osta PRO", tabContact: "Yhteystiedot",
-          offlineBadge: "🔒 100% Paikallisesti laitteella (ei palvelinta)",
-          activateProBtn: "🔑 Aktivoi PRO-avain",
-          backupBtn: "💾 Varmuuskopio",
-          installBtn: "📲 Asenna",
-          aiPlaceholder: "AI-avustaja: anna komento...",
-          aiSend: "🧠 Lähetä",
-          aiTrain: "🎓 Opeta",
-          aiReady: "🧠 AI oppii paikallisesti ({n} sääntöä).",
-          trialActive: "⏳ Ilmainen kokeilu: {d} päivää jäljellä",
-          trialExpired: "⌛ Kokeilu päättynyt • Aktivoi PRO",
-          proUnlocked: "✅ PRO-LISENSSI AKTIIVINEN",
-          profileTitle: "👤 Profiili, Nettopalkka, Auto & Vuokra",
-          aiAdvice: "🧠 AI-vinkki",
-          saveSettings: "💾 Tallenna asetukset",
-          scheduleTitle: "📅 Viikkoaikataulu",
-          txTitle: "💸 Tapahtumat — Tulot, Menot & Säästöt",
-          txAllTitle: "📜 Kaikki tapahtumat",
-          expTitle: "🧾 Menot & Kuitit (IndexedDB)",
-          expArchiveTitle: "📊 Menojen ja kuittien arkisto",
-          shopTitle: "🛒 Kauppa — 8 kategoriaa × 300 tuotetta",
-          shopAiBasket: "🧠 AI 4 viikon ostoskori",
-          shopSearch: "🔍 Hae 2 400 tuotteesta...",
-          shopCustom: "+ Uusi tuote...",
-          shopAdd: "Lisää",
-          shopListTitle: "📋 Ostoslista",
-          euTitle: "🇪🇺 Vähimmäispalkat Euroopassa",
-          calcTitle: "🧮 Laskin",
-          fcTitle: "📈 12 Kuukauden Talousennuste",
-          fcAutoBtn: "🧠 AI Auto-ennuste",
-          goalsTitle: "💎 Henkilökohtaiset tavoitteet",
-          pricingTitle: "💳 Paketit & PRO-aktivointi",
-          contactTitle: "📩 Yhteystiedot & Tietosuoja"
-        },
-        no: {haveKeyTitle: "🔑 Har du allerede en lisensnøkkel? Skriv den inn her:", phLicenseKey: "F.eks. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Aktiver PRO", orderKeyTitle: "Bestill en lisensnøkkel:", btnOrderEmail: "✉️ Bestill via E-post", licModalTitle: "🔑 Aktiver PRO-lisens", licModalDesc: "Skriv inn din offline-lisensnøkkel for å låse opp kvitteringer (foto/PDF), 12-måneders prognoser og ubegrenset tilgang.", licModalLbl: "Lisensnøkkel", licModalBtn: "✅ Lås opp PRO-versjonen", 
-          tabShifts: "Vakter", tabMoney: "Bevegelser", tabExpenses: "Utgifter", tabShop: "Butikk", tabEuWages: "EU Minstelønn",
-          tabCalc: "Kalkulator", tabForecast: "Prognoser", tabGoals: "Mål", tabPricing: "Kjøp PRO", tabContact: "Kontakt",
-          offlineBadge: "🔒 100% Lokalt på enheten (ingen server)",
-          activateProBtn: "🔑 Aktiver PRO-nøkkel",
-          backupBtn: "💾 Sikkerhetskopi",
-          installBtn: "📲 Installer",
-          aiPlaceholder: "AI-assistent: skriv en kommando...",
-          aiSend: "🧠 Send",
-          aiTrain: "🎓 Tren",
-          aiReady: "🧠 AI lærer lokalt ({n} regler).",
-          trialActive: "⏳ Gratis prøve: {d} dager igjen",
-          trialExpired: "⌛ Prøveperioden er utløpt • Aktiver PRO",
-          proUnlocked: "✅ PRO-LISENS AKTIV",
-          profileTitle: "👤 Profil, Nettolønn, Bil & Leie",
-          aiAdvice: "🧠 AI-tips",
-          saveSettings: "💾 Lagre innstillinger",
-          scheduleTitle: "📅 Ukeplan",
-          txTitle: "💸 Bevegelser — Inntekter, Utgifter & Sparing",
-          txAllTitle: "📜 Alle bevegelser",
-          expTitle: "🧾 Utgifter & Kvitteringer (IndexedDB)",
-          expArchiveTitle: "📊 Arkiv over utgifter og kvitteringer",
-          shopTitle: "🛒 Butikk — 8 kategorier × 300 varer",
-          shopAiBasket: "🧠 AI 4-ukers handlekurv",
-          shopSearch: "🔍 Søk i 2 400 varer...",
-          shopCustom: "+ Ny vare...",
-          shopAdd: "Legg til",
-          shopListTitle: "📋 Handleliste",
-          euTitle: "🇪🇺 Minstelønn i Europa",
-          calcTitle: "🧮 Kalkulator",
-          fcTitle: "📈 12-Måneders Økonomisk Prognose",
-          fcAutoBtn: "🧠 AI Auto-prognose",
-          goalsTitle: "💎 Personlige mål",
-          pricingTitle: "💳 Planer & PRO-aktivering",
-          contactTitle: "📩 Kontakt & Personvern"
-        },
-        hr: {haveKeyTitle: "🔑 Već imaš licencni ključ? Unesi ga ovdje:", phLicenseKey: "Npr. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Aktiviraj PRO", orderKeyTitle: "Naruči licencni ključ:", btnOrderEmail: "✉️ Naruči putem E-maila", licModalTitle: "🔑 Aktivacija PRO licence", licModalDesc: "Unesi svoj offline licencni ključ za otključavanje računa (foto/PDF), 12-mjesečnih prognoza i neograničenog pristupa.", licModalLbl: "Licencni ključ", licModalBtn: "✅ Otključaj PRO verziju", 
-          tabShifts: "Smjene", tabMoney: "Promet", tabExpenses: "Troškovi", tabShop: "Trgovina", tabEuWages: "Min. plaće EU",
-          tabCalc: "Kalkulator", tabForecast: "Prognoze", tabGoals: "Ciljevi", tabPricing: "Kupi PRO", tabContact: "Kontakt",
-          offlineBadge: "🔒 100% Lokalno na uređaju (bez poslužitelja)",
-          activateProBtn: "🔑 Aktiviraj PRO ključ",
-          backupBtn: "💾 Sigurnosna kopija",
-          installBtn: "📲 Instaliraj",
-          aiPlaceholder: "AI Asistent: unesi naredbu...",
-          aiSend: "🧠 Pošalji",
-          aiTrain: "🎓 Trening",
-          aiReady: "🧠 AI uči lokalno ({n} pravila).",
-          trialActive: "⏳ Probni period: preostalo {d} dana",
-          trialExpired: "⌛ Probni period je istekao • Aktiviraj PRO",
-          proUnlocked: "✅ PRO LICENCA AKTIVNA",
-          profileTitle: "👤 Profil, Neto satnica, Auto i Stanarina",
-          aiAdvice: "🧠 AI Savjet",
-          saveSettings: "💾 Spremi postavke",
-          scheduleTitle: "📅 Tjedni raspored",
-          txTitle: "💸 Promet — Prihodi, Rashodi i Štednja",
-          txAllTitle: "📜 Sve stavke",
-          expTitle: "🧾 Troškovi i Računi (IndexedDB)",
-          expArchiveTitle: "📊 Arhiva troškova i računa",
-          shopTitle: "🛒 Trgovina — 8 kategorija × 300 artikala",
-          shopAiBasket: "🧠 AI Košarica za 4 tjedna",
-          shopSearch: "🔍 Pretraži 2 400 artikala...",
-          shopCustom: "+ Novi artikl...",
-          shopAdd: "Dodaj",
-          shopListTitle: "📋 Popis za kupnju",
-          euTitle: "🇪🇺 Minimalne plaće u Europi",
-          calcTitle: "🧮 Kalkulator",
-          fcTitle: "📈 12-Mjesečne Financijske Prognoze",
-          fcAutoBtn: "🧠 AI Auto-prognoza",
-          goalsTitle: "💎 Osobni financijski ciljevi",
-          pricingTitle: "💳 Planovi i Aktivacija PRO",
-          contactTitle: "📩 Kontakt i Privatnost"
-        },
-        sr: {haveKeyTitle: "🔑 Već imaš licencni ključ? Unesi ga ovde:", phLicenseKey: "Npr. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Aktiviraj PRO", orderKeyTitle: "Naruči licencni ključ:", btnOrderEmail: "✉️ Naruči putem E-maila", licModalTitle: "🔑 Aktivacija PRO licence", licModalDesc: "Unesi svoj offline licencni ključ za otključavanje računa (foto/PDF), 12-mesečnih prognoza i neograničenog pristupa.", licModalLbl: "Licencni ključ", licModalBtn: "✅ Otključaj PRO verziju", 
-          tabShifts: "Smene", tabMoney: "Promene", tabExpenses: "Troškovi", tabShop: "Kupovina", tabEuWages: "Min. plate EU",
-          tabCalc: "Kalkulator", tabForecast: "Prognoze", tabGoals: "Ciljevi", tabPricing: "Kupi PRO", tabContact: "Kontakt",
-          offlineBadge: "🔒 100% Lokalno na uređaju (bez servera)",
-          activateProBtn: "🔑 Aktiviraj PRO ključ",
-          backupBtn: "💾 Rezervna kopija",
-          installBtn: "📲 Instaliraj",
-          aiPlaceholder: "AI Asistent: unesi komandu...",
-          aiSend: "🧠 Pošalji",
-          aiTrain: "🎓 Trening",
-          aiReady: "🧠 AI uči lokalno ({n} pravila).",
-          trialActive: "⏳ Probni period: preostalo {d} dana",
-          trialExpired: "⌛ Probni period je istekao • Aktiviraj PRO",
-          proUnlocked: "✅ PRO LICENCA AKTIVNA",
-          profileTitle: "👤 Profil, Neto satnica, Auto i Kirija",
-          aiAdvice: "🧠 AI Savet",
-          saveSettings: "💾 Sačuvaj podešavanja",
-          scheduleTitle: "📅 Nedeljni raspored",
-          txTitle: "💸 Promene — Prihodi, Rashodi i Štednja",
-          txAllTitle: "📜 Sve stavke",
-          expTitle: "🧾 Troškovi i Računi (IndexedDB)",
-          expArchiveTitle: "📊 Arhiva troškova i računa",
-          shopTitle: "🛒 Kupovina — 8 kategorija × 300 artikala",
-          shopAiBasket: "🧠 AI Korpa za 4 nedelje",
-          shopSearch: "🔍 Pretraži 2 400 artikala...",
-          shopCustom: "+ Novi artikal...",
-          shopAdd: "Dodaj",
-          shopListTitle: "📋 Spisak za kupovinu",
-          euTitle: "🇪🇺 Minimalne plate u Evropi",
-          calcTitle: "🧮 Kalkulator",
-          fcTitle: "📈 12-Mesečne Finansijske Prognoze",
-          fcAutoBtn: "🧠 AI Auto-prognoza",
-          goalsTitle: "💎 Lični finansijski ciljevi",
-          pricingTitle: "💳 Planovi i Aktivacija PRO",
-          contactTitle: "📩 Kontakt i Privatnost"
-        },
-        sl: {haveKeyTitle: "🔑 Že imaš licenčni ključ? Vnesi ga tukaj:", phLicenseKey: "Npr. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Aktiviraj PRO", orderKeyTitle: "Naroči licenčni ključ:", btnOrderEmail: "✉️ Naroči po E-pošti", licModalTitle: "🔑 Aktivacija PRO licence", licModalDesc: "Vnesi svoj offline licenčni ključ za odklepanje računov (foto/PDF), 12-mesečnih napovedi in neomejenega dostopa.", licModalLbl: "Licenčni ključ", licModalBtn: "✅ Odkleni različico PRO", 
-          tabShifts: "Izmene", tabMoney: "Premiki", tabExpenses: "Stroški", tabShop: "Nakup", tabEuWages: "Min. plače EU",
-          tabCalc: "Kalkulator", tabForecast: "Napovedi", tabGoals: "Cilji", tabPricing: "Kupi PRO", tabContact: "Stik",
-          offlineBadge: "🔒 100% Lokalno na napravi (brez strežnika)",
-          activateProBtn: "🔑 Aktiviraj PRO ključ",
-          backupBtn: "💾 Varnostna kopija",
-          installBtn: "📲 Namesti",
-          aiPlaceholder: "AI Asistent: vnesi ukaz...",
-          aiSend: "🧠 Pošlji",
-          aiTrain: "🎓 Učenje",
-          aiReady: "🧠 AI se uči lokalno ({n} pravil).",
-          trialActive: "⏳ Brezplačni preizkus: še {d} dni",
-          trialExpired: "⌛ Preizkus je potekel • Aktiviraj PRO",
-          proUnlocked: "✅ PRO LICENCA AKTIVNA",
-          profileTitle: "👤 Profil, Neto urna postavka, Avto & Najemnina",
-          aiAdvice: "🧠 AI Nasvet",
-          saveSettings: "💾 Shrani nastavitve",
-          scheduleTitle: "📅 Tedenski urnik",
-          txTitle: "💸 Premiki — Prihodki, Odhodki & Prihranki",
-          txAllTitle: "📜 Vsi premiki",
-          expTitle: "🧾 Stroški & Računi (IndexedDB)",
-          expArchiveTitle: "📊 Arhiv stroškov in računov",
-          shopTitle: "🛒 Nakup — 8 kategorij × 300 izdelkov",
-          shopAiBasket: "🧠 AI 4-tedenska košarica",
-          shopSearch: "🔍 Išči med 2.400 izdelki...",
-          shopCustom: "+ Nov izdelek...",
-          shopAdd: "Dodaj",
-          shopListTitle: "📋 Nakupovalni seznam",
-          euTitle: "🇪🇺 Minimalne plače v Evropi",
-          calcTitle: "🧮 Kalkulator",
-          fcTitle: "📈 12-Mesečne Finančne Napovedi",
-          fcAutoBtn: "🧠 AI Samodejna napoved",
-          goalsTitle: "💎 Osebni finančni cilji",
-          pricingTitle: "💳 Paketi & Aktivacija PRO",
-          contactTitle: "📩 Stik & Zasebnost"
-        },
-        uk: {haveKeyTitle: "🔑 Вже маєш ліцензійний ключ? Введи його тут:", phLicenseKey: "Напр. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Активувати PRO", orderKeyTitle: "Замовити ліцензійний ключ:", btnOrderEmail: "✉️ Замовити по Email", licModalTitle: "🔑 Активація PRO ліцензії", licModalDesc: "Введи свій офлайн-ключ, щоб розблокувати чеки (фото/PDF), 12-місячні прогнози та необмежений доступ.", licModalLbl: "Ліцензійний ключ", licModalBtn: "✅ Розблокувати PRO версію", 
-          tabShifts: "Зміни", tabMoney: "Рух коштів", tabExpenses: "Витрати", tabShop: "Магазин", tabEuWages: "Мін. зарпл. ЄС",
-          tabCalc: "Калькулятор", tabForecast: "Прогнози", tabGoals: "Цілі", tabPricing: "Купити PRO", tabContact: "Контакти",
-          offlineBadge: "🔒 100% Локально на пристрої (без сервера)",
-          activateProBtn: "🔑 Активувати PRO ключ",
-          backupBtn: "💾 Резерв",
-          installBtn: "📲 Встановити",
-          aiPlaceholder: "ШІ Асистент: введіть команду...",
-          aiSend: "🧠 Надіслати",
-          aiTrain: "🎓 Навчання",
-          aiReady: "🧠 ШІ навчається локально ({n} правил).",
-          trialActive: "⏳ Безкоштовний тест: залишилось {d} дн.",
-          trialExpired: "⌛ Тестовий період завершено • Активуйте PRO",
-          proUnlocked: "✅ PRO ЛІЦЕНЗІЯ АКТИВНА",
-          profileTitle: "👤 Профіль, Нетто ставка, Авто та Оренда",
-          aiAdvice: "🧠 Порада ШІ",
-          saveSettings: "💾 Зберегти налаштування",
-          scheduleTitle: "📅 Тижневий графік",
-          txTitle: "💸 Рух коштів — Доходи, Витрати та Заощадження",
-          txAllTitle: "📜 Усі операції",
-          expTitle: "🧾 Витрати та Чеки (IndexedDB)",
-          expArchiveTitle: "📊 Архів витрат і чеків",
-          shopTitle: "🛒 Магазин — 8 категорій × 300 товарів",
-          shopAiBasket: "🧠 ШІ Кошик на 4 тижні",
-          shopSearch: "🔍 Пошук серед 2 400 товарів...",
-          shopCustom: "+ Новий товар...",
-          shopAdd: "Додати",
-          shopListTitle: "📋 Список покупок",
-          euTitle: "🇪🇺 Мінімальні зарплати в Європі",
-          calcTitle: "🧮 Калькулятор",
-          fcTitle: "📈 12-Місячні Фінансові Прогнози",
-          fcAutoBtn: "🧠 ШІ Авто-прогноз",
-          goalsTitle: "💎 Особисті фінансові цілі",
-          pricingTitle: "💳 Тарифи та Активація PRO",
-          contactTitle: "📩 Контакти та Конфіденційність"
-        },
-        lt: {haveKeyTitle: "🔑 Jau turite licencijos raktą? Įveskite jį čia:", phLicenseKey: "Pvz. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Aktyvuoti PRO", orderKeyTitle: "Užsakyti licencijos raktą:", btnOrderEmail: "✉️ Užsakyti el. paštu", licModalTitle: "🔑 PRO Licencijos Aktyvavimas", licModalDesc: "Įveskite neprisijungus veikiantį raktą, kad atrakintumėte čekius (nuotrauka/PDF), 12 mėnesių prognozes ir neribotą prieigą.", licModalLbl: "Licencijos raktas", licModalBtn: "✅ Atrakinti PRO versiją", 
-          tabShifts: "Pamainos", tabMoney: "Operacijos", tabExpenses: "Išlaidos", tabShop: "Parduotuvė", tabEuWages: "ES Min. algos",
-          tabCalc: "Skaičiuotuvas", tabForecast: "Prognozės", tabGoals: "Tikslai", tabPricing: "Pirkti PRO", tabContact: "Kontaktai",
-          offlineBadge: "🔒 100% Vietoje įrenginyje (be serverio)",
-          activateProBtn: "🔑 Aktyvuoti PRO raktą",
-          backupBtn: "💾 Atsarginė",
-          installBtn: "📲 Įdiegti",
-          aiPlaceholder: "DI Asistentas: įveskite komandą...",
-          aiSend: "🧠 Siųsti",
-          aiTrain: "🎓 Mokyti",
-          aiReady: "🧠 DI mokosi vietoje ({n} taisyklių).",
-          trialActive: "⏳ Nemokamas bandymas: liko {d} d.",
-          trialExpired: "⌛ Bandymas baigėsi • Aktyvuokite PRO",
-          proUnlocked: "✅ PRO LICENCIJA AKTYVI",
-          profileTitle: "👤 Profilis, Neto tarifas, Auto ir Nuoma",
-          aiAdvice: "🧠 DI Patarimas",
-          saveSettings: "💾 Išsaugoti nustatymus",
-          scheduleTitle: "📅 Savaitinis grafikas",
-          txTitle: "💸 Operacijos — Pajamos, Išlaidos ir Santaupos",
-          txAllTitle: "📜 Visos operacijos",
-          expTitle: "🧾 Išlaidos ir Čekiai (IndexedDB)",
-          expArchiveTitle: "📊 Išlaidų ir čekių archyvas",
-          shopTitle: "🛒 Parduotuvė — 8 kategorijos × 300 prekių",
-          shopAiBasket: "🧠 DI 4 savaičių krepšelis",
-          shopSearch: "🔍 Ieškoti tarp 2 400 prekių...",
-          shopCustom: "+ Nauja prekė...",
-          shopAdd: "Pridėti",
-          shopListTitle: "📋 Pirkinių sąrašas",
-          euTitle: "🇪🇺 Minimalūs atlyginimai Europoje",
-          calcTitle: "🧮 Skaičiuotuvas",
-          fcTitle: "📈 12 Mėnesių Finansinės Prognozės",
-          fcAutoBtn: "🧠 DI Auto-prognozė",
-          goalsTitle: "💎 Asmeniniai tikslai",
-          pricingTitle: "💳 Planai ir PRO Aktyvavimas",
-          contactTitle: "📩 Kontaktai ir Privatumas"
-        },
-        lv: {haveKeyTitle: "🔑 Tev jau ir licences atslēga? Ievadi to šeit:", phLicenseKey: "Piem. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Aktivizēt PRO", orderKeyTitle: "Pasūtīt licences atslēgu:", btnOrderEmail: "✉️ Pasūtīt pa E-pastu", licModalTitle: "🔑 PRO Licences Aktivizēšana", licModalDesc: "Ievadi bezsaistes licences atslēgu, lai atbloķētu čekus (foto/PDF), 12 mēnešu prognozes un neierobežotu piekļuvi.", licModalLbl: "Licences atslēga", licModalBtn: "✅ Atbloķēt PRO versiju", 
-          tabShifts: "Maiņas", tabMoney: "Darījumi", tabExpenses: "Izdevumi", tabShop: "Veikals", tabEuWages: "ES Min. algas",
-          tabCalc: "Kalkulators", tabForecast: "Prognozes", tabGoals: "Mērķi", tabPricing: "Pirkt PRO", tabContact: "Kontakti",
-          offlineBadge: "🔒 100% Lokāli ierīcē (bez servera)",
-          activateProBtn: "🔑 Aktivizēt PRO atslēgu",
-          backupBtn: "💾 Dublējums",
-          installBtn: "📲 Instalēt",
-          aiPlaceholder: "AI Asistents: ievadiet komandu...",
-          aiSend: "🧠 Sūtīt",
-          aiTrain: "🎓 Apmācīt",
-          aiReady: "🧠 AI mācās lokāli ({n} kārtulas).",
-          trialActive: "⏳ Bezmaksas izmēģinājums: atlikušas {d} d.",
-          trialExpired: "⌛ Izmēģinājums beidzies • Aktivizējiet PRO",
-          proUnlocked: "✅ PRO LICENCE AKTĪVA",
-          profileTitle: "👤 Profils, Neto likme, Auto & Īre",
-          aiAdvice: "🧠 AI Padoms",
-          saveSettings: "💾 Saglabāt iestatījumus",
-          scheduleTitle: "📅 Nedēļas grafiks",
-          txTitle: "💸 Darījumi — Ieņēmumi, Izdevumi & Uzkrājumi",
-          txAllTitle: "📜 Visi darījumi",
-          expTitle: "🧾 Izdevumi & Čeki (IndexedDB)",
-          expArchiveTitle: "📊 Izdevumu un čeku arhīvs",
-          shopTitle: "🛒 Veikals — 8 kategorijas × 300 preces",
-          shopAiBasket: "🧠 AI 4 nedēļu grozs",
-          shopSearch: "🔍 Meklēt starp 2 400 precēm...",
-          shopCustom: "+ Jauna prece...",
-          shopAdd: "Pievienot",
-          shopListTitle: "📋 Iepirkumu saraksts",
-          euTitle: "🇪🇺 Minimālās algas Eiropā",
-          calcTitle: "🧮 Kalkulators",
-          fcTitle: "📈 12 Mēnešu Finanšu Prognozes",
-          fcAutoBtn: "🧠 AI Auto-prognoze",
-          goalsTitle: "💎 Personīgie finanšu mērķi",
-          pricingTitle: "💳 Plāni & PRO Aktivizēšana",
-          contactTitle: "📩 Kontakti & Privātums"
-        },
-        et: {haveKeyTitle: "🔑 Kas sul on juba litsentsivõti? Sisesta see siia:", phLicenseKey: "Nt SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Aktiveeri PRO", orderKeyTitle: "Telli litsentsivõti:", btnOrderEmail: "✉️ Telli e-posti teel", licModalTitle: "🔑 PRO Litsentsi Aktiveerimine", licModalDesc: "Sisesta võrguühenduseta litsentsivõti, et avada kviitungid (foto/PDF), 12 kuu prognoosid ja piiramatu juurdepääs.", licModalLbl: "Litsentsivõti", licModalBtn: "✅ Ava PRO versioon", 
-          tabShifts: "Vahetused", tabMoney: "Tehingud", tabExpenses: "Kulud", tabShop: "Pood", tabEuWages: "EL Miinimum",
-          tabCalc: "Kalkulaator", tabForecast: "Prognoosid", tabGoals: "Eesmärgid", tabPricing: "Osta PRO", tabContact: "Kontakt",
-          offlineBadge: "🔒 100% Kohalikult seadmes (serverita)",
-          activateProBtn: "🔑 Aktiveeri PRO võti",
-          backupBtn: "💾 Varukoopia",
-          installBtn: "📲 Paigalda",
-          aiPlaceholder: "AI Assistent: sisesta käsklus...",
-          aiSend: "🧠 Saada",
-          aiTrain: "🎓 Treeni",
-          aiReady: "🧠 AI õpib kohapeal ({n} reeglit).",
-          trialActive: "⏳ Tasuta proov: {d} päeva jäänud",
-          trialExpired: "⌛ Prooviperiood läbi • Aktiveeri PRO",
-          proUnlocked: "✅ PRO LITSENTSI AKTIIVNE",
-          profileTitle: "👤 Profiil, Netopalk, Auto & Üür",
-          aiAdvice: "🧠 AI Nõuanne",
-          saveSettings: "💾 Salvesta seaded",
-          scheduleTitle: "📅 Nädala graafik",
-          txTitle: "💸 Tehingud — Tulud, Kulud & Säästud",
-          txAllTitle: "📜 Kõik tehingud",
-          expTitle: "🧾 Kulud & Kviitungid (IndexedDB)",
-          expArchiveTitle: "📊 Kulude ja kviitungite arhiiv",
-          shopTitle: "🛒 Pood — 8 kategooriat × 300 toodet",
-          shopAiBasket: "🧠 AI 4-nädala ostukorv",
-          shopSearch: "🔍 Otsi 2 400 toote seast...",
-          shopCustom: "+ Uus toode...",
-          shopAdd: "Lisa",
-          shopListTitle: "📋 Ostunimekiri",
-          euTitle: "🇪🇺 Miinimumpalgad Euroopas",
-          calcTitle: "🧮 Kalkulaator",
-          fcTitle: "📈 12 Kuu Finantsprognoosid",
-          fcAutoBtn: "🧠 AI Auto-prognoos",
-          goalsTitle: "💎 Isiklikud eesmärgid",
-          pricingTitle: "💳 Paketid & PRO Aktiveerimine",
-          contactTitle: "📩 Kontakt & Privaatsus"
         }
       };
 
@@ -1740,8 +1013,6 @@
         return str;
       }
 
-      // OFFLINE CRYPTOGRAPHIC LICENSE KEY VALIDATOR (v12)
-      // Key format: SNPRO-<TIER>-<SEED>-<CHECKSUM>
       function computeLicenseChecksum(tier, seed) {
         const cleanTier = String(tier || "").toUpperCase();
         const cleanSeed = String(seed || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -1815,7 +1086,6 @@
         return Math.max(0, Math.ceil(7 - elapsedDays));
       }
 
-      // INDEXEDDB FOR RECEIPT PHOTOS & PDFs
       function openReceiptsDb() {
         return new Promise((resolve, reject) => {
           const req = indexedDB.open(IDB_NAME, 1);
@@ -1861,7 +1131,7 @@
 
       function createDefaultState() {
         return {
-          lang: "en",
+          lang: "bg",
           currency: "EUR",
           activeTab: "shifts",
           selectedYear: new Date().getFullYear(),
@@ -1918,12 +1188,6 @@
         const raw = localStorage.getItem(RETAIL_STATE_KEY);
         if (raw) {
           state = Object.assign(createDefaultState(), JSON.parse(raw));
-          if (state.profile) {
-            const legacyNames = ["Потребител", "User", "Uživatel", "Benutzer"];
-            const legacyPlants = ["Завод / Фирма", "Фирма / Завод", "Company / Plant", "Firma / Závod", "Firma / Werk"];
-            if (legacyNames.includes((state.profile.name || "").trim())) state.profile.name = "";
-            if (legacyPlants.includes((state.profile.workplace || "").trim())) state.profile.workplace = "";
-          }
         }
       } catch (e) {}
 
@@ -1977,12 +1241,13 @@
         return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
       }
 
-      function getCurrencyObj() {
-        return EUROPEAN_CURRENCIES.find(c => c.code === state.currency) || EUROPEAN_CURRENCIES[0];
+      function getCurrencyObj(codeOverride) {
+        const code = codeOverride || state.currency;
+        return EUROPEAN_CURRENCIES.find(c => c.code === code) || EUROPEAN_CURRENCIES[0];
       }
 
-      function formatMoney(amountInEur) {
-        const cur = getCurrencyObj();
+      function formatMoney(amountInEur, codeOverride) {
+        const cur = getCurrencyObj(codeOverride);
         const val = (Number(amountInEur) || 0) * cur.rateFromEur;
         if (cur.code === "CZK" || cur.code === "HUF" || cur.code === "RSD") {
           return `${Math.round(val).toLocaleString("bg-BG")} ${cur.symbol}`;
@@ -1995,7 +1260,6 @@
         return (Number(enteredAmount) || 0) / cur.rateFromEur;
       }
 
-      // PWA Install
       window.addEventListener("beforeinstallprompt", e => {
         e.preventDefault();
         deferredInstallPrompt = e;
@@ -2012,9 +1276,8 @@
         window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
       }
 
-      // LICENSE & FEATURE GATING
       function formatProStatusLabel(licInfo) {
-        const lang = state.lang || "en";
+        const lang = state.lang || "bg";
         const isBg = lang === "bg";
         if (licInfo.tier === "LIFE") {
           return isBg
@@ -2115,7 +1378,6 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         const record = await res.json();
 
-        // Check if manually revoked/blocked by seller
         if (record && record.revoked === true) {
           return { ok: false, reason: "revoked" };
         }
@@ -2123,21 +1385,17 @@
         const validDays = parsed.tier === "1M" ? 30 : (parsed.tier === "1Y" ? 365 : Infinity);
         const now = Date.now();
 
-        // Case A: Key already activated earlier
         if (record && record.activatedAt) {
           const elapsedDays = (now - Number(record.activatedAt)) / 86400000;
           if (parsed.tier !== "LIFE" && elapsedDays > validDays) {
             return { ok: false, reason: "expired" };
           }
-          // Block reuse on a different device/browser
           if (record.deviceId && record.deviceId !== deviceId) {
             return { ok: false, reason: "used_other_device" };
           }
-          // Same device re-entering an still-valid key: restore original activatedAt
           return { ok: true, activatedAt: Number(record.activatedAt) };
         }
 
-        // Case B: First-time activation -> bind to this deviceId and lock timestamp in Firebase
         const payload = Object.assign({}, record || {}, {
           key: cleanKey,
           tier: parsed.tier,
@@ -2184,9 +1442,7 @@
             localStorage.setItem(RETAIL_LICENSE_KEY + "_activated_at", String(record.activatedAt));
             updateLicenseUi();
           }
-        } catch (e) {
-          // Offline mode: continue with local cached validation
-        }
+        } catch (e) {}
       }
 
       async function handleActivateLicense(rawKey) {
@@ -2241,7 +1497,6 @@
         });
       }
 
-      // JSON BACKUP & RESTORE
       document.getElementById("btnOpenBackupModal").addEventListener("click", () => document.getElementById("backupModal").classList.add("open"));
       document.getElementById("btnCloseBackupModal").addEventListener("click", () => document.getElementById("backupModal").classList.remove("open"));
       document.getElementById("btnExportJsonBackup").addEventListener("click", () => {
@@ -2285,7 +1540,6 @@
         reader.readAsText(file);
       });
 
-      // SELECTORS & I18N
       function populateSelectors() {
         document.getElementById("langSelect").innerHTML = EUROPEAN_LANGUAGES.map(l =>
           `<option value="${l.code}" ${l.code === state.lang ? "selected" : ""}>${l.flag} ${l.name}</option>`
@@ -2293,6 +1547,12 @@
         document.getElementById("currSelect").innerHTML = EUROPEAN_CURRENCIES.map(c =>
           `<option value="${c.code}" ${c.code === state.currency ? "selected" : ""}>${c.code} (${c.symbol})</option>`
         ).join("");
+        const euCurrSel = document.getElementById("euWageCurrSelect");
+        if (euCurrSel) {
+          euCurrSel.innerHTML = EUROPEAN_CURRENCIES.map(c =>
+            `<option value="${c.code}" ${c.code === (state.euWageCurr || state.currency) ? "selected" : ""}>${c.code} (${c.symbol})</option>`
+          ).join("");
+        }
         let yHtml = "";
         for (let y = 2024; y <= 2035; y++) yHtml += `<option value="${y}">${y} ${tr("yrSuffix")}</option>`;
         document.getElementById("shiftYearSelect").innerHTML = yHtml;
@@ -2300,24 +1560,81 @@
         document.getElementById("shiftMonthSelect").value = String(state.selectedMonth).padStart(2, "0");
       }
 
-      const CAT_I18N_MAP = {"en": {"dairy": "Dairy & Eggs", "produce": "Fruit & Veg", "meat": "Meat & Fish", "bakery": "Bread & Bakery", "drinks": "Drinks & Coffee", "pantry": "Pantry Staples", "home": "Home & Cleaning", "beauty": "Cosmetics & Care"}, "cs": {"dairy": "Mléčné a vejce", "produce": "Ovoce a zelenina", "meat": "Maso a ryby", "bakery": "Pečivo a chléb", "drinks": "Nápoje a káva", "pantry": "Základní potraviny", "home": "Domácnost a úklid", "beauty": "Kosmetika a péče"}, "de": {"dairy": "Milch & Eier", "produce": "Obst & Gemüse", "meat": "Fleisch & Fisch", "bakery": "Brot & Backwaren", "drinks": "Getränke & Kaffee", "pantry": "Grundnahrungsmittel", "home": "Haushalt & Reinigung", "beauty": "Kosmetik & Pflege"}};
-      const PROD_BASE_MAP = {"en": {"Прясно мляко": "Fresh milk", "Кисело мляко": "Yogurt", "Кашкавал": "Yellow cheese", "Бяло сирене": "White cheese", "Извара": "Cottage cheese", "Масло": "Butter", "Яйца": "Eggs", "Сметана": "Cream", "Кефир": "Kefir", "Айрян": "Ayran", "Домати": "Tomatoes", "Краставици": "Cucumbers", "Картофи": "Potatoes", "Моркови": "Carrots", "Лук": "Onions", "Чесън": "Garlic", "Чушки": "Peppers", "Ябълки": "Apples", "Банани": "Bananas", "Портокали": "Oranges", "Лимони": "Lemons", "Ягоди": "Strawberries", "Гъби": "Mushrooms", "Спанак": "Spinach", "Броколи": "Broccoli", "Пилешко филе": "Chicken breast", "Пилешки бутчета": "Chicken drumsticks", "Свински врат": "Pork neck", "Телешка кайма": "Beef mince", "Риба тон": "Tuna", "Сьомга филе": "Salmon fillet", "Шунка": "Ham", "Бекон": "Bacon", "Бял хляб": "White bread", "Пълнозърнест хляб": "Wholegrain bread", "Тост хляб": "Toast bread", "Франзела": "Baguette", "Кроасан": "Croissant", "Кифлички": "Buns", "Минерална вода": "Mineral water", "Мляно кафе": "Ground coffee", "Кафе на зърна": "Coffee beans", "Ориз": "Rice", "Спагети": "Spaghetti", "Макарони": "Pasta", "Брашно": "Flour", "Тоалетна хартия": "Toilet paper", "Прах за пране": "Laundry powder", "Шампоан": "Shampoo", "Душ гел": "Shower gel", "Сапун": "Soap", "Паста за зъби": "Toothpaste"}, "cs": {"Прясно мляко": "Čerstvé mléko", "Кисело мляко": "Jogurt", "Кашкавал": "Tvrdý sýr", "Бяло сирене": "Balkánský sýr", "Извара": "Tvaroh", "Масло": "Máslo", "Яйца": "Vejce", "Сметана": "Smetana", "Кефир": "Kefír", "Айрян": "Ayran", "Домати": "Rajčata", "Краставици": "Okurky", "Картофи": "Brambory", "Моркови": "Mrkev", "Лук": "Cibule", "Чесън": "Česnek", "Чушки": "Papriky", "Ябълки": "Jablka", "Банани": "Banány", "Портокали": "Pomeranče", "Лимони": "Citrony", "Ягоди": "Jahody", "Гъби": "Houby", "Спанак": "Špenát", "Броколи": "Brokolice", "Пилешко филе": "Kuřecí prsa", "Пилешки бутчета": "Kuřecí stehna", "Свински врат": "Vepřová krkovice", "Телешка кайма": "Mleté hovězí", "Риба тон": "Tuňák", "Сьомга филе": "Losos filet", "Шунка": "Šunka", "Бекон": "Slanina", "Бял хляб": "Bílý chléb", "Пълнозърнест хляб": "Celozrnný chléb", "Тост хляб": "Toastový chléb", "Франзела": "Bageta", "Кроасан": "Croissant", "Кифлички": "Rohlíky", "Минерална вода": "Minerální voda", "Мляно кафе": "Mletá káva", "Кафе на зърна": "Zrnková káva", "Ориз": "Rýže", "Спагети": "Špagety", "Макарони": "Těstoviny", "Брашно": "Mouka", "Тоалетна хартия": "Toaletní papír", "Прах за пране": "Prací prášek", "Шампоан": "Šampon", "Душ гел": "Sprchový gel", "Сапун": "Mýdlo", "Паста за зъби": "Zubní pasta"}, "de": {"Прясно мляко": "Frischmilch", "Кисело мляко": "Joghurt", "Кашкавал": "Schnittkäse", "Бяло сирене": "Hirtenkäse", "Извара": "Quark", "Масло": "Butter", "Яйца": "Eier", "Сметана": "Sahne", "Кефир": "Kefir", "Домати": "Tomaten", "Краставици": "Gurken", "Картофи": "Kartoffeln", "Моркови": "Karotten", "Лук": "Zwiebeln", "Чесън": "Knoblauch", "Чушки": "Paprika", "Ябълки": "Äpfel", "Банани": "Bananen", "Портокали": "Orangen", "Лимони": "Zitronen", "Ягоди": "Erdbeeren", "Гъби": "Pilze", "Спанак": "Spinat", "Броколи": "Brokkoli", "Пилешко филе": "Hähnchenbrust", "Пилешки бутчета": "Hähnchenschenkel", "Свински врат": "Schweinenacken", "Телешка кайма": "Rinderhack", "Риба тон": "Thunfisch", "Сьомга филе": "Lachsfilet", "Шунка": "Schinken", "Бекон": "Speck", "Бял хляб": "Weißbrot", "Пълнозърнест хляб": "Vollkornbrot", "Тост хляб": "Toastbrot", "Франзела": "Baguette", "Кроасан": "Croissant", "Кифлички": "Brötchen", "Минерална вода": "Mineralwasser", "Мляно кафе": "Filterkaffee", "Кафе на зърна": "Kaffeebohnen", "Ориз": "Reis", "Спагети": "Spaghetti", "Макарони": "Nudeln", "Брашно": "Mehl", "Тоалетна хартия": "Toilettenpapier", "Прах за пране": "Waschmittel", "Шампоан": "Shampoo", "Душ гел": "Duschgel", "Сапун": "Seife", "Паста за зъби": "Zahnpasta"}};
-      const COUNTRY_I18N_MAP = {"en": {"🇱🇺 Люксембург": "🇱🇺 Luxembourg", "🇮🇪 Ирландия": "🇮🇪 Ireland", "🇳🇱 Нидерландия": "🇳🇱 Netherlands", "🇩🇪 Германия": "🇩🇪 Germany", "🇧🇪 Белгия": "🇧🇪 Belgium", "🇫🇷 Франция": "🇫🇷 France", "🇪🇸 Испания": "🇪🇸 Spain", "🇵🇱 Полша": "🇵🇱 Poland", "🇨🇿 Чехия": "🇨🇿 Czechia", "🇸🇰 Словакия": "🇸🇰 Slovakia", "🇭🇷 Хърватия": "🇭🇷 Croatia", "🇬🇷 Гърция": "🇬🇷 Greece", "🇵🇹 Португалия": "🇵🇹 Portugal", "🇷🇴 Румъния": "🇷🇴 Romania", "🇭🇺 Унгария": "🇭🇺 Hungary", "🇧🇬 България (EUR)": "🇧🇬 Bulgaria (EUR)"}, "cs": {"🇱🇺 Люксембург": "🇱🇺 Lucembursko", "🇮🇪 Ирландия": "🇮🇪 Irsko", "🇳🇱 Нидерландия": "🇳🇱 Nizozemsko", "🇩🇪 Германия": "🇩🇪 Německo", "🇧🇪 Белгия": "🇧🇪 Belgie", "🇫🇷 Франция": "🇫🇷 Francie", "🇪🇸 Испания": "🇪🇸 Španělsko", "🇵🇱 Полша": "🇵🇱 Polsko", "🇨🇿 Чехия": "🇨🇿 Česko", "🇸🇰 Словакия": "🇸🇰 Slovensko", "🇭🇷 Хърватия": "🇭🇷 Chorvatsko", "🇬🇷 Гърция": "🇬🇷 Řecko", "🇵🇹 Португалия": "🇵🇹 Portugalsko", "🇷🇴 Румъния": "🇷🇴 Rumunsko", "🇭🇺 Унгария": "🇭🇺 Maďarsko", "🇧🇬 България (EUR)": "🇧🇬 Bulharsko (EUR)"}, "de": {"🇱🇺 Люксембург": "🇱🇺 Luxemburg", "🇮🇪 Ирландия": "🇮🇪 Irland", "🇳🇱 Нидерландия": "🇳🇱 Niederlande", "🇩🇪 Германия": "🇩🇪 Deutschland", "🇧🇪 Белгия": "🇧🇪 Belgien", "🇫🇷 Франция": "🇫🇷 Frankreich", "🇪🇸 Испания": "🇪🇸 Spanien", "🇵🇱 Полша": "🇵🇱 Polen", "🇨🇿 Чехия": "🇨🇿 Tschechien", "🇸🇰 Словакия": "🇸🇰 Slowakei", "🇭🇷 Хърватия": "🇭🇷 Kroatien", "🇬🇷 Гърция": "🇬🇷 Griechenland", "🇵🇹 Португалия": "🇵🇹 Portugal", "🇷🇴 Румъния": "🇷🇴 Rumänien", "🇭🇺 Унгария": "🇭🇺 Ungarn", "🇧🇬 България (EUR)": "🇧🇬 Bulgarien (EUR)"}};
-      function trCat(id, fallbackName) {
-        const l = state.lang || "bg";
-        if (l === "bg") return fallbackName;
-        return (CAT_I18N_MAP[l] && CAT_I18N_MAP[l][id]) || fallbackName;
-      }
-      function trProd(rawName) {
-        const l = state.lang || "bg";
-        if (l === "bg") return rawName;
-        const m = PROD_BASE_MAP[l] || PROD_BASE_MAP.en;
-        for (const [bgBase, trBase] of Object.entries(m)) {
-          if (rawName === bgBase) return trBase;
-          if (rawName.startsWith(bgBase + " ")) return trBase + rawName.slice(bgBase.length);
+      const COUNTRY_I18N_MAP = {
+        "en": {
+          "🇱🇺 Люксембург": "🇱🇺 Luxembourg",
+          "🇮🇪 Ирландия": "🇮🇪 Ireland",
+          "🇳🇱 Нидерландия": "🇳🇱 Netherlands",
+          "🇩🇪 Германия": "🇩🇪 Germany",
+          "🇧🇪 Белгия": "🇧🇪 Belgium",
+          "🇫🇷 Франция": "🇫🇷 France",
+          "🇸🇮 Словения": "🇸🇮 Slovenia",
+          "🇪🇸 Испания": "🇪🇸 Spain",
+          "🇱🇹 Литва": "🇱🇹 Lithuania",
+          "🇭🇷 Хърватия": "🇭🇷 Croatia",
+          "🇵🇱 Полша": "🇵🇱 Poland",
+          "🇨🇾 Кипър": "🇨🇾 Cyprus",
+          "🇬🇷 Гърция": "🇬🇷 Greece",
+          "🇵🇹 Португалия": "🇵🇹 Portugal",
+          "🇲🇹 Малта": "🇲🇹 Malta",
+          "🇪🇪 Естония": "🇪🇪 Estonia",
+          "🇨🇿 Чехия": "🇨🇿 Czechia",
+          "🇸🇰 Словакия": "🇸🇰 Slovakia",
+          "🇭🇺 Унгария": "🇭🇺 Hungary",
+          "🇷🇴 Румъния": "🇷🇴 Romania",
+          "🇱🇻 Латвия": "🇱🇻 Latvia",
+          "🇧🇬 България (EUR)": "🇧🇬 Bulgaria (EUR)"
+        },
+        "cs": {
+          "🇱🇺 Люксембург": "🇱🇺 Lucembursko",
+          "🇮🇪 Ирландия": "🇮🇪 Irsko",
+          "🇳🇱 Нидерландия": "🇳🇱 Nizozemsko",
+          "🇩🇪 Германия": "🇩🇪 Německo",
+          "🇧🇪 Белгия": "🇧🇪 Belgie",
+          "🇫🇷 Франция": "🇧🇪 Francie",
+          "🇸🇮 Словения": "🇸🇮 Slovinsko",
+          "🇪🇸 Испания": "🇪🇸 Španělsko",
+          "🇱🇹 Литва": "🇱🇹 Litva",
+          "🇭🇷 Хърватия": "🇭🇷 Chorvatsko",
+          "🇵🇱 Полша": "🇵🇱 Polsko",
+          "🇨🇾 Кипър": "🇨🇾 Kypr",
+          "🇬🇷 Гърция": "🇬🇷 Řecko",
+          "🇵🇹 Португалия": "🇵🇹 Portugalsko",
+          "🇲🇹 Малта": "🇲🇹 Malta",
+          "🇪🇪 Естония": "🇪🇪 Estonsko",
+          "🇨🇿 Чехия": "🇨🇿 Česko",
+          "🇸🇰 Словакия": "🇸🇰 Slovensko",
+          "🇭🇺 Унгария": "🇭🇺 Maďarsko",
+          "🇷🇴 Румъния": "🇷🇴 Rumunsko",
+          "🇱🇻 Латвия": "🇱🇻 Lotyšsko",
+          "🇧🇬 България (EUR)": "🇧🇬 Bulharsko (EUR)"
+        },
+        "de": {
+          "🇱🇺 Люксембург": "🇱🇺 Luxemburg",
+          "🇮🇪 Ирландия": "🇮🇪 Irland",
+          "🇳🇱 Нидерландия": "🇳🇱 Niederlande",
+          "🇩🇪 Германия": "🇩🇪 Deutschland",
+          "🇧🇪 Белгия": "🇧🇪 Belgien",
+          "🇫🇷 Франция": "🇫🇷 Frankreich",
+          "🇸🇮 Словения": "🇸🇮 Slowenien",
+          "🇪🇸 Испания": "🇪🇸 Spanien",
+          "🇱🇹 Литва": "🇱🇹 Litauen",
+          "🇭🇷 Хърватия": "🇭🇷 Kroatien",
+          "🇵🇱 Полша": "🇵🇱 Polen",
+          "🇨🇾 Кипър": "🇨🇾 Zypern",
+          "🇬🇷 Гърция": "🇬🇷 Griechenland",
+          "🇵🇹 Португалия": "🇵🇹 Portugal",
+          "🇲🇹 Малта": "🇲🇹 Malta",
+          "🇪🇪 Естония": "🇪🇪 Estland",
+          "🇨🇿 Чехия": "🇨🇿 Tschechien",
+          "🇸🇰 Словакия": "🇸🇰 Slowakei",
+          "🇭🇺 Унгария": "🇭🇺 Ungarn",
+          "🇷🇴 Румъния": "🇷🇴 Rumänien",
+          "🇱🇻 Латвия": "🇱🇻 Lettland",
+          "🇧🇬 България (EUR)": "🇧🇬 Bulgarien (EUR)"
         }
-        return rawName;
-      }
+      };
+
       function trCountry(rawCountry) {
         const l = state.lang || "bg";
         if (l === "bg") return rawCountry;
@@ -2334,7 +1651,6 @@
         document.getElementById("customProdInput").placeholder = tr("shopCustom");
         document.getElementById("aiLearnedCount").parentElement.innerHTML =
           tr("aiReady", { n: `<b id="aiLearnedCount">${(state.aiRules || []).length}</b>` });
-        document.getElementById("btnToggleEuWageCurr").textContent = state.euWageCurr === "EUR" ? `${tr("currPrefix")}: EUR (€)` : `${tr("currPrefix")}: CZK (Kč)`;
         document.getElementById("txNote").placeholder = tr("phTxNote");
         document.getElementById("goalTitle").placeholder = tr("phGoalTitle");
         document.getElementById("licenseKeyInputMain").placeholder = tr("phLicenseKey");
@@ -2342,9 +1658,15 @@
       }
 
       document.getElementById("langSelect").addEventListener("change", e => { state.lang = e.target.value; saveState(); renderAll(); });
-      document.getElementById("currSelect").addEventListener("change", e => { state.currency = e.target.value; saveState(); renderAll(); });
+      document.getElementById("currSelect").addEventListener("change", e => {
+        state.currency = e.target.value;
+        state.euWageCurr = e.target.value;
+        const euSel = document.getElementById("euWageCurrSelect");
+        if (euSel) euSel.value = e.target.value;
+        saveState();
+        renderAll();
+      });
 
-      // TABS
       document.getElementById("navTabs").addEventListener("click", e => {
         const b = e.target.closest(".nav-tab");
         if (!b) return;
@@ -2357,16 +1679,19 @@
         if (tab === "euwages") renderEuWages();
       });
 
-      // PROFILE & SHIFTS
       function renderProfileInputs() {
         const st = getPersonStore();
         const p = st.profile || {};
         const cur = getCurrencyObj();
         const depts = getDepartments();
-        const deptSel = document.getElementById("inpPersonDept");
-        deptSel.innerHTML = depts.length
-          ? depts.map(d => `<option value="${escapeHtml(d)}" ${d === p.dept ? "selected" : ""}>${escapeHtml(d)}</option>`).join("")
-          : `<option value="">—</option>`;
+        const deptList = document.getElementById("deptSuggestionsList");
+        if (deptList) {
+          deptList.innerHTML = depts.map(d => `<option value="${escapeHtml(d)}"></option>`).join("");
+        }
+        const deptInp = document.getElementById("inpPersonDept");
+        if (deptInp) {
+          deptInp.value = p.dept || (depts[0] || "");
+        }
         document.getElementById("inpPersonName").value = p.name || "";
         document.getElementById("inpPersonWorkplace").value = p.workplace || "";
         document.getElementById("inpPersonRate").value = (p.rateEur !== "" && p.rateEur !== null && p.rateEur !== undefined && Number(p.rateEur) > 0) ? (Number(p.rateEur) * cur.rateFromEur).toFixed(2) : "";
@@ -2374,30 +1699,50 @@
         document.getElementById("inpPersonCarBonus").value = (p.carBonusEur !== "" && p.carBonusEur !== null && p.carBonusEur !== undefined && Number(p.carBonusEur) > 0) ? Math.round(Number(p.carBonusEur) * cur.rateFromEur) : "";
       }
 
-      document.getElementById("btnAddDepartment").addEventListener("click", () => {
-        const name = prompt("Въведи име на отдел:");
-        if (!name || !name.trim()) return;
-        const clean = name.trim();
+      function syncDeptInputValue() {
+        const deptInp = document.getElementById("inpPersonDept");
+        if (!deptInp) return "";
+        const clean = deptInp.value.trim();
         const st = getPersonStore();
         if (!Array.isArray(st.departments)) st.departments = [];
-        if (!st.departments.includes(clean)) {
+        if (clean && !st.departments.includes(clean)) {
           st.departments.push(clean);
         }
         st.profile.dept = clean;
         saveState();
-        renderAll();
-        showToast("✅ Отделът е добавен!");
+        return clean;
+      }
+
+      document.getElementById("inpPersonDept").addEventListener("change", () => {
+        syncDeptInputValue();
+        renderWeeklyShifts();
+      });
+
+      document.getElementById("btnAddDepartment").addEventListener("click", () => {
+        const deptInp = document.getElementById("inpPersonDept");
+        deptInp.focus();
+        const clean = syncDeptInputValue();
+        if (!clean) {
+          showToast("✍️ Цъкни и напиши име на отдел");
+          return;
+        }
+        renderProfileInputs();
+        renderWeeklyShifts();
+        showToast("✅ Отделът е запазен!");
       });
 
       document.getElementById("btnDelDepartment").addEventListener("click", () => {
-        const curDept = document.getElementById("inpPersonDept").value;
-        if (!curDept) return;
+        const deptInp = document.getElementById("inpPersonDept");
+        const curDept = deptInp.value.trim();
         const st = getPersonStore();
-        st.departments = getDepartments().filter(d => d !== curDept);
+        if (curDept) {
+          st.departments = getDepartments().filter(d => d !== curDept);
+        }
         st.profile.dept = st.departments[0] || "";
+        deptInp.value = "";
         saveState();
         renderAll();
-        showToast("🗑️ Отделът е премахнат!");
+        showToast("🗑️ Отделът е изчистен!");
       });
 
       document.getElementById("btnSavePerson").addEventListener("click", () => {
@@ -2405,10 +1750,14 @@
         const rawRate = document.getElementById("inpPersonRate").value.trim();
         const rawHours = document.getElementById("inpPersonHours").value.trim();
         const rawBonus = document.getElementById("inpPersonCarBonus").value.trim();
+        const deptVal = document.getElementById("inpPersonDept").value.trim();
+        if (deptVal && !getDepartments().includes(deptVal)) {
+          st.departments = [...getDepartments(), deptVal];
+        }
         st.profile = {
           name: document.getElementById("inpPersonName").value.trim(),
           workplace: document.getElementById("inpPersonWorkplace").value.trim(),
-          dept: document.getElementById("inpPersonDept").value,
+          dept: deptVal,
           rateEur: rawRate ? toBaseEur(rawRate) : "",
           hours: rawHours ? parseFloat(rawHours) : "",
           carBonusEur: rawBonus ? toBaseEur(rawBonus) : ""
@@ -2438,7 +1787,7 @@
         const ex = (st.weekConfigs || {})[k] || {};
         return {
           shift: ex.shift || "1",
-          dept: getDepartments(personKey).includes(ex.dept) ? ex.dept : ((st.profile && st.profile.dept) || ""),
+          dept: ex.dept || ((st.profile && st.profile.dept) || ""),
           advTaken: !!ex.advTaken,
           advAmountEur: ex.advAmountEur !== undefined ? Number(ex.advAmountEur) : 50
         };
@@ -2630,9 +1979,7 @@
               </div>
               <div class="field">
                 <label>${tr("lblWeekDept")}</label>
-                <select data-wk-dept-sel="${wIdx}">
-                  ${getDepartments().length ? getDepartments().map(d => `<option value="${escapeHtml(d)}" ${d === wcfg.dept ? "selected" : ""}>${escapeHtml(d)}</option>`).join("") : `<option value="">—</option>`}
-                </select>
+                <input type="text" list="deptSuggestionsList" data-wk-dept-sel="${wIdx}" value="${escapeHtml(wcfg.dept)}" placeholder="Напиши отдел..." autocomplete="off" />
               </div>
             </div>
             <div class="advance-pill ${wcfg.advTaken ? "taken" : ""}" data-adv-toggle="${wIdx}">
@@ -2684,7 +2031,9 @@
         const dSel = e.target.closest("[data-wk-dept-sel]");
         if (dSel) {
           const wIdx = Number(dSel.dataset.wkDeptSel), k = `${ymStr}|w${wIdx}`, cur = getWeekConfig(ymStr, wIdx);
-          cur.dept = dSel.value; st.weekConfigs[k] = cur;
+          const val = dSel.value.trim();
+          if (val && !getDepartments().includes(val)) st.departments = [...getDepartments(), val];
+          cur.dept = val; st.weekConfigs[k] = cur;
           (window._wks[wIdx] || []).forEach(it => { if (st.shifts[it.dateStr]) st.shifts[it.dateStr].dept = cur.dept; });
           saveState(); renderAll(); return;
         }
@@ -2729,9 +2078,7 @@
           document.getElementById("editDayStatus").value = rec.status || "ok";
           document.getElementById("editDayShift").value = rec.shift || "1";
           document.getElementById("editDayHours").value = rec.hours || Number(st.profile.hours) || 8;
-          document.getElementById("editDayDeptSelect").innerHTML = getDepartments().length ? getDepartments().map(d =>
-            `<option value="${escapeHtml(d)}" ${d === (rec.dept || st.profile.dept) ? "selected" : ""}>${escapeHtml(d)}</option>`
-          ).join("") : `<option value="">—</option>`;
+          document.getElementById("editDayDeptSelect").value = rec.dept || st.profile.dept || "";
           document.getElementById("editDayModal").classList.add("open");
           return;
         }
@@ -2749,11 +2096,15 @@
       document.getElementById("btnSaveDayShift").addEventListener("click", () => {
         const st = getPersonStore();
         const ds = document.getElementById("editDayKey").value;
+        const deptVal = document.getElementById("editDayDeptSelect").value.trim();
+        if (deptVal && !getDepartments().includes(deptVal)) {
+          st.departments = [...getDepartments(), deptVal];
+        }
         st.shifts[ds] = {
           status: document.getElementById("editDayStatus").value,
           shift: document.getElementById("editDayShift").value,
           hours: parseFloat(document.getElementById("editDayHours").value) || 8,
-          dept: document.getElementById("editDayDeptSelect").value
+          dept: deptVal
         };
         saveState(); document.getElementById("editDayModal").classList.remove("open"); renderAll();
       });
@@ -2789,7 +2140,6 @@
         return { ymStr, totalIncome, expenses, savings, netBalance };
       }
 
-      // MOVEMENTS
       document.getElementById("txDate").value = new Date().toISOString().slice(0, 10);
       document.getElementById("btnAddTx").addEventListener("click", () => {
         const type = document.getElementById("txType").value;
@@ -2875,7 +2225,6 @@
         }
       });
 
-      // EXPENSES & INDEXEDDB RECEIPTS
       document.getElementById("expDate").value = new Date().toISOString().slice(0, 10);
       document.getElementById("receiptFileInput").addEventListener("change", e => {
         const file = e.target.files?.[0];
@@ -2965,7 +2314,6 @@
       });
       document.getElementById("btnCloseReceiptViewer").addEventListener("click", () => document.getElementById("receiptViewerModal").classList.remove("open"));
 
-      // MARKET (8 categories x 300 products)
       const MARKET_CATEGORIES = [
         { id: "dairy", name: "Млечни и яйца", icon: "🥛", bases: ["Прясно мляко", "Кисело мляко", "Бяло сирене", "Кашкавал", "Яйца", "Масло", "Извара", "Сметана", "Кефир", "Моцарела", "Пармезан", "Крема сирене", "Айрян", "Топено сирене", "Маскарпоне"], variants: ["1.5%", "3.5%", "3.6%", "Био", "Домашно", "Без лактоза", "10бр", "15бр", "250г", "400г", "500г", "1кг", "Фермерско", "Козе", "Овче", "Пушено", "Зряло", "Свежо", "Леко", "Премиум"] },
         { id: "produce", name: "Плодове и зеленчуци", icon: "🥦", bases: ["Домати", "Краставици", "Картофи", "Ябълки", "Банани", "Портокали", "Лимони", "Моркови", "Лук", "Чесън", "Чушки", "Тиквички", "Броколи", "Спанак", "Ягоди"], variants: ["1кг", "Розови", "Чери", "500г", "Млади", "Червени", "Зелени", "Жълти", "Сладки", "Едри", "Сезонни", "Био 500г", "Био 1кг", "2кг", "Връзка", "Кутия", "Градински", "Сочни", "Хрупкави", "Отбрани"] },
@@ -3010,7 +2358,7 @@
       function renderShopping() {
         document.getElementById("shopCategoryButtons").innerHTML = GENERATED_CATALOG.map((c, i) =>
           `<button type="button" class="cat-btn ${state.activeCategoryIdx === i ? "active" : ""}" data-cat="${i}">
-            <span>${c.icon} ${escapeHtml(trCat(c.id, c.name))}</span>
+            <span>${c.icon} ${escapeHtml(c.name)}</span>
             <span>${c.items.length}</span>
           </button>`
         ).join("");
@@ -3025,12 +2373,12 @@
         if (q) {
           GENERATED_CATALOG.forEach(c => c.items.forEach(it => { if (it.name.toLowerCase().includes(q)) list.push(it); }));
         }
-        document.getElementById("catCountInfo").textContent = `📦 ${trCat(activeCat.id, activeCat.name)}: ${list.length} ${tr("productsWord")}`;
+        document.getElementById("catCountInfo").textContent = `📦 ${activeCat.name}: ${list.length} ${tr("productsWord")}`;
 
         document.getElementById("shopProductCatalog").innerHTML = list.slice(0, 300).map(it => `
           <div class="prod-card">
             <div style="font-size:22px;">${it.icon}</div>
-            <div style="font-size:11.5px;font-weight:800;">${escapeHtml(trProd(it.name))}</div>
+            <div style="font-size:11.5px;font-weight:800;">${escapeHtml(it.name)}</div>
             <div style="font-size:11px;color:var(--primary);font-weight:800;">~${formatMoney(it.priceEur)}</div>
             <button type="button" class="btn btn-primary btn-sm" data-add-basket="${escapeHtml(it.name)}" data-icon="${it.icon}" data-price="${it.priceEur}">${tr("addToListBtn")}</button>
           </div>
@@ -3040,7 +2388,7 @@
           <div class="list-row" style="${it.bought ? "opacity:0.6;background:#ecfdf5;" : ""}">
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:800;font-size:12.5px;">
               <input type="checkbox" data-toggle-bought="${idx}" ${it.bought ? "checked" : ""} />
-              <span style="${it.bought ? "text-decoration:line-through;" : ""}">${it.icon || "🛒"} ${escapeHtml(trProd(it.name))} (~${formatMoney(it.estPriceEur)})</span>
+              <span style="${it.bought ? "text-decoration:line-through;" : ""}">${it.icon || "🛒"} ${escapeHtml(it.name)} (~${formatMoney(it.estPriceEur)})</span>
             </label>
             <button type="button" class="btn btn-sm btn-danger" data-del-shop="${idx}">✕</button>
           </div>
@@ -3077,35 +2425,40 @@
         if (del) { state.shopList.splice(Number(del.dataset.delShop), 1); saveState(); renderShopping(); }
       });
 
-      // EU WAGES
       document.getElementById("euWageYearSelect").addEventListener("change", renderEuWages);
-      document.getElementById("btnToggleEuWageCurr").addEventListener("click", () => {
-        state.euWageCurr = state.euWageCurr === "EUR" ? "CZK" : "EUR";
-        document.getElementById("btnToggleEuWageCurr").textContent = state.euWageCurr === "EUR" ? `${tr("currPrefix")}: EUR (€)` : `${tr("currPrefix")}: CZK (Kč)`;
-        renderEuWages();
-      });
+      const euCurrSelect = document.getElementById("euWageCurrSelect");
+      if (euCurrSelect) {
+        euCurrSelect.addEventListener("change", e => {
+          state.euWageCurr = e.target.value;
+          saveState();
+          renderEuWages();
+        });
+      }
 
       function renderEuWages() {
-        const yr = document.getElementById("euWageYearSelect").value || "2026";
-        const rows = EU_MIN_WAGES[yr] || EU_MIN_WAGES["2026"];
-        const isCzk = state.euWageCurr === "CZK";
-        const mult = isCzk ? 25.20 : 1;
-        const sym = isCzk ? "Kč" : "€";
+        const yr = document.getElementById("euWageYearSelect").value || "2027";
+        const rows = EU_MIN_WAGES[yr] || EU_MIN_WAGES["2027"];
+        const curCode = state.euWageCurr || state.currency || "EUR";
+        const cur = getCurrencyObj(curCode);
+        const mult = cur.rateFromEur;
+        const sym = cur.symbol;
 
         document.getElementById("euWagesTableBody").innerHTML = rows.map(r => {
-          const g = Math.round(r.grossEur * mult);
-          const n = Math.round(r.netEur * mult);
-          const hr = ((r.netEur * mult) / 168).toFixed(2);
+          const gVal = r.grossEur * mult;
+          const nVal = r.netEur * mult;
+          const hrVal = nVal / 168;
+          const g = (cur.code === "CZK" || cur.code === "HUF" || cur.code === "RSD") ? Math.round(gVal).toLocaleString("bg-BG") : gVal.toFixed(0);
+          const n = (cur.code === "CZK" || cur.code === "HUF" || cur.code === "RSD") ? Math.round(nVal).toLocaleString("bg-BG") : nVal.toFixed(0);
+          const hr = hrVal.toFixed(2);
           return `<tr>
             <td>${escapeHtml(trCountry(r.country))}</td>
-            <td><b>${g.toLocaleString("bg-BG")} ${sym}</b></td>
-            <td style="color:var(--green);font-weight:900;">${n.toLocaleString("bg-BG")} ${sym}</td>
+            <td><b>${g} ${sym}</b></td>
+            <td style="color:var(--green);font-weight:900;">${n} ${sym}</td>
             <td style="color:var(--primary);">${hr} ${sym}/${tr("hrShort")}</td>
           </tr>`;
         }).join("");
       }
 
-      // CALCULATOR
       (function wireSingleCalculator() {
         let expr = "";
         const disp = document.getElementById("handheldCalcDisplay");
@@ -3127,7 +2480,6 @@
         });
       })();
 
-      // FORECASTS
       document.getElementById("fcStartDate").addEventListener("change", e => { state.fcStartDate = e.target.value; saveState(); renderForecast(); });
       document.getElementById("fcRolloverMode").addEventListener("change", e => { state.fcRolloverMode = e.target.value; saveState(); renderForecast(); });
       document.getElementById("fcPrevMonthCarry").addEventListener("change", e => { state.fcManualCarryEur = toBaseEur(e.target.value); saveState(); renderForecast(); });
@@ -3199,7 +2551,6 @@
         });
       }
 
-      // GOALS
       function renderGoals() {
         const list = state.goals || [];
         document.getElementById("goalsListContainer").innerHTML = list.length ? list.map(g => {
@@ -3235,7 +2586,6 @@
         if (b) { state.goals = state.goals.filter(g => g.id !== b.dataset.delGoal); saveState(); renderGoals(); }
       });
 
-      // AI ASSISTANT & CONTINUOUS VOICE
       document.getElementById("btnOpenAiTrainer").addEventListener("click", () => {
         if (!isProUnlocked()) {
           showToast("🔒 Обучението на ИИ е достъпно само в PRO версията!");
@@ -3361,7 +2711,6 @@
         document.getElementById("aiLearnedCount").textContent = (state.aiRules || []).length;
       }
 
-      // FAMILY / 2-ACCOUNT REAL-TIME FIREBASE SYNC
       let _familyPushTimer = null;
       function scheduleFamilyPush() {
         if (!state.familyRoomCode) return;

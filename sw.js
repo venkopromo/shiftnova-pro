@@ -1,13 +1,11 @@
-const CACHE_NAME = 'shiftnova-ai-retail-eu-v23';
+const CACHE_NAME = 'shiftnova-ai-retail-eu-v24';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.svg',
   './icon-512.svg',
-  './icon.svg',
-  './launchericon-192x192.png',
-  './launchericon-512x512.png'
+  './icon.svg'
 ];
 
 self.addEventListener('install', e => {
