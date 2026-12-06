@@ -482,27 +482,37 @@
     <div id="tab-pricing" class="tab-pane hidden">
       <div class="card">
         <div class="card-title"><span data-i18n="pricingTitle">💳 Планове и Активиране на PRO Лиценз</span></div>
-        <div id="pricingPlansGrid" class="grid-3" style="margin-bottom:14px;">
-          <div id="planCardTrial" style="background:#f8fafc;border:1.5px solid var(--border);border-radius:16px;padding:14px;">
-            <div style="font-weight:900;color:var(--muted);">7-DAY FREE TRIAL</div>
-            <div style="font-size:24px;font-weight:900;margin:6px 0;">0.00 €</div>
-            <div style="font-size:12px;color:var(--muted);line-height:1.6;"><span data-i18n="plTrial1">✓ 7 дни тест без регистрация</span><br><span data-i18n="plTrial2">✓ Смени, заплата, движения, калкулатор</span><br><span data-i18n="plTrial3">✕ Без бележки, прогнози, пазар, цели и архив</span></div>
-          </div>
-          <div id="planCardLifetime" style="background:#eff6ff;border:2px solid var(--primary);border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div id="pricingPlansGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;margin-bottom:14px;">
+          <div id="planCardTrial" style="background:#f8fafc;border:1.5px solid var(--border);border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
-              <div style="font-weight:900;color:var(--primary);">PRO LIFETIME LICENSE</div>
-              <div style="font-size:24px;font-weight:900;margin:6px 0;">19.90 € <span data-i18n="oneTimeBadge" style="font-size:12px;">еднокр.</span></div>
-              <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:10px;"><span data-i18n="plLife1">✓ Доживотен офлайн лицензен ключ</span><br><span data-i18n="plLife2">✓ Неограничени касови бележки (IndexedDB)</span><br><span data-i18n="plLife3">✓ 12-месечни ИИ прогнози + Архив</span></div>
+              <div style="font-weight:900;color:var(--muted);">7-DAY FREE TRIAL</div>
+              <div style="font-size:24px;font-weight:900;margin:6px 0;">0.00 €</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.6;"><span data-i18n="plTrial1">✓ 7 дни тест без регистрация</span><br><span data-i18n="plTrial2">✓ Смени, заплата, движения, калкулатор</span><br><span data-i18n="plTrial3">✕ Без бележки, прогнози, пазар, цели и архив</span></div>
             </div>
-            <a class="btn btn-primary btn-sm" href="https://revolut.me/venelin4dm" target="_blank" rel="noopener" style="width:100%;text-align:center;">🔹 Revolut • 19.90 €</a>
           </div>
-          <div id="planCardSupporter" style="background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div id="planCard1M" style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
-              <div style="font-weight:900;color:#6d28d9;">PRO SUPPORTER</div>
-              <div style="font-size:24px;font-weight:900;margin:6px 0;">29.90 € <span data-i18n="oneTimeBadge" style="font-size:12px;">еднокр.</span></div>
-              <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:10px;"><span data-i18n="plSupp1">✓ Всичко от PRO Lifetime</span><br><span data-i18n="plSupp2">✓ Приоритетни обновления</span><br><span data-i18n="plSupp3">✓ Директна поддръжка по имейл</span></div>
+              <div style="font-weight:900;color:#15803d;">PRO 1 MONTH (30 DAYS)</div>
+              <div style="font-size:24px;font-weight:900;margin:6px 0;">2.99 € <span data-i18n="perMonthBadge" style="font-size:12px;">/ 30 дни</span></div>
+              <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:10px;"><span data-i18n="pl1m1">✓ Пълен PRO достъп за 30 дни</span><br><span data-i18n="pl1m2">✓ Бележки, прогнози, пазар, МРЗ и цели</span><br><span data-i18n="pl1m3">✓ JSON архив и ИИ обучение</span></div>
             </div>
-            <a class="btn btn-cyber btn-sm" href="https://revolut.me/venelin4dm" target="_blank" rel="noopener" style="width:100%;text-align:center;">🔹 Revolut • 29.90 €</a>
+            <a class="btn btn-sm" href="https://revolut.me/venelin4dm" target="_blank" rel="noopener" style="width:100%;text-align:center;background:#16a34a;color:#fff;">🔹 Revolut • 2.99 €</a>
+          </div>
+          <div id="planCard1Y" style="background:#eff6ff;border:2px solid var(--primary);border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="font-weight:900;color:var(--primary);">PRO 1 YEAR (365 DAYS)</div>
+              <div style="font-size:24px;font-weight:900;margin:6px 0;">14.99 € <span data-i18n="perYearBadge" style="font-size:12px;">/ год.</span></div>
+              <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:10px;"><span data-i18n="pl1y1">✓ Всички PRO функции за 365 дни</span><br><span data-i18n="pl1y2">✓ Неограничени бележки и ИИ прогнози</span><br><span data-i18n="pl1y3">✓ Приоритетни обновления</span></div>
+            </div>
+            <a class="btn btn-primary btn-sm" href="https://revolut.me/venelin4dm" target="_blank" rel="noopener" style="width:100%;text-align:center;">🔹 Revolut • 14.99 €</a>
+          </div>
+          <div id="planCardLifetime" style="background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="font-weight:900;color:#6d28d9;">PRO LIFETIME LICENSE</div>
+              <div style="font-size:24px;font-weight:900;margin:6px 0;">50.00 € <span data-i18n="oneTimeBadge" style="font-size:12px;">еднокр.</span></div>
+              <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:10px;"><span data-i18n="plLife1">✓ Безсрочен доживотен PRO ключ</span><br><span data-i18n="plLife2">✓ Всички модули + бъдещи екстри завинаги</span><br><span data-i18n="plLife3">✓ Директна поддръжка по имейл</span></div>
+            </div>
+            <a class="btn btn-cyber btn-sm" href="https://revolut.me/venelin4dm" target="_blank" rel="noopener" style="width:100%;text-align:center;">🔹 Revolut • 50.00 €</a>
           </div>
         </div>
 
@@ -641,6 +651,17 @@
       const RETAIL_STATE_KEY = "shiftnova_retail_eu_v1_state";
       const RETAIL_TRIAL_START_KEY = "shiftnova_retail_eu_v1_trial_start";
       const RETAIL_LICENSE_KEY = "shiftnova_retail_eu_v1_license";
+      const RETAIL_DEVICE_ID_KEY = "shiftnova_retail_eu_v1_device_id";
+      const FIREBASE_LICENSES_URL = "https://shiftnova-licenses-default-rtdb.europe-west1.firebasedatabase.app";
+
+      function getOrCreateDeviceId() {
+        let id = localStorage.getItem(RETAIL_DEVICE_ID_KEY);
+        if (!id) {
+          id = "DEV-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+          localStorage.setItem(RETAIL_DEVICE_ID_KEY, id);
+        }
+        return id;
+      }
       const IDB_NAME = "ShiftNovaRetailReceiptsDB";
       const IDB_STORE = "receipts";
 
@@ -748,7 +769,7 @@
       };
 
       const FULL_I18N = {
-        bg: {haveKeyTitle: "🔑 Вече имаш лицензен ключ? Въведи го тук:", phLicenseKey: "Напр. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Активирай PRO", orderKeyTitle: "Поръчай лицензен ключ:", btnOrderEmail: "✉️ Поръчка по Email", licModalTitle: "🔑 Активиране на PRO Лиценз", licModalDesc: "Въведи твоя офлайн лицензен ключ, за да отключиш касовите бележки (снимка/PDF), 12-месечните прогнози и неограничения достъп.", licModalLbl: "Лицензен ключ", licModalBtn: "✅ Отключи PRO версията", checkoutLink: "💳 Страница за плащане", lblTxType: "Тип", optIncome: "💰 Приход (+)", optExpense: "💸 Разход (-)", optSaving: "💎 Спестяване", lblTxRepeat: "Повторение", optOnce: "Еднократно", optMonthly: "🔁 Всеки месец", lblTxAmount: "Сума", lblTxNote: "Описание", lblTxDate: "Дата", phTxNote: "Заплата / Наем / Ток / Храна", phGoalTitle: "Автомобил / Резерв", btnAddTx: "+ Запиши движение", kpiInc: "💰 Приходи", kpiExp: "💸 Разходи", kpiNetBal: "🏦 Чист баланс", noMovements: "Няма записани движения.", totalPrefix: "Общо", noExpenses: "Няма записани разходи.", receiptsLockMsg: "🔒 В безплатния тестов период качването и прегледът на снимки/PDF бележки са заключени. Активирай PRO ключ!", productsWord: "продукта", addToListBtn: "+ В списъка", shopListEmpty: "Списъкът за пазаруване е празен.", currPrefix: "Валута", hrShort: "ч", thCountry: "Държава", thGross: "Бруто / мес.", thNetMo: "Нето / мес. (оц.)", thNetHr: "Нето / час (оц.)", forecastLockMsg: "🔒 В безплатния тестов период 12-месечните прогнози са заключени. Активирай PRO ключ от таб „Покупка PRO“.", lblGoalTitle: "Име на целта", lblGoalTarget: "Целева сума", lblGoalSaved: "Събрани до момента", btnAddGoal: "+ Добави цел", noGoals: "Няма добавени цели.", oneTimeBadge: "еднокр.", plTrial1: "✓ 7 дни тест без регистрация", plTrial2: "✓ Смени, заплата, движения, калкулатор", plTrial3: "✕ Без бележки, прогнози, пазар, цели и архив", shopLockMsg: "🔒 В 7-дневния тестов период модул „Пазар“ е заключен. Активирай PRO ключ от таб „Покупка PRO“.", euLockMsg: "🔒 В 7-дневния тестов период справката за МРЗ в Европа е заключена. Активирай PRO ключ!", goalsLockMsg: "🔒 В 7-дневния тестов период модул „Цели“ е заключен. Активирай PRO ключ!", backupLockMsg: "🔒 В 7-дневния тестов период JSON архивът е заключен. Активирай PRO ключ!", plLife1: "✓ Доживотен офлайн лицензен ключ", plLife2: "✓ Неограничени касови бележки (IndexedDB)", plLife3: "✓ 12-месечни ИИ прогнози + Архив", plSupp1: "✓ Всичко от PRO Lifetime", plSupp2: "✓ Приоритетни обновления", plSupp3: "✓ Директна поддръжка по имейл", countryCz: "📍 Чехия", supportLabel: "✉️ Поддръжка и лицензи:", gdprTitle: "GDPR и Защита на данните:", gdprBody: "Тази версия на ShiftNova AI работи изцяло офлайн на вашето устройство. Никакви лични данни, заплати или касови бележки не се изпращат към външни сървъри.", lblYear: "📆 Година", lblMonth: "🗓️ Месец", carBonusShort: "Бонус транспорт", rentShort: "Квартира / Наем", lblCarBonus: "🚗 Бонус транспорт / мес.", lblRate: "Нето ставка / час", lblHours: "Часове / смяна", lblWorkplace: "Фирма / Завод", lblDept: "Отдел по подразбиране", lblName: "Име", m01: "01 • Януари", m02: "02 • Февруари", m03: "03 • Март", m04: "04 • Април", m05: "05 • Май", m06: "06 • Юни", m07: "07 • Юли", m08: "08 • Август", m09: "09 • Септември", m10: "10 • Октомври", m11: "11 • Ноември", m12: "12 • Декември", yrSuffix: "г.", kpiWorked: "✅ Отработени", daysShort: "дни", hrsShort: "ч", kpiAdvances: "💵 Петъчни аванси", kpiNetSalary: "💰 Чиста заплата", weekLabel: "Седмица", autoFill: "⚡ Автоматично попълване", clearBtn: "Изчисти", lblWeekShift: "🔄 Смяна за седмицата", lblWeekDept: "🏭 Отдел за седмицата", shift1: "1-ва Първа ☀️", shift2: "2-ра Втора 🌆", shift3: "3-та Нощна 🌙", fridayAdvance: "Петъчен аванс", stOk: "ОК", stOff: "Неработен", stFree: "Свободен", 
+        bg: {haveKeyTitle: "🔑 Вече имаш лицензен ключ? Въведи го тук:", phLicenseKey: "Напр. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Активирай PRO", orderKeyTitle: "Поръчай лицензен ключ:", btnOrderEmail: "✉️ Поръчка по Email", licModalTitle: "🔑 Активиране на PRO Лиценз", licModalDesc: "Въведи твоя офлайн лицензен ключ, за да отключиш касовите бележки (снимка/PDF), 12-месечните прогнози и неограничения достъп.", licModalLbl: "Лицензен ключ", licModalBtn: "✅ Отключи PRO версията", checkoutLink: "💳 Страница за плащане", lblTxType: "Тип", optIncome: "💰 Приход (+)", optExpense: "💸 Разход (-)", optSaving: "💎 Спестяване", lblTxRepeat: "Повторение", optOnce: "Еднократно", optMonthly: "🔁 Всеки месец", lblTxAmount: "Сума", lblTxNote: "Описание", lblTxDate: "Дата", phTxNote: "Заплата / Наем / Ток / Храна", phGoalTitle: "Автомобил / Резерв", btnAddTx: "+ Запиши движение", kpiInc: "💰 Приходи", kpiExp: "💸 Разходи", kpiNetBal: "🏦 Чист баланс", noMovements: "Няма записани движения.", totalPrefix: "Общо", noExpenses: "Няма записани разходи.", receiptsLockMsg: "🔒 В безплатния тестов период качването и прегледът на снимки/PDF бележки са заключени. Активирай PRO ключ!", productsWord: "продукта", addToListBtn: "+ В списъка", shopListEmpty: "Списъкът за пазаруване е празен.", currPrefix: "Валута", hrShort: "ч", thCountry: "Държава", thGross: "Бруто / мес.", thNetMo: "Нето / мес. (оц.)", thNetHr: "Нето / час (оц.)", forecastLockMsg: "🔒 В безплатния тестов период 12-месечните прогнози са заключени. Активирай PRO ключ от таб „Покупка PRO“.", lblGoalTitle: "Име на целта", lblGoalTarget: "Целева сума", lblGoalSaved: "Събрани до момента", btnAddGoal: "+ Добави цел", noGoals: "Няма добавени цели.", oneTimeBadge: "еднокр.", plTrial1: "✓ 7 дни тест без регистрация", plTrial2: "✓ Смени, заплата, движения, калкулатор", plTrial3: "✕ Без бележки, прогнози, пазар, цели и архив", shopLockMsg: "🔒 В 7-дневния тестов период модул „Пазар“ е заключен. Активирай PRO ключ от таб „Покупка PRO“.", euLockMsg: "🔒 В 7-дневния тестов период справката за МРЗ в Европа е заключена. Активирай PRO ключ!", goalsLockMsg: "🔒 В 7-дневния тестов период модул „Цели“ е заключен. Активирай PRO ключ!", backupLockMsg: "🔒 В 7-дневния тестов период JSON архивът е заключен. Активирай PRO ключ!", perMonthBadge: "/ 30 дни", perYearBadge: "/ год.", pl1m1: "✓ Пълен PRO достъп за 30 дни", pl1m2: "✓ Бележки, прогнози, пазар, МРЗ и цели", pl1m3: "✓ JSON архив и ИИ обучение", pl1y1: "✓ Всички PRO функции за 365 дни", pl1y2: "✓ Неограничени бележки и ИИ прогнози", pl1y3: "✓ Приоритетни обновления", plLife1: "✓ Безсрочен доживотен PRO ключ", plLife2: "✓ Всички модули + бъдещи екстри завинаги", plLife3: "✓ Директна поддръжка по имейл", plSupp1: "✓ Всичко от PRO Lifetime", plSupp2: "✓ Приоритетни обновления", plSupp3: "✓ Директна поддръжка по имейл", countryCz: "📍 Чехия", supportLabel: "✉️ Поддръжка и лицензи:", gdprTitle: "GDPR и Защита на данните:", gdprBody: "Тази версия на ShiftNova AI работи изцяло офлайн на вашето устройство. Никакви лични данни, заплати или касови бележки не се изпращат към външни сървъри.", lblYear: "📆 Година", lblMonth: "🗓️ Месец", carBonusShort: "Бонус транспорт", rentShort: "Квартира / Наем", lblCarBonus: "🚗 Бонус транспорт / мес.", lblRate: "Нето ставка / час", lblHours: "Часове / смяна", lblWorkplace: "Фирма / Завод", lblDept: "Отдел по подразбиране", lblName: "Име", m01: "01 • Януари", m02: "02 • Февруари", m03: "03 • Март", m04: "04 • Април", m05: "05 • Май", m06: "06 • Юни", m07: "07 • Юли", m08: "08 • Август", m09: "09 • Септември", m10: "10 • Октомври", m11: "11 • Ноември", m12: "12 • Декември", yrSuffix: "г.", kpiWorked: "✅ Отработени", daysShort: "дни", hrsShort: "ч", kpiAdvances: "💵 Петъчни аванси", kpiNetSalary: "💰 Чиста заплата", weekLabel: "Седмица", autoFill: "⚡ Автоматично попълване", clearBtn: "Изчисти", lblWeekShift: "🔄 Смяна за седмицата", lblWeekDept: "🏭 Отдел за седмицата", shift1: "1-ва Първа ☀️", shift2: "2-ра Втора 🌆", shift3: "3-та Нощна 🌙", fridayAdvance: "Петъчен аванс", stOk: "ОК", stOff: "Неработен", stFree: "Свободен", 
           tabShifts: "Смени", tabMoney: "Движения", tabExpenses: "Разходи", tabShop: "Пазар", tabEuWages: "МРЗ Европа",
           tabCalc: "Калкулатор", tabForecast: "Прогнози", tabGoals: "Цели", tabPricing: "Покупка PRO", tabContact: "Контакти",
           offlineBadge: "🔒 100% Локално на устройството (без сървър)",
@@ -784,7 +805,7 @@
           pricingTitle: "💳 Планове и Активиране на PRO Лиценз",
           contactTitle: "📩 Контакти & Поверителност"
         },
-        cs: {haveKeyTitle: "🔑 Už máš licenční klíč? Zadej ho zde:", phLicenseKey: "Např. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Aktivovat PRO", orderKeyTitle: "Objednat licenční klíč:", btnOrderEmail: "✉️ Objednat e-mailem", licModalTitle: "🔑 Aktivace PRO licence", licModalDesc: "Zadej svůj offline licenční klíč pro odemknutí účtenek (foto/PDF), 12měsíčních prognóz a neomezeného přístupu.", licModalLbl: "Licenční klíč", licModalBtn: "✅ Odemknout PRO verzi", checkoutLink: "💳 Platební stránka", lblTxType: "Typ", optIncome: "💰 Příjem (+)", optExpense: "💸 Výdaj (-)", optSaving: "💎 Úspory", lblTxRepeat: "Opakování", optOnce: "Jednorázově", optMonthly: "🔁 Každý měsíc", lblTxAmount: "Částka", lblTxNote: "Popis", lblTxDate: "Datum", phTxNote: "Mzda / Nájem / Elektřina / Jídlo", phGoalTitle: "Auto / Rezerva", btnAddTx: "+ Uložit položku", kpiInc: "💰 Příjmy", kpiExp: "💸 Výdaje", kpiNetBal: "🏦 Čistý zůstatek", noMovements: "Žádné uložené pohyby.", totalPrefix: "Celkem", noExpenses: "Žádné uložené výdaje.", receiptsLockMsg: "🔒 Ve zkušební verzi je nahrávání a náhled účtenek uzamčen. Aktivujte PRO klíč!", productsWord: "produktů", addToListBtn: "+ Do seznamu", shopListEmpty: "Nákupní seznam je prázdný.", currPrefix: "Měna", hrShort: "hod", thCountry: "Země", thGross: "Hrubá / měs.", thNetMo: "Čistá / měs. (odhad)", thNetHr: "Čistá / hod. (odhad)", forecastLockMsg: "🔒 Ve zkušební verzi jsou 12měsíční prognózy uzamčeny. Aktivujte PRO klíč v záložce „Koupit PRO“.", lblGoalTitle: "Název cíle", lblGoalTarget: "Cílová částka", lblGoalSaved: "Naspořeno", btnAddGoal: "+ Přidat cíl", noGoals: "Žádné přidané cíle.", oneTimeBadge: "jednorázově", plTrial1: "✓ 7 dní testu bez registrace", plTrial2: "✓ Směny, mzda, pohyby, kalkulačka", plTrial3: "✕ Bez účtenek, prognóz, nákupu, cílů a zálohy", shopLockMsg: "🔒 Ve zkušební verzi je modul Nákup uzamčen. Aktivujte PRO klíč!", euLockMsg: "🔒 Ve zkušební verzi jsou Minimální mzdy v EU uzamčeny. Aktivujte PRO klíč!", goalsLockMsg: "🔒 Ve zkušební verzi jsou Finanční cíle uzamčeny. Aktivujte PRO klíč!", backupLockMsg: "🔒 Ve zkušební verzi je Záloha (.json) uzamčena. Aktivujte PRO klíč!", plLife1: "✓ Doživotní offline licenční klíč", plLife2: "✓ Neomezené účtenky (IndexedDB)", plLife3: "✓ 12měsíční AI prognózy + Archiv", plSupp1: "✓ Vše z PRO Lifetime", plSupp2: "✓ Prioritní aktualizace", plSupp3: "✓ Přímá e-mailová podpora", countryCz: "📍 Česko", supportLabel: "✉️ Podpora a licence:", gdprTitle: "GDPR a ochrana dat:", gdprBody: "Tato verze ShiftNova AI běží 100% offline ve vašem zařízení. Žádná osobní data, mzdy ani účtenky se neposílají na externí servery.", lblYear: "📆 Rok", lblMonth: "🗓️ Měsíc", carBonusShort: "Dopravní bonus", rentShort: "Ubytování / Nájem", lblCarBonus: "🚗 Dopravní bonus / měs.", lblRate: "Čistá sazba / hod", lblHours: "Hodiny / směna", lblWorkplace: "Firma / Závod", lblDept: "Výchozí oddělení", lblName: "Jméno", m01: "01 • Leden", m02: "02 • Únor", m03: "03 • Březen", m04: "04 • Duben", m05: "05 • Květen", m06: "06 • Červen", m07: "07 • Červenec", m08: "08 • Srpen", m09: "09 • Září", m10: "10 • Říjen", m11: "11 • Listopad", m12: "12 • Prosinec", yrSuffix: "", kpiWorked: "✅ Odpracováno", daysShort: "dní", hrsShort: "h", kpiAdvances: "💵 Páteční zálohy", kpiNetSalary: "💰 Čistá mzda", weekLabel: "Týden", autoFill: "⚡ Automaticky vyplnit", clearBtn: "Vymazat", lblWeekShift: "🔄 Směna pro týden", lblWeekDept: "🏭 Oddělení pro týden", shift1: "1. Ranní ☀️", shift2: "2. Odpolední 🌆", shift3: "3. Noční 🌙", fridayAdvance: "Páteční záloha", stOk: "OK", stOff: "Volno", stFree: "Nepracovní", 
+        cs: {haveKeyTitle: "🔑 Už máš licenční klíč? Zadej ho zde:", phLicenseKey: "Např. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Aktivovat PRO", orderKeyTitle: "Objednat licenční klíč:", btnOrderEmail: "✉️ Objednat e-mailem", licModalTitle: "🔑 Aktivace PRO licence", licModalDesc: "Zadej svůj offline licenční klíč pro odemknutí účtenek (foto/PDF), 12měsíčních prognóz a neomezeného přístupu.", licModalLbl: "Licenční klíč", licModalBtn: "✅ Odemknout PRO verzi", checkoutLink: "💳 Platební stránka", lblTxType: "Typ", optIncome: "💰 Příjem (+)", optExpense: "💸 Výdaj (-)", optSaving: "💎 Úspory", lblTxRepeat: "Opakování", optOnce: "Jednorázově", optMonthly: "🔁 Každý měsíc", lblTxAmount: "Částka", lblTxNote: "Popis", lblTxDate: "Datum", phTxNote: "Mzda / Nájem / Elektřina / Jídlo", phGoalTitle: "Auto / Rezerva", btnAddTx: "+ Uložit položku", kpiInc: "💰 Příjmy", kpiExp: "💸 Výdaje", kpiNetBal: "🏦 Čistý zůstatek", noMovements: "Žádné uložené pohyby.", totalPrefix: "Celkem", noExpenses: "Žádné uložené výdaje.", receiptsLockMsg: "🔒 Ve zkušební verzi je nahrávání a náhled účtenek uzamčen. Aktivujte PRO klíč!", productsWord: "produktů", addToListBtn: "+ Do seznamu", shopListEmpty: "Nákupní seznam je prázdný.", currPrefix: "Měna", hrShort: "hod", thCountry: "Země", thGross: "Hrubá / měs.", thNetMo: "Čistá / měs. (odhad)", thNetHr: "Čistá / hod. (odhad)", forecastLockMsg: "🔒 Ve zkušební verzi jsou 12měsíční prognózy uzamčeny. Aktivujte PRO klíč v záložce „Koupit PRO“.", lblGoalTitle: "Název cíle", lblGoalTarget: "Cílová částka", lblGoalSaved: "Naspořeno", btnAddGoal: "+ Přidat cíl", noGoals: "Žádné přidané cíle.", oneTimeBadge: "jednorázově", plTrial1: "✓ 7 dní testu bez registrace", plTrial2: "✓ Směny, mzda, pohyby, kalkulačka", plTrial3: "✕ Bez účtenek, prognóz, nákupu, cílů a zálohy", shopLockMsg: "🔒 Ve zkušební verzi je modul Nákup uzamčen. Aktivujte PRO klíč!", euLockMsg: "🔒 Ve zkušební verzi jsou Minimální mzdy v EU uzamčeny. Aktivujte PRO klíč!", goalsLockMsg: "🔒 Ve zkušební verzi jsou Finanční cíle uzamčeny. Aktivujte PRO klíč!", backupLockMsg: "🔒 Ve zkušební verzi je Záloha (.json) uzamčena. Aktivujte PRO klíč!", perMonthBadge: "/ 30 dní", perYearBadge: "/ rok", pl1m1: "✓ Plný PRO přístup na 30 dní", pl1m2: "✓ Účtenky, prognózy, nákup, mzdy a cíle", pl1m3: "✓ JSON záloha a učení AI", pl1y1: "✓ Všechny PRO funkce na 365 dní", pl1y2: "✓ Neomezené účtenky a AI prognózy", pl1y3: "✓ Prioritní aktualizace", plLife1: "✓ Doživotní PRO licenční klíč", plLife2: "✓ Všechny moduly + budoucí funkce navždy", plLife3: "✓ Přímá e-mailová podpora", plSupp1: "✓ Vše z PRO Lifetime", plSupp2: "✓ Prioritní aktualizace", plSupp3: "✓ Přímá e-mailová podpora", countryCz: "📍 Česko", supportLabel: "✉️ Podpora a licence:", gdprTitle: "GDPR a ochrana dat:", gdprBody: "Tato verze ShiftNova AI běží 100% offline ve vašem zařízení. Žádná osobní data, mzdy ani účtenky se neposílají na externí servery.", lblYear: "📆 Rok", lblMonth: "🗓️ Měsíc", carBonusShort: "Dopravní bonus", rentShort: "Ubytování / Nájem", lblCarBonus: "🚗 Dopravní bonus / měs.", lblRate: "Čistá sazba / hod", lblHours: "Hodiny / směna", lblWorkplace: "Firma / Závod", lblDept: "Výchozí oddělení", lblName: "Jméno", m01: "01 • Leden", m02: "02 • Únor", m03: "03 • Březen", m04: "04 • Duben", m05: "05 • Květen", m06: "06 • Červen", m07: "07 • Červenec", m08: "08 • Srpen", m09: "09 • Září", m10: "10 • Říjen", m11: "11 • Listopad", m12: "12 • Prosinec", yrSuffix: "", kpiWorked: "✅ Odpracováno", daysShort: "dní", hrsShort: "h", kpiAdvances: "💵 Páteční zálohy", kpiNetSalary: "💰 Čistá mzda", weekLabel: "Týden", autoFill: "⚡ Automaticky vyplnit", clearBtn: "Vymazat", lblWeekShift: "🔄 Směna pro týden", lblWeekDept: "🏭 Oddělení pro týden", shift1: "1. Ranní ☀️", shift2: "2. Odpolední 🌆", shift3: "3. Noční 🌙", fridayAdvance: "Páteční záloha", stOk: "OK", stOff: "Volno", stFree: "Nepracovní", 
           tabShifts: "Směny", tabMoney: "Pohyby", tabExpenses: "Výdaje", tabShop: "Nákup", tabEuWages: "Min. mzdy EU",
           tabCalc: "Kalkulačka", tabForecast: "Prognózy", tabGoals: "Cíle", tabPricing: "Koupit PRO", tabContact: "Kontakty",
           offlineBadge: "🔒 100% Lokálně v zařízení (bez serveru)",
@@ -820,7 +841,7 @@
           pricingTitle: "💳 Plány a Aktivace PRO Licence",
           contactTitle: "📩 Kontakty & Soukromí"
         },
-        en: {haveKeyTitle: "🔑 Already have a license key? Enter it here:", phLicenseKey: "E.g. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Activate PRO", orderKeyTitle: "Order a license key:", btnOrderEmail: "✉️ Order via Email", licModalTitle: "🔑 Activate PRO License", licModalDesc: "Enter your offline license key to unlock receipts (photo/PDF), 12-month forecasts, and unlimited access.", licModalLbl: "License key", licModalBtn: "✅ Unlock PRO Version", checkoutLink: "💳 Payment Page", lblTxType: "Type", optIncome: "💰 Income (+)", optExpense: "💸 Expense (-)", optSaving: "💎 Savings", lblTxRepeat: "Repeat", optOnce: "One-time", optMonthly: "🔁 Every month", lblTxAmount: "Amount", lblTxNote: "Description", lblTxDate: "Date", phTxNote: "Salary / Rent / Electricity / Food", phGoalTitle: "Car / Emergency Fund", btnAddTx: "+ Record movement", kpiInc: "💰 Income", kpiExp: "💸 Expenses", kpiNetBal: "🏦 Net balance", noMovements: "No recorded movements.", totalPrefix: "Total", noExpenses: "No recorded expenses.", receiptsLockMsg: "🔒 During the free trial, uploading and viewing receipt photos/PDFs is locked. Activate a PRO key!", productsWord: "products", addToListBtn: "+ To list", shopListEmpty: "Shopping list is empty.", currPrefix: "Currency", hrShort: "hr", thCountry: "Country", thGross: "Gross / mo.", thNetMo: "Net / mo. (est.)", thNetHr: "Net / hr. (est.)", forecastLockMsg: "🔒 During the free trial, 12-month forecasts are locked. Activate a PRO key in the “Buy PRO” tab.", lblGoalTitle: "Goal name", lblGoalTarget: "Target amount", lblGoalSaved: "Saved so far", btnAddGoal: "+ Add goal", noGoals: "No goals added yet.", oneTimeBadge: "one-time", plTrial1: "✓ 7-day trial with no sign-up", plTrial2: "✓ Shifts, wages, movements, calculator", plTrial3: "✕ No receipts, forecasts, market, goals & backup", shopLockMsg: "🔒 During the 7-day free trial, the Market (300 items + AI basket) is locked. Activate a PRO key!", euLockMsg: "🔒 During the 7-day free trial, EU Minimum Wages is locked. Activate a PRO key!", goalsLockMsg: "🔒 During the 7-day free trial, Personal Financial Goals is locked. Activate a PRO key!", backupLockMsg: "🔒 During the 7-day free trial, JSON Backup & Transfer is locked. Activate a PRO key!", plLife1: "✓ Lifetime offline license key", plLife2: "✓ Unlimited receipts (IndexedDB)", plLife3: "✓ 12-month AI forecasts + Archive", plSupp1: "✓ Everything in PRO Lifetime", plSupp2: "✓ Priority updates", plSupp3: "✓ Direct email support", countryCz: "📍 Czechia", supportLabel: "✉️ Support & licenses:", gdprTitle: "GDPR & Data Privacy:", gdprBody: "This edition of ShiftNova AI runs completely offline on your device. No personal data, wages, or receipts are sent to external servers.", lblYear: "📆 Year", lblMonth: "🗓️ Month", carBonusShort: "Transport bonus", rentShort: "Housing / Rent", lblCarBonus: "🚗 Transport bonus / mo.", lblRate: "Net rate / hour", lblHours: "Hours / shift", lblWorkplace: "Company / Plant", lblDept: "Default Department", lblName: "Name", m01: "01 • January", m02: "02 • February", m03: "03 • March", m04: "04 • April", m05: "05 • May", m06: "06 • June", m07: "07 • July", m08: "08 • August", m09: "09 • September", m10: "10 • October", m11: "11 • November", m12: "12 • December", yrSuffix: "", kpiWorked: "✅ Worked", daysShort: "days", hrsShort: "h", kpiAdvances: "💵 Friday advances", kpiNetSalary: "💰 Net salary", weekLabel: "Week", autoFill: "⚡ Auto-fill", clearBtn: "Clear", lblWeekShift: "🔄 Shift for week", lblWeekDept: "🏭 Department for week", shift1: "1st Morning ☀️", shift2: "2nd Afternoon 🌆", shift3: "3rd Night 🌙", fridayAdvance: "Friday advance", stOk: "OK", stOff: "Off", stFree: "Free", 
+        en: {haveKeyTitle: "🔑 Already have a license key? Enter it here:", phLicenseKey: "E.g. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Activate PRO", orderKeyTitle: "Order a license key:", btnOrderEmail: "✉️ Order via Email", licModalTitle: "🔑 Activate PRO License", licModalDesc: "Enter your offline license key to unlock receipts (photo/PDF), 12-month forecasts, and unlimited access.", licModalLbl: "License key", licModalBtn: "✅ Unlock PRO Version", checkoutLink: "💳 Payment Page", lblTxType: "Type", optIncome: "💰 Income (+)", optExpense: "💸 Expense (-)", optSaving: "💎 Savings", lblTxRepeat: "Repeat", optOnce: "One-time", optMonthly: "🔁 Every month", lblTxAmount: "Amount", lblTxNote: "Description", lblTxDate: "Date", phTxNote: "Salary / Rent / Electricity / Food", phGoalTitle: "Car / Emergency Fund", btnAddTx: "+ Record movement", kpiInc: "💰 Income", kpiExp: "💸 Expenses", kpiNetBal: "🏦 Net balance", noMovements: "No recorded movements.", totalPrefix: "Total", noExpenses: "No recorded expenses.", receiptsLockMsg: "🔒 During the free trial, uploading and viewing receipt photos/PDFs is locked. Activate a PRO key!", productsWord: "products", addToListBtn: "+ To list", shopListEmpty: "Shopping list is empty.", currPrefix: "Currency", hrShort: "hr", thCountry: "Country", thGross: "Gross / mo.", thNetMo: "Net / mo. (est.)", thNetHr: "Net / hr. (est.)", forecastLockMsg: "🔒 During the free trial, 12-month forecasts are locked. Activate a PRO key in the “Buy PRO” tab.", lblGoalTitle: "Goal name", lblGoalTarget: "Target amount", lblGoalSaved: "Saved so far", btnAddGoal: "+ Add goal", noGoals: "No goals added yet.", oneTimeBadge: "one-time", plTrial1: "✓ 7-day trial with no sign-up", plTrial2: "✓ Shifts, wages, movements, calculator", plTrial3: "✕ No receipts, forecasts, market, goals & backup", shopLockMsg: "🔒 During the 7-day free trial, the Market (300 items + AI basket) is locked. Activate a PRO key!", euLockMsg: "🔒 During the 7-day free trial, EU Minimum Wages is locked. Activate a PRO key!", goalsLockMsg: "🔒 During the 7-day free trial, Personal Financial Goals is locked. Activate a PRO key!", backupLockMsg: "🔒 During the 7-day free trial, JSON Backup & Transfer is locked. Activate a PRO key!", perMonthBadge: "/ 30 days", perYearBadge: "/ year", pl1m1: "✓ Full PRO access for 30 days", pl1m2: "✓ Receipts, forecasts, market, EU wages & goals", pl1m3: "✓ JSON backup & AI training", pl1y1: "✓ All PRO features for 365 days", pl1y2: "✓ Unlimited receipts & AI forecasts", pl1y3: "✓ Priority updates", plLife1: "✓ Unlimited lifetime PRO key", plLife2: "✓ All modules + future upgrades forever", plLife3: "✓ Direct email support", plSupp1: "✓ Everything in PRO Lifetime", plSupp2: "✓ Priority updates", plSupp3: "✓ Direct email support", countryCz: "📍 Czechia", supportLabel: "✉️ Support & licenses:", gdprTitle: "GDPR & Data Privacy:", gdprBody: "This edition of ShiftNova AI runs completely offline on your device. No personal data, wages, or receipts are sent to external servers.", lblYear: "📆 Year", lblMonth: "🗓️ Month", carBonusShort: "Transport bonus", rentShort: "Housing / Rent", lblCarBonus: "🚗 Transport bonus / mo.", lblRate: "Net rate / hour", lblHours: "Hours / shift", lblWorkplace: "Company / Plant", lblDept: "Default Department", lblName: "Name", m01: "01 • January", m02: "02 • February", m03: "03 • March", m04: "04 • April", m05: "05 • May", m06: "06 • June", m07: "07 • July", m08: "08 • August", m09: "09 • September", m10: "10 • October", m11: "11 • November", m12: "12 • December", yrSuffix: "", kpiWorked: "✅ Worked", daysShort: "days", hrsShort: "h", kpiAdvances: "💵 Friday advances", kpiNetSalary: "💰 Net salary", weekLabel: "Week", autoFill: "⚡ Auto-fill", clearBtn: "Clear", lblWeekShift: "🔄 Shift for week", lblWeekDept: "🏭 Department for week", shift1: "1st Morning ☀️", shift2: "2nd Afternoon 🌆", shift3: "3rd Night 🌙", fridayAdvance: "Friday advance", stOk: "OK", stOff: "Off", stFree: "Free", 
           tabShifts: "Shifts", tabMoney: "Movements", tabExpenses: "Expenses", tabShop: "Market", tabEuWages: "EU Min Wages",
           tabCalc: "Calculator", tabForecast: "Forecasts", tabGoals: "Goals", tabPricing: "Buy PRO", tabContact: "Contacts",
           offlineBadge: "🔒 100% Local on device (no server)",
@@ -856,7 +877,7 @@
           pricingTitle: "💳 Plans & PRO License Activation",
           contactTitle: "📩 Contacts & Privacy"
         },
-        de: {haveKeyTitle: "🔑 Du hast bereits einen Lizenzschlüssel? Gib ihn hier ein:", phLicenseKey: "Z. B. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ PRO aktivieren", orderKeyTitle: "Lizenzschlüssel bestellen:", btnOrderEmail: "✉️ Per E-Mail bestellen", licModalTitle: "🔑 PRO-Lizenz aktivieren", licModalDesc: "Gib deinen Offline-Lizenzschlüssel ein, um Belege (Foto/PDF), 12-Monats-Prognosen und unbegrenzten Zugriff freizuschalten.", licModalLbl: "Lizenzschlüssel", licModalBtn: "✅ PRO-Version freischalten", checkoutLink: "💳 Zahlungsseite", lblTxType: "Typ", optIncome: "💰 Einnahme (+)", optExpense: "💸 Ausgabe (-)", optSaving: "💎 Sparen", lblTxRepeat: "Wiederholung", optOnce: "Einmalig", optMonthly: "🔁 Jeden Monat", lblTxAmount: "Betrag", lblTxNote: "Beschreibung", lblTxDate: "Datum", phTxNote: "Gehalt / Miete / Strom / Lebensmittel", phGoalTitle: "Auto / Rücklage", btnAddTx: "+ Buchung speichern", kpiInc: "💰 Einnahmen", kpiExp: "💸 Ausgaben", kpiNetBal: "🏦 Nettosaldo", noMovements: "Keine Buchungen vorhanden.", totalPrefix: "Gesamt", noExpenses: "Keine Ausgaben vorhanden.", receiptsLockMsg: "🔒 Im kostenlosen Testzeitraum sind Upload und Ansicht von Belegen/PDFs gesperrt. Aktiviere einen PRO-Schlüssel!", productsWord: "Produkte", addToListBtn: "+ Zur Liste", shopListEmpty: "Einkaufsliste ist leer.", currPrefix: "Währung", hrShort: "Std", thCountry: "Land", thGross: "Brutto / Mon.", thNetMo: "Netto / Mon. (ca.)", thNetHr: "Netto / Std. (ca.)", forecastLockMsg: "🔒 Im kostenlosen Testzeitraum sind 12-Monats-Prognosen gesperrt. Aktiviere einen PRO-Schlüssel im Tab „PRO kaufen“.", lblGoalTitle: "Zielname", lblGoalTarget: "Zielbetrag", lblGoalSaved: "Bisher gespart", btnAddGoal: "+ Ziel hinzufügen", noGoals: "Noch keine Ziele hinzugefügt.", oneTimeBadge: "einmalig", plTrial1: "✓ 7 Tage Test ohne Registrierung", plTrial2: "✓ Schichten, Lohn, Bewegungen, Rechner", plTrial3: "✕ Ohne Belege, Prognosen, Markt, Ziele & Backup", shopLockMsg: "🔒 In der Testphase ist der Markt gesperrt. Aktivieren Sie einen PRO-Schlüssel!", euLockMsg: "🔒 In der Testphase sind EU-Mindestlöhne gesperrt. Aktivieren Sie einen PRO-Schlüssel!", goalsLockMsg: "🔒 In der Testphase sind Finanzziele gesperrt. Aktivieren Sie einen PRO-Schlüssel!", backupLockMsg: "🔒 In der Testphase ist das JSON-Backup gesperrt. Aktivieren Sie einen PRO-Schlüssel!", plLife1: "✓ Lebenslanger Offline-Lizenzschlüssel", plLife2: "✓ Unbegrenzte Belege (IndexedDB)", plLife3: "✓ 12-Monats-KI-Prognosen + Archiv", plSupp1: "✓ Alles aus PRO Lifetime", plSupp2: "✓ Prioritäts-Updates", plSupp3: "✓ Direkter E-Mail-Support", countryCz: "📍 Tschechien", supportLabel: "✉️ Support & Lizenzen:", gdprTitle: "DSGVO & Datenschutz:", gdprBody: "Diese Version von ShiftNova AI läuft vollständig offline auf deinem Gerät. Es werden keine persönlichen Daten, Löhne oder Belege an externe Server gesendet.", lblYear: "📆 Jahr", lblMonth: "🗓️ Monat", carBonusShort: "Fahrtbonus", rentShort: "Wohnung / Miete", lblCarBonus: "🚗 Fahrtbonus / Mon.", lblRate: "Netto / Stunde", lblHours: "Stunden / Schicht", lblWorkplace: "Firma / Werk", lblDept: "Standardabteilung", lblName: "Name", m01: "01 • Januar", m02: "02 • Februar", m03: "03 • März", m04: "04 • April", m05: "05 • Mai", m06: "06 • Juni", m07: "07 • Juli", m08: "08 • August", m09: "09 • September", m10: "10 • Oktober", m11: "11 • November", m12: "12 • Dezember", yrSuffix: "", kpiWorked: "✅ Gearbeitet", daysShort: "Tage", hrsShort: "Std.", kpiAdvances: "💵 Freitagsvorschüsse", kpiNetSalary: "💰 Nettolohn", weekLabel: "Woche", autoFill: "⚡ Automatisch füllen", clearBtn: "Löschen", lblWeekShift: "🔄 Schicht für Woche", lblWeekDept: "🏭 Abteilung für Woche", shift1: "1. Frühschicht ☀️", shift2: "2. Spätschicht 🌆", shift3: "3. Nachtschicht 🌙", fridayAdvance: "Freitagsvorschuss", stOk: "OK", stOff: "Frei", stFree: "Offen", 
+        de: {haveKeyTitle: "🔑 Du hast bereits einen Lizenzschlüssel? Gib ihn hier ein:", phLicenseKey: "Z. B. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ PRO aktivieren", orderKeyTitle: "Lizenzschlüssel bestellen:", btnOrderEmail: "✉️ Per E-Mail bestellen", licModalTitle: "🔑 PRO-Lizenz aktivieren", licModalDesc: "Gib deinen Offline-Lizenzschlüssel ein, um Belege (Foto/PDF), 12-Monats-Prognosen und unbegrenzten Zugriff freizuschalten.", licModalLbl: "Lizenzschlüssel", licModalBtn: "✅ PRO-Version freischalten", checkoutLink: "💳 Zahlungsseite", lblTxType: "Typ", optIncome: "💰 Einnahme (+)", optExpense: "💸 Ausgabe (-)", optSaving: "💎 Sparen", lblTxRepeat: "Wiederholung", optOnce: "Einmalig", optMonthly: "🔁 Jeden Monat", lblTxAmount: "Betrag", lblTxNote: "Beschreibung", lblTxDate: "Datum", phTxNote: "Gehalt / Miete / Strom / Lebensmittel", phGoalTitle: "Auto / Rücklage", btnAddTx: "+ Buchung speichern", kpiInc: "💰 Einnahmen", kpiExp: "💸 Ausgaben", kpiNetBal: "🏦 Nettosaldo", noMovements: "Keine Buchungen vorhanden.", totalPrefix: "Gesamt", noExpenses: "Keine Ausgaben vorhanden.", receiptsLockMsg: "🔒 Im kostenlosen Testzeitraum sind Upload und Ansicht von Belegen/PDFs gesperrt. Aktiviere einen PRO-Schlüssel!", productsWord: "Produkte", addToListBtn: "+ Zur Liste", shopListEmpty: "Einkaufsliste ist leer.", currPrefix: "Währung", hrShort: "Std", thCountry: "Land", thGross: "Brutto / Mon.", thNetMo: "Netto / Mon. (ca.)", thNetHr: "Netto / Std. (ca.)", forecastLockMsg: "🔒 Im kostenlosen Testzeitraum sind 12-Monats-Prognosen gesperrt. Aktiviere einen PRO-Schlüssel im Tab „PRO kaufen“.", lblGoalTitle: "Zielname", lblGoalTarget: "Zielbetrag", lblGoalSaved: "Bisher gespart", btnAddGoal: "+ Ziel hinzufügen", noGoals: "Noch keine Ziele hinzugefügt.", oneTimeBadge: "einmalig", plTrial1: "✓ 7 Tage Test ohne Registrierung", plTrial2: "✓ Schichten, Lohn, Bewegungen, Rechner", plTrial3: "✕ Ohne Belege, Prognosen, Markt, Ziele & Backup", shopLockMsg: "🔒 In der Testphase ist der Markt gesperrt. Aktivieren Sie einen PRO-Schlüssel!", euLockMsg: "🔒 In der Testphase sind EU-Mindestlöhne gesperrt. Aktivieren Sie einen PRO-Schlüssel!", goalsLockMsg: "🔒 In der Testphase sind Finanzziele gesperrt. Aktivieren Sie einen PRO-Schlüssel!", backupLockMsg: "🔒 In der Testphase ist das JSON-Backup gesperrt. Aktivieren Sie einen PRO-Schlüssel!", perMonthBadge: "/ 30 Tage", perYearBadge: "/ Jahr", pl1m1: "✓ Voller PRO-Zugang für 30 Tage", pl1m2: "✓ Belege, Prognosen, Markt, Mindestlöhne & Ziele", pl1m3: "✓ JSON-Backup & KI-Training", pl1y1: "✓ Alle PRO-Funktionen für 365 Tage", pl1y2: "✓ Unbegrenzte Belege & KI-Prognosen", pl1y3: "✓ Prioritäts-Updates", plLife1: "✓ Lebenslanger PRO-Lizenzschlüssel", plLife2: "✓ Alle Module + zukünftige Updates für immer", plLife3: "✓ Direkter E-Mail-Support", plSupp1: "✓ Alles aus PRO Lifetime", plSupp2: "✓ Prioritäts-Updates", plSupp3: "✓ Direkter E-Mail-Support", countryCz: "📍 Tschechien", supportLabel: "✉️ Support & Lizenzen:", gdprTitle: "DSGVO & Datenschutz:", gdprBody: "Diese Version von ShiftNova AI läuft vollständig offline auf deinem Gerät. Es werden keine persönlichen Daten, Löhne oder Belege an externe Server gesendet.", lblYear: "📆 Jahr", lblMonth: "🗓️ Monat", carBonusShort: "Fahrtbonus", rentShort: "Wohnung / Miete", lblCarBonus: "🚗 Fahrtbonus / Mon.", lblRate: "Netto / Stunde", lblHours: "Stunden / Schicht", lblWorkplace: "Firma / Werk", lblDept: "Standardabteilung", lblName: "Name", m01: "01 • Januar", m02: "02 • Februar", m03: "03 • März", m04: "04 • April", m05: "05 • Mai", m06: "06 • Juni", m07: "07 • Juli", m08: "08 • August", m09: "09 • September", m10: "10 • Oktober", m11: "11 • November", m12: "12 • Dezember", yrSuffix: "", kpiWorked: "✅ Gearbeitet", daysShort: "Tage", hrsShort: "Std.", kpiAdvances: "💵 Freitagsvorschüsse", kpiNetSalary: "💰 Nettolohn", weekLabel: "Woche", autoFill: "⚡ Automatisch füllen", clearBtn: "Löschen", lblWeekShift: "🔄 Schicht für Woche", lblWeekDept: "🏭 Abteilung für Woche", shift1: "1. Frühschicht ☀️", shift2: "2. Spätschicht 🌆", shift3: "3. Nachtschicht 🌙", fridayAdvance: "Freitagsvorschuss", stOk: "OK", stOff: "Frei", stFree: "Offen", 
           tabShifts: "Schichten", tabMoney: "Umsätze", tabExpenses: "Ausgaben", tabShop: "Markt", tabEuWages: "EU-Mindestlohn",
           tabCalc: "Rechner", tabForecast: "Prognosen", tabGoals: "Ziele", tabPricing: "PRO Kaufen", tabContact: "Kontakte",
           offlineBadge: "🔒 100% Lokal auf dem Gerät (kein Server)",
@@ -1926,8 +1947,12 @@
           badge.textContent = statusLabel;
           actBtn.classList.add("hidden");
 
+          const plan1M = document.getElementById("planCard1M");
+          const plan1Y = document.getElementById("planCard1Y");
           if (plansGrid) plansGrid.classList.toggle("hidden", isLifetime);
           if (planTrial) planTrial.classList.add("hidden");
+          if (plan1M) plan1M.classList.toggle("hidden", licInfo.tier === "1M" || licInfo.tier === "1Y" || isLifetime);
+          if (plan1Y) plan1Y.classList.toggle("hidden", licInfo.tier === "1Y" || isLifetime);
           if (lifetimeSummary) lifetimeSummary.classList.toggle("hidden", !isLifetime);
           if (orderSection) orderSection.classList.toggle("hidden", isLifetime);
 
@@ -1946,8 +1971,12 @@
             : tr("trialExpired");
           actBtn.classList.remove("hidden");
 
+          const plan1M = document.getElementById("planCard1M");
+          const plan1Y = document.getElementById("planCard1Y");
           if (plansGrid) plansGrid.classList.remove("hidden");
           if (planTrial) planTrial.classList.remove("hidden");
+          if (plan1M) plan1M.classList.remove("hidden");
+          if (plan1Y) plan1Y.classList.remove("hidden");
           if (lifetimeSummary) lifetimeSummary.classList.add("hidden");
           if (orderSection) orderSection.classList.remove("hidden");
 
@@ -1972,16 +2001,128 @@
         document.getElementById("backupMainWrap").classList.toggle("hidden", !unlocked);
       }
 
-      function handleActivateLicense(rawKey) {
-        if (verifyOfflineLicenseKey(rawKey)) {
-          localStorage.setItem(RETAIL_LICENSE_KEY, rawKey.trim().toUpperCase());
-          localStorage.setItem(RETAIL_LICENSE_KEY + "_activated_at", String(Date.now()));
+      async function verifyAndBindLicenseOnline(cleanKey) {
+        const parsed = parseOfflineLicenseKey(cleanKey);
+        if (!parsed) return { ok: false, reason: "invalid_format" };
+
+        const deviceId = getOrCreateDeviceId();
+        const url = `${FIREBASE_LICENSES_URL}/retail_licenses/${encodeURIComponent(cleanKey)}.json`;
+
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const record = await res.json();
+
+        // Check if manually revoked/blocked by seller
+        if (record && record.revoked === true) {
+          return { ok: false, reason: "revoked" };
+        }
+
+        const validDays = parsed.tier === "1M" ? 30 : (parsed.tier === "1Y" ? 365 : Infinity);
+        const now = Date.now();
+
+        // Case A: Key already activated earlier
+        if (record && record.activatedAt) {
+          const elapsedDays = (now - Number(record.activatedAt)) / 86400000;
+          if (parsed.tier !== "LIFE" && elapsedDays > validDays) {
+            return { ok: false, reason: "expired" };
+          }
+          // Block reuse on a different device/browser
+          if (record.deviceId && record.deviceId !== deviceId) {
+            return { ok: false, reason: "used_other_device" };
+          }
+          // Same device re-entering an still-valid key: restore original activatedAt
+          return { ok: true, activatedAt: Number(record.activatedAt) };
+        }
+
+        // Case B: First-time activation -> bind to this deviceId and lock timestamp in Firebase
+        const payload = Object.assign({}, record || {}, {
+          key: cleanKey,
+          tier: parsed.tier,
+          buyer: (record && record.buyer) ? record.buyer : "Direct Client",
+          createdAt: (record && record.createdAt) ? record.createdAt : now,
+          activatedAt: now,
+          deviceId: deviceId,
+          userAgent: (navigator.userAgent || "").slice(0, 120),
+          revoked: false
+        });
+
+        const putRes = await fetch(url, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!putRes.ok) throw new Error("PUT " + putRes.status);
+
+        return { ok: true, activatedAt: now };
+      }
+
+      async function syncLicenseWithFirebase() {
+        const savedKey = (localStorage.getItem(RETAIL_LICENSE_KEY) || "").trim().toUpperCase();
+        if (!savedKey || !parseOfflineLicenseKey(savedKey)) return;
+
+        try {
+          const url = `${FIREBASE_LICENSES_URL}/retail_licenses/${encodeURIComponent(savedKey)}.json`;
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) return;
+          const record = await res.json();
+          if (!record) return;
+
+          const deviceId = getOrCreateDeviceId();
+          if (record.revoked === true || (record.deviceId && record.deviceId !== deviceId)) {
+            localStorage.removeItem(RETAIL_LICENSE_KEY);
+            localStorage.removeItem(RETAIL_LICENSE_KEY + "_activated_at");
+            updateLicenseUi();
+            renderAll();
+            showToast("⚠️ Лицензът е деактивиран или преместен на друго устройство.");
+            return;
+          }
+
+          if (record.activatedAt) {
+            localStorage.setItem(RETAIL_LICENSE_KEY + "_activated_at", String(record.activatedAt));
+            updateLicenseUi();
+          }
+        } catch (e) {
+          // Offline mode: continue with local cached validation
+        }
+      }
+
+      async function handleActivateLicense(rawKey) {
+        const cleanKey = String(rawKey || "").trim().toUpperCase();
+        if (!verifyOfflineLicenseKey(cleanKey)) {
+          showToast("❌ Невалиден лицензен ключ. Провери символите.");
+          return;
+        }
+
+        const btnMain = document.getElementById("btnActivateKeyMain");
+        const btnModal = document.getElementById("btnActivateKeyModal");
+        if (btnMain) btnMain.disabled = true;
+        if (btnModal) btnModal.disabled = true;
+        showToast("⏳ Проверка на лицензния ключ...");
+
+        try {
+          const check = await verifyAndBindLicenseOnline(cleanKey);
+          if (!check.ok) {
+            const msgMap = {
+              revoked: "⛔ Този лицензен ключ е спрян от администратор.",
+              expired: "⌛ Срокът на този лицензен ключ вече е изтекъл!",
+              used_other_device: "🚫 Този ключ вече е използван на друго устройство или браузър!",
+              invalid_format: "❌ Невалиден лицензен ключ."
+            };
+            showToast(msgMap[check.reason] || "❌ Ключът не може да бъде активиран.");
+            return;
+          }
+
+          localStorage.setItem(RETAIL_LICENSE_KEY, cleanKey);
+          localStorage.setItem(RETAIL_LICENSE_KEY + "_activated_at", String(check.activatedAt));
           updateLicenseUi();
           renderAll();
           document.getElementById("licenseModal").classList.remove("open");
-          showToast("🎉 PRO Лицензът е активиран успешно!");
-        } else {
-          showToast("❌ Невалиден лицензен ключ. Провери символите.");
+          showToast("🎉 PRO Лицензът е активиран и защитен успешно!");
+        } catch (err) {
+          showToast("🌐 Нужен е интернет за първоначална проверка на ключа.");
+        } finally {
+          if (btnMain) btnMain.disabled = false;
+          if (btnModal) btnModal.disabled = false;
         }
       }
 
@@ -2984,6 +3125,7 @@
       updateLicenseUi();
       populateSelectors();
       renderAll();
+      syncLicenseWithFirebase();
     })();
   </script>
 </body>
