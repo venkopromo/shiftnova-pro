@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0284c7"/>
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#g)"/>
   <polygon points="256,68 415,160 415,352 256,444 97,352 97,160" fill="none" stroke="#ffffff" stroke-width="28"/>
   <path d="M 295 135 L 180 262 L 265 262 L 215 377 L 332 250 L 247 250 Z" fill="#ffffff"/>
 </svg>
