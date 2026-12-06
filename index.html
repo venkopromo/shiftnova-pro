@@ -229,22 +229,22 @@
           <div class="field"><label data-i18n="lblWorkplace">Фирма / Завод</label><input type="text" id="inpPersonWorkplace" /></div>
           <div class="field">
             <label data-i18n="lblDept">Отдел по подразбиране</label>
-            <select id="inpPersonDept">
-              <option value="Lakovna">Lakovna</option>
-              <option value="Vstrekovna">Vstrekovna</option>
-              <option value="Headlamp Housing">Headlamp Housing</option>
-              <option value="Logistic">Logistic</option>
-              <option value="Garnish">Garnish</option>
-              <option value="Montage">Montage</option>
-            </select>
+            <div style="display:flex;gap:5px;">
+              <select id="inpPersonDept" style="flex:1;"></select>
+              <button type="button" class="btn btn-primary btn-sm" id="btnAddDepartment" title="Добави нов отдел">+</button>
+              <button type="button" class="btn btn-danger btn-sm" id="btnDelDepartment" title="Изтрий избрания отдел">✕</button>
+            </div>
           </div>
         </div>
         <div class="grid-3" style="margin-bottom:9px;">
           <div class="field"><label data-i18n="lblRate">Нето ставка / час</label><input type="number" id="inpPersonRate" step="0.5" /></div>
           <div class="field"><label data-i18n="lblHours">Часове / смяна</label><input type="number" id="inpPersonHours" step="0.5" /></div>
-          <div class="field"><label data-i18n="lblCarBonus">🚗 Бонус транспорт / мес.</label><input type="number" id="inpPersonCarBonus" value="0" step="10" /></div>
+          <div class="field"><label data-i18n="lblCarBonus">🚗 Бонус транспорт / мес.</label><input type="number" id="inpPersonCarBonus" step="10" /></div>
         </div>
-        <button type="button" class="btn btn-primary" id="btnSavePerson" data-i18n="saveSettings">💾 Запази настройките</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="btnSavePerson" data-i18n="saveSettings">💾 Запази настройките</button>
+          <button type="button" class="btn btn-danger" id="btnClearProfile">🧹 Изчисти полетата</button>
+        </div>
       </div>
 
       <div class="card">
@@ -597,7 +597,7 @@
       const IDB_NAME = "ShiftNovaRetailReceiptsDB";
       const IDB_STORE = "receipts";
 
-      const DEPARTMENTS = ["Lakovna", "Vstrekovna", "Headlamp Housing", "Logistic", "Garnish", "Montage"];
+      function getDepartments() { return Array.isArray(state.departments) ? state.departments : []; }
 
       const EUROPEAN_LANGUAGES = [
         { code: "bg", flag: "🇧🇬", name: "Български" },
@@ -1712,13 +1712,14 @@
           fcManualCarryEur: 0,
           euWageCurr: "EUR",
           weekConfigs: {},
+          departments: [],
           profile: {
-            name: "Потребител",
-            workplace: "Завод / Фирма",
-            hours: 8,
-            rateEur: 8.5,
-            carBonusEur: 0,
-            dept: "Logistic"
+            name: "",
+            workplace: "",
+            hours: "",
+            rateEur: "",
+            carBonusEur: "",
+            dept: ""
           },
           shifts: {},
           transactions: [],
@@ -1955,28 +1956,66 @@
 
       // PROFILE & SHIFTS
       function renderProfileInputs() {
-        const p = state.profile;
+        const p = state.profile || {};
         const cur = getCurrencyObj();
-        document.getElementById("inpPersonName").value = p.name;
-        document.getElementById("inpPersonWorkplace").value = p.workplace;
-        document.getElementById("inpPersonDept").value = DEPARTMENTS.includes(p.dept) ? p.dept : DEPARTMENTS[0];
-        document.getElementById("inpPersonRate").value = (p.rateEur * cur.rateFromEur).toFixed(2);
-        document.getElementById("inpPersonHours").value = p.hours;
-        document.getElementById("inpPersonCarBonus").value = Math.round(p.carBonusEur * cur.rateFromEur);
+        const depts = getDepartments();
+        const deptSel = document.getElementById("inpPersonDept");
+        deptSel.innerHTML = depts.length
+          ? depts.map(d => `<option value="${escapeHtml(d)}" ${d === p.dept ? "selected" : ""}>${escapeHtml(d)}</option>`).join("")
+          : `<option value="">—</option>`;
+        document.getElementById("inpPersonName").value = p.name || "";
+        document.getElementById("inpPersonWorkplace").value = p.workplace || "";
+        document.getElementById("inpPersonRate").value = (p.rateEur !== "" && p.rateEur !== null && p.rateEur !== undefined && Number(p.rateEur) > 0) ? (Number(p.rateEur) * cur.rateFromEur).toFixed(2) : "";
+        document.getElementById("inpPersonHours").value = (p.hours !== "" && p.hours !== null && p.hours !== undefined && Number(p.hours) > 0) ? p.hours : "";
+        document.getElementById("inpPersonCarBonus").value = (p.carBonusEur !== "" && p.carBonusEur !== null && p.carBonusEur !== undefined && Number(p.carBonusEur) > 0) ? Math.round(Number(p.carBonusEur) * cur.rateFromEur) : "";
       }
 
+      document.getElementById("btnAddDepartment").addEventListener("click", () => {
+        const name = prompt("Въведи име на отдел:");
+        if (!name || !name.trim()) return;
+        const clean = name.trim();
+        if (!Array.isArray(state.departments)) state.departments = [];
+        if (!state.departments.includes(clean)) {
+          state.departments.push(clean);
+        }
+        state.profile.dept = clean;
+        saveState();
+        renderAll();
+        showToast("✅ Отделът е добавен!");
+      });
+
+      document.getElementById("btnDelDepartment").addEventListener("click", () => {
+        const curDept = document.getElementById("inpPersonDept").value;
+        if (!curDept) return;
+        state.departments = getDepartments().filter(d => d !== curDept);
+        state.profile.dept = state.departments[0] || "";
+        saveState();
+        renderAll();
+        showToast("🗑️ Отделът е премахнат!");
+      });
+
       document.getElementById("btnSavePerson").addEventListener("click", () => {
+        const rawRate = document.getElementById("inpPersonRate").value.trim();
+        const rawHours = document.getElementById("inpPersonHours").value.trim();
+        const rawBonus = document.getElementById("inpPersonCarBonus").value.trim();
         state.profile = {
-          name: document.getElementById("inpPersonName").value.trim() || "Потребител",
-          workplace: document.getElementById("inpPersonWorkplace").value.trim() || "Фирма",
+          name: document.getElementById("inpPersonName").value.trim(),
+          workplace: document.getElementById("inpPersonWorkplace").value.trim(),
           dept: document.getElementById("inpPersonDept").value,
-          rateEur: toBaseEur(document.getElementById("inpPersonRate").value) || 8.5,
-          hours: parseFloat(document.getElementById("inpPersonHours").value) || 8,
-          carBonusEur: toBaseEur(document.getElementById("inpPersonCarBonus").value) || 0
+          rateEur: rawRate ? toBaseEur(rawRate) : "",
+          hours: rawHours ? parseFloat(rawHours) : "",
+          carBonusEur: rawBonus ? toBaseEur(rawBonus) : ""
         };
         saveState();
         renderAll();
         showToast("💾 Настройките са запазени!");
+      });
+      document.getElementById("btnClearProfile").addEventListener("click", () => {
+        state.departments = [];
+        state.profile = { name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", dept: "" };
+        saveState();
+        renderAll();
+        showToast("🧹 Полетата са изчистени!");
       });
 
       document.getElementById("shiftYearSelect").addEventListener("change", e => { state.selectedYear = Number(e.target.value); saveState(); renderAll(); });
@@ -1990,7 +2029,7 @@
         const ex = state.weekConfigs[k] || {};
         return {
           shift: ex.shift || "1",
-          dept: DEPARTMENTS.includes(ex.dept) ? ex.dept : state.profile.dept,
+          dept: getDepartments().includes(ex.dept) ? ex.dept : (state.profile.dept || ""),
           advTaken: !!ex.advTaken,
           advAmountEur: ex.advAmountEur !== undefined ? Number(ex.advAmountEur) : 50
         };
@@ -2010,9 +2049,9 @@
           const rec = state.shifts[dateStr];
           if (rec && rec.status === "ok") {
             workedDays++;
-            const h = Number(rec.hours || state.profile.hours);
+            const h = Number(rec.hours || state.profile.hours || 0);
             hrsTotal += h;
-            workPayEur += h * Number(state.profile.rateEur);
+            workPayEur += h * Number(state.profile.rateEur || 0);
           }
           cur.push({ d, dow, isWk, dateStr, rec });
           if (dow === 0 || d === daysInMonth) {
@@ -2075,7 +2114,7 @@
               <div class="field">
                 <label>${tr("lblWeekDept")}</label>
                 <select data-wk-dept-sel="${wIdx}">
-                  ${DEPARTMENTS.map(d => `<option value="${d}" ${d === wcfg.dept ? "selected" : ""}>${d}</option>`).join("")}
+                  ${getDepartments().length ? getDepartments().map(d => `<option value="${escapeHtml(d)}" ${d === wcfg.dept ? "selected" : ""}>${escapeHtml(d)}</option>`).join("") : `<option value="">—</option>`}
                 </select>
               </div>
             </div>
@@ -2092,11 +2131,11 @@
                 const cls = isOk ? "status-ok" : (isOff ? "status-off" : (it.isWk ? "" : "weekend"));
                 const badge = isOk ? tr("stOk") : (isOff ? tr("stOff") : tr("stFree"));
                 const dept = it.rec ? (it.rec.dept || wcfg.dept) : wcfg.dept;
-                const h = it.rec ? (it.rec.hours || state.profile.hours) : state.profile.hours;
+                const h = it.rec ? (it.rec.hours || state.profile.hours || 0) : (state.profile.hours || 0);
                 return `<div class="day-row-card ${cls}" data-day="${it.dateStr}" data-widx="${wIdx}">
                   <div>
-                    <div style="font-size:12.5px;font-weight:800;">${it.d}.${String(m).padStart(2, "0")} (${dayNames[it.dow]}) • <b>${escapeHtml(dept)}</b></div>
-                    <div style="font-size:11px;color:var(--muted);">${h}ч ${isOk ? "• +" + formatMoney(h * state.profile.rateEur) : ""}</div>
+                    <div style="font-size:12.5px;font-weight:800;">${it.d}.${String(m).padStart(2, "0")} (${dayNames[it.dow]})${dept ? ` • <b>${escapeHtml(dept)}</b>` : ""}</div>
+                    <div style="font-size:11px;color:var(--muted);">${h}ч ${isOk ? "• +" + formatMoney(h * (Number(state.profile.rateEur) || 0)) : ""}</div>
                   </div>
                   <div style="display:flex;align-items:center;gap:6px;">
                     <span class="day-badge">${badge}</span>
@@ -2152,7 +2191,7 @@
         if (fw) {
           const idx = Number(fw.dataset.fillWk), wcfg = getWeekConfig(ymStr, idx);
           (window._wks[idx] || []).forEach(it => {
-            if (it.isWk) state.shifts[it.dateStr] = { status: "ok", shift: wcfg.shift, dept: wcfg.dept, hours: state.profile.hours };
+            if (it.isWk) state.shifts[it.dateStr] = { status: "ok", shift: wcfg.shift, dept: wcfg.dept, hours: Number(state.profile.hours) || 8 };
           });
           saveState(); renderAll(); return;
         }
@@ -2170,10 +2209,10 @@
           document.getElementById("editDayTitle").textContent = `📅 ${ds}`;
           document.getElementById("editDayStatus").value = rec.status || "ok";
           document.getElementById("editDayShift").value = rec.shift || "1";
-          document.getElementById("editDayHours").value = rec.hours || state.profile.hours;
-          document.getElementById("editDayDeptSelect").innerHTML = DEPARTMENTS.map(d =>
-            `<option value="${d}" ${d === (rec.dept || state.profile.dept) ? "selected" : ""}>${d}</option>`
-          ).join("");
+          document.getElementById("editDayHours").value = rec.hours || Number(state.profile.hours) || 8;
+          document.getElementById("editDayDeptSelect").innerHTML = getDepartments().length ? getDepartments().map(d =>
+            `<option value="${escapeHtml(d)}" ${d === (rec.dept || state.profile.dept) ? "selected" : ""}>${escapeHtml(d)}</option>`
+          ).join("") : `<option value="">—</option>`;
           document.getElementById("editDayModal").classList.add("open");
           return;
         }
@@ -2182,7 +2221,7 @@
           const ds = rowCard.dataset.day, wIdx = Number(rowCard.dataset.widx);
           const wcfg = getWeekConfig(ymStr, wIdx), prev = state.shifts[ds] || {};
           const nextStatus = prev.status === "ok" ? "off" : "ok";
-          state.shifts[ds] = { status: nextStatus, shift: wcfg.shift, dept: prev.dept || wcfg.dept, hours: prev.hours || state.profile.hours };
+          state.shifts[ds] = { status: nextStatus, shift: wcfg.shift, dept: prev.dept || wcfg.dept, hours: prev.hours || Number(state.profile.hours) || 8 };
           saveState(); renderAll();
         }
       });
