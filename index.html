@@ -88,6 +88,15 @@
     .ai-input { flex: 1; background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 9px 12px; font-size: 13px; }
     .ai-status { font-size: 11.5px; color: var(--muted); margin-top: 6px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
 
+
+    .dept-chips-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .dept-chip { display: inline-flex; align-items: center; gap: 4px; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .dept-chip.active { background: var(--primary-grad); color: #fff; border-color: transparent; }
+    .dept-chip-del { margin-left: 2px; font-weight: 900; opacity: 0.75; }
+    .tx-status-pill { font-size: 10px; padding: 2px 7px; border-radius: 999px; font-weight: 800; margin-left: 4px; }
+    .tx-status-pill.planned { background: #fef3c7; color: #b45309; }
+    .tx-status-pill.actual { background: #dcfce7; color: #15803d; }
+
     /* CARDS & FORMS */
     .card { background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow); }
     .card-title { font-size: 15px; font-weight: 900; margin: 0 0 10px 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
@@ -273,14 +282,11 @@
             <div class="field"><label data-i18n="lblWorkplace">Фирма / Завод</label><input type="text" id="inpPersonWorkplace" /></div>
             <div class="field">
               <label data-i18n="lblDept">Отдел по подразбиране</label>
-              <div class="dept-compact-wrap" style="position:relative;display:flex;align-items:center;gap:4px;">
-                <input type="text" id="inpPersonDept" list="deptSuggestionsList" placeholder="Цъкни и напиши отдел..." autocomplete="off" style="flex:1;padding-right:54px;" />
-                <datalist id="deptSuggestionsList"></datalist>
-                <div style="position:absolute;right:5px;display:flex;gap:2px;">
-                  <button type="button" id="btnAddDepartment" title="Запази / добави отдел" style="border:none;background:#e0f2fe;color:#0284c7;border-radius:7px;width:22px;height:24px;font-size:13px;font-weight:900;cursor:pointer;line-height:1;">+</button>
-                  <button type="button" id="btnDelDepartment" title="Изчисти отдела" style="border:none;background:#ffe4e6;color:#be123c;border-radius:7px;width:22px;height:24px;font-size:12px;font-weight:900;cursor:pointer;line-height:1;">✕</button>
-                </div>
+              <div style="display:flex;align-items:center;gap:5px;">
+                <input type="text" id="inpPersonDept" placeholder="Напиши отдел и натисни +" autocomplete="off" style="flex:1;" />
+                <button type="button" id="btnAddDepartment" class="btn btn-primary btn-sm" title="Добави отдел в списъка" style="padding:8px 11px;font-size:15px;line-height:1;">+</button>
               </div>
+              <div id="profileDeptChips" class="dept-chips-bar"></div>
             </div>
           </div>
           <div class="grid-3" style="margin-bottom:9px;">
@@ -311,18 +317,24 @@
             </select>
           </div>
         </div>
-        <div class="grid-2" style="background:#f8fafc;border:1.5px solid var(--border);border-radius:14px;padding:10px;margin-bottom:10px;">
-          <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;cursor:pointer;">
-            <input type="checkbox" id="chkCarExtraMonth" />
-            <span>🚗 <span data-i18n="carBonusShort">Бонус транспорт</span> (+<span id="lblCarBonusVal">0</span>)</span>
-          </label>
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;cursor:pointer;">
-              <input type="checkbox" id="chkRentDeductMonth" />
-              <span>🏠 <span data-i18n="rentShort">Квартира / Наем</span> (-):</span>
-            </label>
-            <input type="number" id="inpRentAmountMonth" value="0" step="10" style="width:90px;padding:5px 8px;border:1.5px solid var(--border);border-radius:8px;font-weight:800;" />
+        <div style="background:#f8fafc;border:1.5px solid var(--border);border-radius:14px;padding:10px;margin-bottom:10px;">
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;cursor:pointer;">
+                <input type="checkbox" id="chkCarExtraMonth" />
+                <span>🚗 <span data-i18n="carBonusShort">Бонус транспорт</span> (+):</span>
+              </label>
+              <input type="number" id="inpCarBonusMonth" value="0" step="10" style="width:90px;padding:5px 8px;border:1.5px solid var(--border);border-radius:8px;font-weight:800;" />
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;cursor:pointer;">
+                <input type="checkbox" id="chkRentDeductMonth" />
+                <span>🏠 <span data-i18n="rentShort">Квартира / Наем</span> (-):</span>
+              </label>
+              <input type="number" id="inpRentAmountMonth" value="0" step="10" style="width:90px;padding:5px 8px;border:1.5px solid var(--border);border-radius:8px;font-weight:800;" />
+            </div>
           </div>
+          <div id="topWeeklyAdvancesBar" style="border-top:1px dashed var(--border);padding-top:8px;"></div>
         </div>
         <div class="kpi-grid" id="shiftKpiGrid"></div>
         <div id="weeklyShiftsContainer"></div>
@@ -333,8 +345,9 @@
     <div id="tab-money" class="tab-pane hidden">
       <div class="card">
         <div class="card-title"><span data-i18n="txTitle">💸 Движения — Приходи, Разходи, Периодични &amp; Спестявания</span></div>
-        <div class="grid-2" style="margin-bottom:8px;">
+        <div class="grid-3" style="margin-bottom:8px;">
           <div class="field"><label data-i18n="lblTxType">Тип</label><select id="txType"><option value="income" data-i18n="optIncome">💰 Приход (+)</option><option value="expense" data-i18n="optExpense">💸 Разход (-)</option><option value="saving" data-i18n="optSaving">💎 Спестяване</option></select></div>
+          <div class="field"><label>Статус</label><select id="txStatus"><option value="actual">✅ Реално</option><option value="planned">📅 Планирано</option></select></div>
           <div class="field"><label data-i18n="lblTxRepeat">Повторение</label><select id="txRecurring"><option value="once" data-i18n="optOnce">Еднократно</option><option value="monthly" data-i18n="optMonthly">🔁 Всеки месец</option></select></div>
         </div>
         <div class="grid-3" style="margin-bottom:9px;">
@@ -345,7 +358,14 @@
         <button type="button" class="btn btn-primary" style="width:100%;" id="btnAddTx"><span data-i18n="btnAddTx">+ Запиши движение</span></button>
       </div>
       <div class="card">
-        <div class="card-title"><span data-i18n="txAllTitle">📜 Всички движения</span></div>
+        <div class="card-title">
+          <span data-i18n="txAllTitle">📜 Всички движения</span>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;" id="txFilterBar">
+            <button type="button" class="btn btn-primary btn-sm" data-tx-filter="all">Всички</button>
+            <button type="button" class="btn btn-sm" data-tx-filter="actual">✅ Реални</button>
+            <button type="button" class="btn btn-sm" data-tx-filter="planned">📅 Планирани</button>
+          </div>
+        </div>
         <div class="kpi-grid" id="moneyKpiGrid"></div>
         <div class="item-list" id="txListContainer"></div>
       </div>
@@ -628,7 +648,7 @@
       </div>
       <div class="grid-2" style="margin-bottom:10px;">
         <div class="field"><label>Часове</label><input type="number" id="editDayHours" step="0.5" /></div>
-        <div class="field"><label>Отдел</label><input type="text" id="editDayDeptSelect" list="deptSuggestionsList" placeholder="Напиши отдел..." autocomplete="off" /></div>
+        <div class="field"><label>Отдел</label><select id="editDayDeptSelect"></select></div>
       </div>
       <div style="display:flex;gap:8px;">
         <button type="button" class="btn btn-primary" style="flex:1;" id="btnSaveDayShift">✓ Запази</button>
@@ -1749,19 +1769,29 @@
         }
       });
 
+      function renderDeptChips() {
+        const st = getPersonStore();
+        const depts = getDepartments();
+        const activeDept = (st.profile && st.profile.dept) || "";
+        const box = document.getElementById("profileDeptChips");
+        if (!box) return;
+        box.innerHTML = depts.map((d, idx) => `
+          <span class="dept-chip ${d === activeDept ? "active" : ""}" data-select-dept="${idx}">
+            <span>🏭 ${escapeHtml(d)}</span>
+            <span class="dept-chip-del" data-remove-dept="${idx}" title="Изтрий">✕</span>
+          </span>
+        `).join("");
+      }
+
       function renderProfileInputs() {
         const st = getPersonStore();
         const p = st.profile || {};
         const cur = getCurrencyObj();
-        const depts = getDepartments();
-        const deptList = document.getElementById("deptSuggestionsList");
-        if (deptList) {
-          deptList.innerHTML = depts.map(d => `<option value="${escapeHtml(d)}"></option>`).join("");
-        }
         const deptInp = document.getElementById("inpPersonDept");
         if (deptInp) {
-          deptInp.value = p.dept || (depts[0] || "");
+          deptInp.value = p.dept || "";
         }
+        renderDeptChips();
         document.getElementById("inpPersonName").value = p.name || "";
         document.getElementById("inpPersonWorkplace").value = p.workplace || "";
         document.getElementById("inpPersonRate").value = (p.rateEur !== "" && p.rateEur !== null && p.rateEur !== undefined && Number(p.rateEur) > 0) ? (Number(p.rateEur) * cur.rateFromEur).toFixed(2) : "";
@@ -1780,50 +1810,52 @@
         }
         updateProfileCollapseUi();
       }
-      function syncDeptInputValue() {
+      document.getElementById("btnAddDepartment").addEventListener("click", () => {
         const deptInp = document.getElementById("inpPersonDept");
-        if (!deptInp) return "";
-        const clean = deptInp.value.trim();
+        const clean = (deptInp.value || "").trim();
+        if (!clean) {
+          deptInp.focus();
+          showToast("✍️ Напиши име на отдел и натисни +");
+          return;
+        }
         const st = getPersonStore();
         if (!Array.isArray(st.departments)) st.departments = [];
-        if (clean && !st.departments.includes(clean)) {
+        if (!st.departments.includes(clean)) {
           st.departments.push(clean);
         }
         st.profile.dept = clean;
-        saveState();
-        return clean;
-      }
-
-      document.getElementById("inpPersonDept").addEventListener("change", () => {
-        syncDeptInputValue();
-        renderWeeklyShifts();
-      });
-
-      document.getElementById("btnAddDepartment").addEventListener("click", () => {
-        const deptInp = document.getElementById("inpPersonDept");
-        deptInp.focus();
-        const clean = syncDeptInputValue();
-        if (!clean) {
-          showToast("✍️ Цъкни и напиши име на отдел");
-          return;
-        }
-        renderProfileInputs();
-        renderWeeklyShifts();
-        showToast("✅ Отделът е запазен!");
-      });
-
-      document.getElementById("btnDelDepartment").addEventListener("click", () => {
-        const deptInp = document.getElementById("inpPersonDept");
-        const curDept = deptInp.value.trim();
-        const st = getPersonStore();
-        if (curDept) {
-          st.departments = getDepartments().filter(d => d !== curDept);
-        }
-        st.profile.dept = st.departments[0] || "";
         deptInp.value = "";
         saveState();
-        renderAll();
-        showToast("🗑️ Отделът е изчистен!");
+        renderProfileInputs();
+        renderWeeklyShifts();
+        showToast("✅ Отделът „" + clean + "“ е добавен!");
+      });
+
+      document.getElementById("profileDeptChips").addEventListener("click", e => {
+        const st = getPersonStore();
+        const depts = getDepartments();
+        const remBtn = e.target.closest("[data-remove-dept]");
+        if (remBtn) {
+          e.stopPropagation();
+          const idx = Number(remBtn.dataset.removeDept);
+          const removed = depts[idx];
+          st.departments = depts.filter((_, i) => i !== idx);
+          if (st.profile.dept === removed) st.profile.dept = st.departments[0] || "";
+          saveState();
+          renderProfileInputs();
+          renderWeeklyShifts();
+          showToast("🗑️ Отделът е премахнат");
+          return;
+        }
+        const selChip = e.target.closest("[data-select-dept]");
+        if (selChip) {
+          const idx = Number(selChip.dataset.selectDept);
+          st.profile.dept = depts[idx] || "";
+          document.getElementById("inpPersonDept").value = st.profile.dept;
+          saveState();
+          renderProfileInputs();
+          renderWeeklyShifts();
+        }
       });
 
       document.getElementById("btnSavePerson").addEventListener("click", () => {
@@ -1861,6 +1893,37 @@
       document.getElementById("shiftYearSelect").addEventListener("change", e => { state.selectedYear = Number(e.target.value); saveState(); renderAll(); });
       document.getElementById("shiftMonthSelect").addEventListener("change", e => { state.selectedMonth = e.target.value; saveState(); renderAll(); });
       document.getElementById("chkCarExtraMonth").addEventListener("change", e => { getPersonStore().carExtraEnabled = e.target.checked; saveState(); renderAll(); });
+      document.getElementById("inpCarBonusMonth").addEventListener("change", e => {
+        const st = getPersonStore();
+        if (!st.profile) st.profile = {};
+        st.profile.carBonusEur = toBaseEur(e.target.value) || 0;
+        saveState();
+        renderAll();
+      });
+      document.getElementById("topWeeklyAdvancesBar").addEventListener("change", e => {
+        const aInp = e.target.closest("[data-top-adv-amt]");
+        if (aInp) {
+          const st = getPersonStore();
+          const ymStr = `${state.selectedYear}-${String(state.selectedMonth).padStart(2, "0")}`;
+          const wIdx = Number(aInp.dataset.topAdvAmt), k = `${ymStr}|w${wIdx}`, cur = getWeekConfig(ymStr, wIdx);
+          cur.advAmountEur = toBaseEur(aInp.value) || 0;
+          if (cur.advAmountEur > 0) cur.advTaken = true;
+          st.weekConfigs[k] = cur;
+          saveState();
+          renderAll();
+          return;
+        }
+        const aChk = e.target.closest("[data-top-adv-chk]");
+        if (aChk) {
+          const st = getPersonStore();
+          const ymStr = `${state.selectedYear}-${String(state.selectedMonth).padStart(2, "0")}`;
+          const wIdx = Number(aChk.dataset.topAdvChk), k = `${ymStr}|w${wIdx}`, cur = getWeekConfig(ymStr, wIdx);
+          cur.advTaken = aChk.checked;
+          st.weekConfigs[k] = cur;
+          saveState();
+          renderAll();
+        }
+      });
       document.getElementById("chkRentDeductMonth").addEventListener("change", e => { getPersonStore().rentDeductEnabled = e.target.checked; saveState(); renderAll(); });
       document.getElementById("inpRentAmountMonth").addEventListener("change", e => { getPersonStore().rentAmountEur = toBaseEur(e.target.value); saveState(); renderAll(); });
 
@@ -1883,7 +1946,7 @@
         const ymStr = `${y}-${String(m).padStart(2, "0")}`;
         const daysInMonth = new Date(y, m, 0).getDate();
         const weeks = [];
-        let cur = [], workedDays = 0, hrsTotal = 0, workPayEur = 0;
+        let cur = [], workedDays = 0, offDays = 0, hrsTotal = 0, workPayEur = 0;
 
         for (let d = 1; d <= daysInMonth; d++) {
           const dt = new Date(y, m - 1, d);
@@ -1896,6 +1959,8 @@
             const h = Number(rec.hours || prof.hours || 0);
             hrsTotal += h;
             workPayEur += h * Number(prof.rateEur || 0);
+          } else if (rec && rec.status === "off") {
+            offDays++;
           }
           cur.push({ d, dow, isWk, dateStr, rec });
           if (dow === 0 || d === daysInMonth) {
@@ -1914,7 +1979,7 @@
         const rentDeductEur = st.rentDeductEnabled ? Number(st.rentAmountEur || 0) : 0;
         const netSalaryEur = workPayEur + carExtraEur - advancesEur - rentDeductEur;
 
-        return { ymStr, weeks, workedDays, hrsTotal, workPayEur, carExtraEur, advancesEur, rentDeductEur, netSalaryEur };
+        return { ymStr, weeks, workedDays, offDays, daysInMonth, hrsTotal, workPayEur, carExtraEur, advancesEur, rentDeductEur, netSalaryEur };
       }
 
       function computePersonMonthBudget(y, m, personKey) {
@@ -1939,7 +2004,8 @@
         const totalIncome = grossWorkPlusBonus + extraInc;
         const totalExpenses = rentEur + met.advancesEur + personalExp + personalSav;
         const netLeft = totalIncome - totalExpenses;
-        return { grossWorkPlusBonus, extraInc, totalIncome, rentEur, advancesEur: met.advancesEur, personalExp, totalExpenses, netLeft, workedDays: met.workedDays };
+        const nonWorkedDays = Math.max(0, met.daysInMonth - met.workedDays);
+        return { grossWorkPlusBonus, extraInc, totalIncome, rentEur, advancesEur: met.advancesEur, personalExp, totalExpenses, netLeft, workedDays: met.workedDays, offDays: met.offDays, nonWorkedDays };
       }
 
       function renderFamilyBar() {
@@ -1999,6 +2065,7 @@
                   <span style="color:var(--green);">+${formatMoney(bMe.totalIncome)}</span> • <span style="color:var(--red);">-${formatMoney(bMe.totalExpenses)}</span>
                 </div>
                 <div style="font-size:13px;font-weight:900;color:var(--primary);margin-top:2px;">${tr("netLbl")}: ${formatMoney(bMe.netLeft)}</div>
+                <div style="font-size:11px;color:var(--muted);margin-top:3px;">✅ Работни: <b style="color:var(--green);">${bMe.workedDays}</b> • 🛑 Неработни: <b style="color:var(--red);">${bMe.nonWorkedDays}</b></div>
               </div>
               <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:11px;padding:8px 10px;">
                 <div style="font-size:11px;color:var(--muted);font-weight:800;">👥 ${escapeHtml(partnerName)} (${String(m).padStart(2,"0")}.${y})</div>
@@ -2006,6 +2073,7 @@
                   <span style="color:var(--green);">+${formatMoney(bPartner.totalIncome)}</span> • <span style="color:var(--red);">-${formatMoney(bPartner.totalExpenses)}</span>
                 </div>
                 <div style="font-size:13px;font-weight:900;color:var(--primary);margin-top:2px;">${tr("netLbl")}: ${formatMoney(bPartner.netLeft)}</div>
+                <div style="font-size:11px;color:var(--muted);margin-top:3px;">✅ Работни: <b style="color:var(--green);">${bPartner.workedDays}</b> • 🛑 Неработни: <b style="color:var(--red);">${bPartner.nonWorkedDays}</b></div>
               </div>
               <div style="background:linear-gradient(135deg,#ecfdf5 0%,#eff6ff 100%);border:1.5px solid #6ee7b7;border-radius:11px;padding:8px 10px;">
                 <div style="font-size:11px;color:#065f46;font-weight:800;">${tr("budgetSharedTitle")} (${String(m).padStart(2,"0")}.${y})</div>
@@ -2030,9 +2098,25 @@
         const cur = getCurrencyObj();
 
         document.getElementById("chkCarExtraMonth").checked = !!st.carExtraEnabled;
-        document.getElementById("lblCarBonusVal").textContent = formatMoney(prof.carBonusEur);
+        document.getElementById("inpCarBonusMonth").value = Math.round((prof.carBonusEur || 0) * cur.rateFromEur);
         document.getElementById("chkRentDeductMonth").checked = !!st.rentDeductEnabled;
         document.getElementById("inpRentAmountMonth").value = Math.round((st.rentAmountEur || 0) * cur.rateFromEur);
+
+        const topAdvBox = document.getElementById("topWeeklyAdvancesBar");
+        if (topAdvBox) {
+          topAdvBox.innerHTML = `<div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:5px;">💵 Петъчни аванси по седмици (въведи и коригирай):</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;">
+              ${met.weeks.map((_, wIdx) => {
+                const wc = getWeekConfig(met.ymStr, wIdx);
+                const dispA = Math.round(wc.advAmountEur * cur.rateFromEur);
+                return `<div style="display:flex;align-items:center;gap:4px;background:${wc.advTaken ? "#fffbeb" : "#fff"};border:1px solid ${wc.advTaken ? "#f59e0b" : "var(--border)"};border-radius:8px;padding:4px 7px;">
+                  <input type="checkbox" data-top-adv-chk="${wIdx}" ${wc.advTaken ? "checked" : ""} />
+                  <span style="font-size:11px;font-weight:800;">Седм.${wIdx + 1}:</span>
+                  <input type="number" data-top-adv-amt="${wIdx}" value="${dispA}" step="10" style="width:62px;padding:2px 5px;border:1px solid var(--border);border-radius:6px;font-size:11.5px;font-weight:800;text-align:right;" />
+                </div>`;
+              }).join("")}
+            </div>`;
+        }
 
         document.getElementById("shiftKpiGrid").innerHTML = `
           <div class="kpi-box"><div class="kpi-lbl">${tr("kpiWorked")}</div><div class="kpi-val" style="color:var(--green);">${met.workedDays} ${tr("daysShort")} (${met.hrsTotal.toFixed(1)} ${tr("hrsShort")})</div></div>
@@ -2062,7 +2146,12 @@
               </div>
               <div class="field">
                 <label>${tr("lblWeekDept")}</label>
-                <input type="text" list="deptSuggestionsList" data-wk-dept-sel="${wIdx}" value="${escapeHtml(wcfg.dept)}" placeholder="Напиши отдел..." autocomplete="off" />
+                <select data-wk-dept-sel="${wIdx}">
+                  <option value="">— Избери отдел —</option>
+                  ${Array.from(new Set([...getDepartments(), wcfg.dept].filter(Boolean))).map(d =>
+                    `<option value="${escapeHtml(d)}" ${d === wcfg.dept ? "selected" : ""}>🏭 ${escapeHtml(d)}</option>`
+                  ).join("")}
+                </select>
               </div>
             </div>
             <div class="advance-pill ${wcfg.advTaken ? "taken" : ""}" data-adv-toggle="${wIdx}">
@@ -2161,7 +2250,9 @@
           document.getElementById("editDayStatus").value = rec.status || "ok";
           document.getElementById("editDayShift").value = rec.shift || "1";
           document.getElementById("editDayHours").value = rec.hours || Number(st.profile.hours) || 8;
-          document.getElementById("editDayDeptSelect").value = rec.dept || st.profile.dept || "";
+          const curD = rec.dept || st.profile.dept || "";
+          const allD = Array.from(new Set([...getDepartments(), curD].filter(Boolean)));
+          document.getElementById("editDayDeptSelect").innerHTML = `<option value="">— Избери отдел —</option>` + allD.map(d => `<option value="${escapeHtml(d)}" ${d === curD ? "selected" : ""}>🏭 ${escapeHtml(d)}</option>`).join("");
           document.getElementById("editDayModal").classList.add("open");
           return;
         }
@@ -2223,8 +2314,20 @@
       }
 
       document.getElementById("txDate").value = new Date().toISOString().slice(0, 10);
+      let currentTxFilter = "all";
+      document.getElementById("txFilterBar").addEventListener("click", e => {
+        const b = e.target.closest("[data-tx-filter]");
+        if (!b) return;
+        currentTxFilter = b.dataset.txFilter;
+        document.querySelectorAll("#txFilterBar [data-tx-filter]").forEach(x => {
+          x.className = x.dataset.txFilter === currentTxFilter ? "btn btn-primary btn-sm" : "btn btn-sm";
+        });
+        renderTransactions();
+      });
+
       document.getElementById("btnAddTx").addEventListener("click", () => {
         const type = document.getElementById("txType").value;
+        const txStatus = document.getElementById("txStatus").value || "actual";
         const recurring = document.getElementById("txRecurring").value;
         const rawAmt = parseFloat(document.getElementById("txAmount").value);
         const note = document.getElementById("txNote").value.trim() || "Движение";
@@ -2234,7 +2337,7 @@
         const amountEur = toBaseEur(rawAmt);
         const id = "tx_" + Date.now();
         const owner = state.activePerson || "me";
-        state.transactions = [{ id, owner, type, recurring, amountEur, note, date }, ...(state.transactions || [])];
+        state.transactions = [{ id, owner, type, txStatus, recurring, amountEur, note, date }, ...(state.transactions || [])];
         if (type === "expense") {
           state.expenses = [{ id: "exp_" + id, owner, store: note, amountEur, date, receiptId: "" }, ...(state.expenses || [])];
         }
@@ -2262,13 +2365,20 @@
           <div class="kpi-box"><div class="kpi-lbl">👥 ${escapeHtml(partnerName)} (${tr("netLbl")})</div><div class="kpi-val" style="color:var(--primary);">${formatMoney(bPartner.netLeft)}</div><div style="font-size:10.5px;color:var(--muted);">+${formatMoney(bPartner.totalIncome)} / -${formatMoney(bPartner.totalExpenses)}</div></div>
           <div class="kpi-box" style="background:#ecfdf5;border-color:#6ee7b7;"><div class="kpi-lbl">${tr("budgetSharedTitle")} (${tr("netLbl")})</div><div class="kpi-val" style="color:var(--green);">${formatMoney(sharedNet)}</div><div style="font-size:10.5px;color:#065f46;">+${formatMoney(sharedInc)} / -${formatMoney(sharedExp)}</div></div>
         `;
-        document.getElementById("txListContainer").innerHTML = (state.transactions || []).length ? state.transactions.map(t => {
+        const filteredTx = (state.transactions || []).filter(t => {
+          const stVal = t.txStatus || "actual";
+          if (currentTxFilter === "all") return true;
+          return stVal === currentTxFilter;
+        });
+        document.getElementById("txListContainer").innerHTML = filteredTx.length ? filteredTx.map(t => {
           const ownerTag = (t.owner === "partner") ? partnerName : meName;
+          const isPlanned = t.txStatus === "planned";
           return `
-          <div class="list-row">
+          <div class="list-row" style="${isPlanned ? "border-style:dashed;background:#fffbeb;" : ""}">
             <div>
               <strong>${escapeHtml(t.note)}</strong>
               <span style="font-size:10px;padding:2px 7px;border-radius:999px;background:#eff6ff;color:#1d4ed8;margin-left:4px;font-weight:700;">👤 ${escapeHtml(ownerTag)}</span>
+              <span class="tx-status-pill ${isPlanned ? "planned" : "actual"}" data-toggle-tx-status="${t.id}" style="cursor:pointer;" title="Натисни за смяна Планирано / Реално">${isPlanned ? "📅 Планирано" : "✅ Реално"}</span>
               ${t.recurring === "monthly" ? `<span style="font-size:10px;padding:2px 7px;border-radius:999px;background:#f5f3ff;color:#6d28d9;margin-left:4px;">🔁</span>` : ""}
               <div style="font-size:11px;color:var(--muted);">${escapeHtml(t.date)}</div>
             </div>
@@ -2283,6 +2393,17 @@
       }
 
       document.getElementById("txListContainer").addEventListener("click", e => {
+        const tog = e.target.closest("[data-toggle-tx-status]");
+        if (tog) {
+          const item = state.transactions.find(x => x.id === tog.dataset.toggleTxStatus);
+          if (item) {
+            item.txStatus = item.txStatus === "planned" ? "actual" : "planned";
+            saveState();
+            renderAll();
+            showToast(item.txStatus === "planned" ? "📅 Маркирано като Планирано" : "✅ Маркирано като Реално");
+          }
+          return;
+        }
         const ed = e.target.closest("[data-edit-tx]");
         if (ed) {
           const item = state.transactions.find(x => x.id === ed.dataset.editTx);
