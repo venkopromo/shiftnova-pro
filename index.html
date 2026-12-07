@@ -373,6 +373,12 @@
 
     <!-- TAB 3: EXPENSES & RECEIPTS -->
     <div id="tab-expenses" class="tab-pane hidden">
+      <div class="card" style="background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%);border-color:#bfdbfe;">
+        <div class="card-title">
+          <span id="expMonthSummaryTitle">📊 Месечен баланс: Заплата от предходен месец vs. Разходи за текущия месец</span>
+        </div>
+        <div class="kpi-grid" id="expensesMonthKpiGrid" style="margin-bottom:0;"></div>
+      </div>
       <div class="card">
         <div class="card-title"><span data-i18n="expTitle">🧾 Разходи &amp; Касови бележки (IndexedDB на телефона)</span></div>
         <div id="trialReceiptsNotice" class="hidden" style="background:#fff1f2;border:1.5px solid #fecdd3;color:#be123c;padding:10px;border-radius:12px;font-size:12px;font-weight:800;margin-bottom:10px;">
@@ -1984,6 +1990,9 @@
 
       function computePersonMonthBudget(y, m, personKey) {
         const ymStr = `${y}-${String(m).padStart(2, "0")}`;
+        let prevY = y, prevM = m - 1;
+        if (prevM === 0) { prevM = 12; prevY -= 1; }
+        const prevMet = computeMonthWork(prevY, prevM, personKey);
         const met = computeMonthWork(y, m, personKey);
         const st = getPersonStore(personKey);
         const rentEur = st.rentDeductEnabled ? Number(st.rentAmountEur || 0) : 0;
@@ -2000,9 +2009,10 @@
           }
         });
 
-        const grossWorkPlusBonus = met.workPayEur + met.carExtraEur;
+        // Заплатата за разполагане в текущия месец идва от предходния месец + авансите от текущия месец
+        const grossWorkPlusBonus = prevMet.netSalaryEur + met.advancesEur;
         const totalIncome = grossWorkPlusBonus + extraInc;
-        const totalExpenses = rentEur + met.advancesEur + personalExp + personalSav;
+        const totalExpenses = rentEur + personalExp + personalSav;
         const netLeft = totalIncome - totalExpenses;
         const nonWorkedDays = Math.max(0, met.daysInMonth - met.workedDays);
         return { grossWorkPlusBonus, extraInc, totalIncome, rentEur, advancesEur: met.advancesEur, personalExp, totalExpenses, netLeft, workedDays: met.workedDays, offDays: met.offDays, nonWorkedDays };
@@ -2471,14 +2481,96 @@
       });
 
       function renderExpenses() {
-        const list = state.expenses || [];
-        const tot = list.reduce((s, x) => s + (Number(x.amountEur) || 0), 0);
-        document.getElementById("expensesTotalBadge").textContent = `${tr("totalPrefix")}: -${formatMoney(tot)}`;
+        ensurePartnerData();
+        const y = Number(state.selectedYear);
+        const m = Number(state.selectedMonth);
+        const ymStr = `${y}-${String(m).padStart(2, "0")}`;
+        let prevY = y, prevM = m - 1;
+        if (prevM === 0) { prevM = 12; prevY -= 1; }
+        const prevYmStr = `${String(prevM).padStart(2, "0")}.${prevY}`;
+        const curYmDisp = `${String(m).padStart(2, "0")}.${y}`;
 
-        document.getElementById("expensesListContainer").innerHTML = list.length ? list.map(ex => `
-          <div class="list-row">
+        const prevMetMe = computeMonthWork(prevY, prevM, "me");
+        const prevMetPartner = computeMonthWork(prevY, prevM, "partner");
+        const curMetMe = computeMonthWork(y, m, "me");
+        const curMetPartner = computeMonthWork(y, m, "partner");
+
+        const meName = (state.profile && state.profile.name && state.profile.name.trim()) ? state.profile.name.trim() : tr("lblMeLabel");
+        const partnerName = (state.partnerData.profile && state.partnerData.profile.name && state.partnerData.profile.name.trim()) ? state.partnerData.profile.name.trim() : tr("lblPartnerLabel");
+
+        // Заплата от предходния месец (взима се в текущия месец)
+        const prevSalaryMe = prevMetMe.netSalaryEur;
+        const prevSalaryPartner = prevMetPartner.netSalaryEur;
+        const totalPrevSalary = prevSalaryMe + prevSalaryPartner;
+
+        // Разходи за конкретния (текущия) месец
+        const allList = state.expenses || [];
+        const monthList = allList.filter(ex => (ex.date || "").startsWith(ymStr));
+
+        let monthTxExpenses = 0;
+        let monthExtraIncome = 0;
+        (state.transactions || []).forEach(t => {
+          const matchesMonth = (t.date || "").startsWith(ymStr) || t.recurring === "monthly";
+          if (matchesMonth) {
+            if (t.type === "expense") monthTxExpenses += Number(t.amountEur || 0);
+            else if (t.type === "income") monthExtraIncome += Number(t.amountEur || 0);
+          }
+        });
+
+        // Ако има разходи в state.expenses без запис в transactions, добавяме и тях
+        const txIds = new Set((state.transactions || []).map(t => t.id));
+        monthList.forEach(ex => {
+          if (!txIds.has("tx_" + ex.id) && !txIds.has(String(ex.id).replace(/^exp_/, ""))) {
+            monthTxExpenses += Number(ex.amountEur || 0);
+          }
+        });
+
+        const curRentMe = state.rentDeductEnabled ? Number(state.rentAmountEur || 0) : 0;
+        const curRentPartner = state.partnerData.rentDeductEnabled ? Number(state.partnerData.rentAmountEur || 0) : 0;
+        const totalCurRent = curRentMe + curRentPartner;
+        const totalCurAdvances = curMetMe.advancesEur + curMetPartner.advancesEur;
+
+        const totalCurExpenses = monthTxExpenses + totalCurRent;
+        const availableBudget = totalPrevSalary + monthExtraIncome;
+        const remainingAfterExp = availableBudget - totalCurExpenses;
+
+        const titleEl = document.getElementById("expMonthSummaryTitle");
+        if (titleEl) {
+          titleEl.textContent = `📊 Разходи за ${curYmDisp} • Заплата от предходен месец (${prevYmStr})`;
+        }
+
+        const kpiGrid = document.getElementById("expensesMonthKpiGrid");
+        if (kpiGrid) {
+          kpiGrid.innerHTML = `
+            <div class="kpi-box" style="background:#ecfdf5;border-color:#6ee7b7;">
+              <div class="kpi-lbl">💰 Заплата от предх. месец (${prevYmStr})</div>
+              <div class="kpi-val" style="color:var(--green);">+${formatMoney(totalPrevSalary)}</div>
+              <div style="font-size:10.5px;color:#065f46;margin-top:2px;">👤 ${escapeHtml(meName)}: ${formatMoney(prevSalaryMe)} • 👥 ${escapeHtml(partnerName)}: ${formatMoney(prevSalaryPartner)}</div>
+            </div>
+            <div class="kpi-box" style="background:#fff1f2;border-color:#fecdd3;">
+              <div class="kpi-lbl">💸 Разходи за ${curYmDisp}</div>
+              <div class="kpi-val" style="color:var(--red);">-${formatMoney(totalCurExpenses)}</div>
+              <div style="font-size:10.5px;color:#9f1239;margin-top:2px;">🧾 Бележки/сметки: -${formatMoney(monthTxExpenses)}${totalCurRent > 0 ? ` • 🏠 Наем: -${formatMoney(totalCurRent)}` : ""}</div>
+            </div>
+            <div class="kpi-box" style="background:#eff6ff;border-color:#93c5fd;">
+              <div class="kpi-lbl">🏦 Остатък за ${curYmDisp}</div>
+              <div class="kpi-val" style="color:${remainingAfterExp >= 0 ? "var(--primary)" : "var(--red)"};">${formatMoney(remainingAfterExp)}</div>
+              <div style="font-size:10.5px;color:var(--muted);margin-top:2px;">${monthExtraIncome > 0 ? `+Доп. приходи: ${formatMoney(monthExtraIncome)} • ` : ""}Аванси ${curYmDisp}: ${formatMoney(totalCurAdvances)}</div>
+            </div>
+          `;
+        }
+
+        const monthTot = monthList.reduce((s, x) => s + (Number(x.amountEur) || 0), 0);
+        const allTot = allList.reduce((s, x) => s + (Number(x.amountEur) || 0), 0);
+        document.getElementById("expensesTotalBadge").textContent = `${curYmDisp}: -${formatMoney(monthTot)} (${tr("totalPrefix")}: -${formatMoney(allTot)})`;
+
+        document.getElementById("expensesListContainer").innerHTML = allList.length ? allList.map(ex => {
+          const isCurrentMonth = (ex.date || "").startsWith(ymStr);
+          return `
+          <div class="list-row" style="${isCurrentMonth ? "border-color:#fca5a5;background:#fffafb;" : "opacity:0.78;"}">
             <div>
               <strong>🧾 ${escapeHtml(ex.store)}</strong>
+              ${isCurrentMonth ? `<span style="font-size:10px;padding:2px 7px;border-radius:999px;background:#fee2e2;color:#b91c1c;margin-left:4px;font-weight:800;">${curYmDisp}</span>` : ""}
               <div style="font-size:11px;color:var(--muted);">${escapeHtml(ex.date)} ${ex.receiptName ? "• 📎 " + escapeHtml(ex.receiptName) : ""}</div>
             </div>
             <div style="display:flex;align-items:center;gap:6px;">
@@ -2487,7 +2579,8 @@
               <button type="button" class="btn btn-sm btn-danger" data-del-exp="${ex.id}" data-del-rcp="${ex.receiptId || ""}">✕</button>
             </div>
           </div>
-        `).join("") : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px;">${tr("noExpenses")}</div>`;
+        `;
+        }).join("") : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px;">${tr("noExpenses")}</div>`;
       }
 
       document.getElementById("expensesListContainer").addEventListener("click", async e => {

@@ -1,12 +1,25 @@
 {
-  "name": "ShiftNova AI • Europe Edition",
+  "name": "ShiftNova AI — Europe Edition",
   "short_name": "ShiftNova AI",
+  "description": "Интелигентен асистент за смени, заплати, касови бележки, мулти-акаунти и европейски минимални заплати.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#f1f5f9",
   "theme_color": "#0284c7",
   "icons": [
-    { "src": "./icon-192.svg", "sizes": "192x192", "type": "image/svg+xml" },
-    { "src": "./icon-512.svg", "sizes": "512x512", "type": "image/svg+xml" }
+    {
+      "src": "./icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }
