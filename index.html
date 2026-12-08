@@ -570,7 +570,7 @@
               <div style="font-size:24px;font-weight:900;margin:6px 0;">2.99 € <span data-i18n="perMonthBadge" style="font-size:12px;">/ 30 дни</span></div>
               <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:10px;"><span data-i18n="pl1m1">✓ Пълен PRO достъп за 30 дни</span><br><span data-i18n="pl1m2">✓ Бележки, прогнози, пазар, МРЗ и цели</span><br><span data-i18n="pl1m3">✓ JSON архив и ИИ обучение</span></div>
             </div>
-            <a class="btn btn-sm" href="https://revolut.me/venelin4dm" target="_blank" rel="noopener" style="width:100%;text-align:center;background:#16a34a;color:#fff;">🔹 Revolut • 2.99 €</a>
+            <button type="button" class="btn btn-sm" data-buy-plan="1M" data-buy-price="2.99 €" data-buy-label="PRO 1 Month (30 дни)" style="width:100%;text-align:center;background:#16a34a;color:#fff;">💳 Купи PRO • 2.99 €</button>
           </div>
           <div id="planCard1Y" style="background:#eff6ff;border:2px solid var(--primary);border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
@@ -578,7 +578,7 @@
               <div style="font-size:24px;font-weight:900;margin:6px 0;">14.99 € <span data-i18n="perYearBadge" style="font-size:12px;">/ год.</span></div>
               <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:10px;"><span data-i18n="pl1y1">✓ Всички PRO функции за 365 дни</span><br><span data-i18n="pl1y2">✓ Неограничени бележки и ИИ прогнози</span><br><span data-i18n="pl1y3">✓ Приоритетни обновления</span></div>
             </div>
-            <a class="btn btn-primary btn-sm" href="https://revolut.me/venelin4dm" target="_blank" rel="noopener" style="width:100%;text-align:center;">🔹 Revolut • 14.99 €</a>
+            <button type="button" class="btn btn-primary btn-sm" data-buy-plan="1Y" data-buy-price="14.99 €" data-buy-label="PRO 1 Year (365 дни)" style="width:100%;text-align:center;">💳 Купи PRO • 14.99 €</button>
           </div>
           <div id="planCardLifetime" style="background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
@@ -586,7 +586,7 @@
               <div style="font-size:24px;font-weight:900;margin:6px 0;">50.00 € <span data-i18n="oneTimeBadge" style="font-size:12px;">еднокр.</span></div>
               <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:10px;"><span data-i18n="plLife1">✓ Безсрочен доживотен PRO ключ</span><br><span data-i18n="plLife2">✓ Всички модули + бъдещи екстри завинаги</span><br><span data-i18n="plLife3">✓ Директна поддръжка по имейл</span></div>
             </div>
-            <a class="btn btn-cyber btn-sm" href="https://revolut.me/venelin4dm" target="_blank" rel="noopener" style="width:100%;text-align:center;">🔹 Revolut • 50.00 €</a>
+            <button type="button" class="btn btn-cyber btn-sm" data-buy-plan="LIFE" data-buy-price="50.00 €" data-buy-label="PRO Lifetime (Безсрочен)" style="width:100%;text-align:center;">💳 Купи PRO • 50.00 €</button>
           </div>
         </div>
 
@@ -614,10 +614,10 @@
         </div>
 
         <div id="orderLicenseSection">
-          <div style="font-size:13px;font-weight:900;margin-bottom:8px;" data-i18n="orderKeyTitle">Поръчай лицензен ключ:</div>
+          <div style="font-size:13px;font-weight:900;margin-bottom:8px;" data-i18n="orderKeyTitle">Поръчай лицензен ключ (с имена и имейл за доставка):</div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
-            <a class="btn btn-primary" href="https://revolut.me/venelin4dm" target="_blank" rel="noopener">🔹 Revolut Pay</a>
-            <a class="btn btn-cyber" href="mailto:shiftnova.support@gmail.com?subject=ShiftNova%20AI%20PRO%20License" target="_blank" rel="noopener" data-i18n="btnOrderEmail">✉️ Поръчка по Email</a>
+            <button type="button" class="btn btn-primary" data-buy-plan="1Y" data-buy-price="14.99 €" data-buy-label="PRO 1 Year (365 дни)">💳 Поръчай &amp; Плати PRO</button>
+            <a class="btn btn-cyber" href="./checkout.html" target="_blank" rel="noopener">🌐 Страница за поръчка (Checkout)</a>
           </div>
         </div>
       </div>
@@ -752,6 +752,52 @@
       </div>
       <button type="button" class="btn btn-primary" style="width:100%;margin-bottom:10px;" id="btnSaveAiRule">+ Научи ИИ</button>
       <div class="item-list" id="aiRulesList"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: BUY PRO CHECKOUT (NAME + EMAIL + PAY) -->
+  <div class="modal-backdrop" id="buyProCheckoutModal">
+    <div class="modal-card">
+      <div class="card-title">
+        <span>💳 Покупка на ShiftNova AI PRO</span>
+        <button type="button" class="btn btn-sm" id="btnCloseBuyCheckout">✕</button>
+      </div>
+      <div style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:12px;padding:10px 12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:11px;font-weight:800;color:var(--muted);">ИЗБРАН ПЛАН</div>
+          <div id="checkoutPlanName" style="font-size:14px;font-weight:900;color:var(--primary);">PRO 1 Year (365 дни)</div>
+        </div>
+        <div id="checkoutPlanPrice" style="font-size:20px;font-weight:900;color:var(--text);">14.99 €</div>
+      </div>
+
+      <div class="field" style="margin-bottom:9px;">
+        <label>👤 Име и Фамилия (задължително) *</label>
+        <input type="text" id="checkoutBuyerName" placeholder="Въведи име и фамилия..." required />
+      </div>
+      <div class="field" style="margin-bottom:9px;">
+        <label>✉️ Имейл за получаване на PRO ключа (задължително) *</label>
+        <input type="email" id="checkoutBuyerEmail" placeholder="name@example.com" required />
+      </div>
+      <div class="field" style="margin-bottom:11px;">
+        <label>💳 Избери план</label>
+        <select id="checkoutPlanSelect">
+          <option value="1M" data-price="2.99 €" data-label="PRO 1 Month (30 дни)">PRO 1 Month (30 дни) — 2.99 €</option>
+          <option value="1Y" data-price="14.99 €" data-label="PRO 1 Year (365 дни)" selected>PRO 1 Year (365 дни) — 14.99 €</option>
+          <option value="LIFE" data-price="50.00 €" data-label="PRO Lifetime (Безсрочен)">PRO Lifetime (Безсрочен) — 50.00 €</option>
+        </select>
+      </div>
+
+      <div id="checkoutOrderSummaryBox" class="hidden" style="background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:12px;padding:10px;margin-bottom:10px;font-size:12px;color:#065f46;"></div>
+
+      <button type="button" class="btn btn-primary" style="width:100%;padding:12px;font-size:14px;margin-bottom:8px;" id="btnProceedToPay">
+        💳 Плати сега (Revolut Pay)
+      </button>
+      <button type="button" class="btn btn-sm" style="width:100%;" id="btnSendOrderByEmailOnly">
+        ✉️ Изпрати поръчката и по Email
+      </button>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px;text-align:center;">
+        🔒 Заявката се записва с твоите имена и имейл, за да получиш лицензния си ключ <b>SNPRO-...</b> веднага след плащане.
+      </div>
     </div>
   </div>
 
@@ -1486,7 +1532,116 @@
           if (record.revoked === true || (record.deviceId && record.deviceId !== deviceId)) {
             localStorage.removeItem(RETAIL_LICENSE_KEY);
             localStorage.removeItem(RETAIL_LICENSE_KEY + "_activated_at");
-            updateLicenseUi();
+      
+      // BUY PRO CHECKOUT MODAL (NAME + EMAIL + PAY)
+      let currentCheckoutTier = "1Y";
+      function updateCheckoutModalDisplay() {
+        const sel = document.getElementById("checkoutPlanSelect");
+        const opt = sel.options[sel.selectedIndex];
+        currentCheckoutTier = sel.value;
+        document.getElementById("checkoutPlanName").textContent = opt.getAttribute("data-label") || sel.value;
+        document.getElementById("checkoutPlanPrice").textContent = opt.getAttribute("data-price") || "";
+      }
+
+      function openBuyCheckoutModal(tier) {
+        const sel = document.getElementById("checkoutPlanSelect");
+        if (tier && ["1M", "1Y", "LIFE"].includes(tier)) {
+          sel.value = tier;
+        }
+        updateCheckoutModalDisplay();
+        const savedName = (state.profile && state.profile.name) || "";
+        const nameInp = document.getElementById("checkoutBuyerName");
+        if (!nameInp.value && savedName) nameInp.value = savedName;
+        document.getElementById("checkoutOrderSummaryBox").classList.add("hidden");
+        document.getElementById("buyProCheckoutModal").classList.add("open");
+      }
+
+      document.addEventListener("click", e => {
+        const btn = e.target.closest("[data-buy-plan]");
+        if (btn) {
+          openBuyCheckoutModal(btn.getAttribute("data-buy-plan"));
+        }
+      });
+
+      document.getElementById("checkoutPlanSelect").addEventListener("change", updateCheckoutModalDisplay);
+      document.getElementById("btnCloseBuyCheckout").addEventListener("click", () => {
+        document.getElementById("buyProCheckoutModal").classList.remove("open");
+      });
+
+      function validateCheckoutForm() {
+        const fullName = document.getElementById("checkoutBuyerName").value.trim();
+        const email = document.getElementById("checkoutBuyerEmail").value.trim();
+        if (fullName.length < 2) {
+          showToast("⚠️ Моля, въведи своите Име и Фамилия!");
+          document.getElementById("checkoutBuyerName").focus();
+          return null;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showToast("⚠️ Моля, въведи валиден Email адрес!");
+          document.getElementById("checkoutBuyerEmail").focus();
+          return null;
+        }
+        const sel = document.getElementById("checkoutPlanSelect");
+        const opt = sel.options[sel.selectedIndex];
+        const planLabel = opt.getAttribute("data-label") || sel.value;
+        const planPrice = opt.getAttribute("data-price") || "";
+        const orderId = "ORD-" + Date.now().toString(36).toUpperCase();
+        return { orderId, tier: sel.value, planLabel, planPrice, fullName, email };
+      }
+
+      async function saveOrderToFirebase(order) {
+        try {
+          await fetch(`${FIREBASE_LICENSES_URL}/pro_orders/${encodeURIComponent(order.orderId)}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              orderId: order.orderId,
+              tier: order.tier,
+              planLabel: order.planLabel,
+              planPrice: order.planPrice,
+              buyerName: order.fullName,
+              buyerEmail: order.email,
+              deviceId: getOrCreateDeviceId(),
+              status: "pending_payment",
+              createdAt: Date.now()
+            })
+          });
+        } catch (e) {}
+      }
+
+      document.getElementById("btnProceedToPay").addEventListener("click", async () => {
+        const order = validateCheckoutForm();
+        if (!order) return;
+
+        const btn = document.getElementById("btnProceedToPay");
+        btn.disabled = true;
+        showToast("⏳ Регистриране на поръчката...");
+        await saveOrderToFirebase(order);
+        btn.disabled = false;
+
+        const sumBox = document.getElementById("checkoutOrderSummaryBox");
+        sumBox.classList.remove("hidden");
+        sumBox.innerHTML = `✅ <b>Поръчка ${escapeHtml(order.orderId)} е записана!</b><br>Клиент: <b>${escapeHtml(order.fullName)}</b> (${escapeHtml(order.email)})<br>План: <b>${escapeHtml(order.planLabel)} — ${escapeHtml(order.planPrice)}</b><br>Моля, въведи <b>${escapeHtml(order.email)}</b> в бележката при плащане в Revolut.`;
+
+        window.open("https://revolut.me/venelin4dm", "_blank", "noopener");
+      });
+
+      document.getElementById("btnSendOrderByEmailOnly").addEventListener("click", async () => {
+        const order = validateCheckoutForm();
+        if (!order) return;
+        await saveOrderToFirebase(order);
+        const subj = encodeURIComponent(`ShiftNova AI PRO Order [${order.orderId}] - ${order.planLabel}`);
+        const body = encodeURIComponent(
+          `Order ID: ${order.orderId}\n` +
+          `Plan: ${order.planLabel} (${order.planPrice})\n` +
+          `Full Name: ${order.fullName}\n` +
+          `Email: ${order.email}\n` +
+          `Payment: Revolut Pay (https://revolut.me/venelin4dm)`
+        );
+        window.open(`mailto:shiftnova.support@gmail.com?subject=${subj}&body=${body}`, "_blank", "noopener");
+      });
+
+      updateLicenseUi();
             renderAll();
             showToast("⚠️ Лицензът е деактивиран или преместен на друго устройство.");
             return;

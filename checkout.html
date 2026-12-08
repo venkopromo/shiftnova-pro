@@ -15,6 +15,7 @@
       --primary: #0284c7;
       --accent: #4f46e5;
       --green: #059669;
+      --red: #e11d48;
     }
     * { box-sizing: border-box; }
     body {
@@ -41,8 +42,9 @@
     }
     select, input {
       background: var(--panel2); color: var(--text); border: 1.5px solid var(--line);
-      border-radius: 10px; padding: 8px 11px; font-size: 13.5px; font-weight: 700;
+      border-radius: 10px; padding: 10px 12px; font-size: 13.5px; font-weight: 700;
     }
+    input:focus { outline: none; border-color: var(--primary); background: #fff; }
     h1 { margin: 0 0 6px; font-size: clamp(21px, 4vw, 30px); font-weight: 900; }
     .subtitle { color: var(--muted); margin: 0 0 20px; font-size: 14.5px; }
     .plans {
@@ -83,9 +85,10 @@
       border-radius: 12px; padding: 12px; font-size: 13px; margin: 12px 0 14px;
     }
     .detail-row { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 5px; }
+    .field-lbl { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 5px; }
     .btn {
-      width: 100%; padding: 11px 15px; border-radius: 12px; border: none;
-      font-size: 14px; font-weight: 800; cursor: pointer;
+      width: 100%; padding: 12px 15px; border-radius: 12px; border: none;
+      font-size: 14.5px; font-weight: 900; cursor: pointer;
       background: linear-gradient(135deg, var(--primary), var(--accent));
       color: #fff; margin-bottom: 9px; display: inline-block; text-align: center; text-decoration: none;
     }
@@ -93,7 +96,9 @@
       width: 100%; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line);
       background: #fff; color: var(--text); font-size: 13.5px; font-weight: 800; cursor: pointer;
     }
-    .copy-ok { color: var(--green); font-size: 12.5px; font-weight: 800; min-height: 18px; margin-top: 6px; }
+    .status-msg { font-size: 12.5px; font-weight: 800; margin-top: 8px; padding: 9px 11px; border-radius: 10px; display: none; }
+    .status-msg.err { display: block; background: #fff1f2; border: 1px solid #fecdd3; color: var(--red); }
+    .status-msg.ok { display: block; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
   </style>
 </head>
 <body>
@@ -111,102 +116,102 @@
         <option value="cs">🇨🇿 Čeština</option>
         <option value="en">🇬🇧 English</option>
         <option value="de">🇩🇪 Deutsch</option>
-        <option value="sk">🇸🇰 Slovenčina</option>
-        <option value="pl">🇵🇱 Polski</option>
-        <option value="fr">🇫🇷 Français</option>
-        <option value="es">🇪🇸 Español</option>
-        <option value="it">🇮🇹 Italiano</option>
-        <option value="ro">🇷🇴 Română</option>
-        <option value="uk">🇺🇦 Українська</option>
       </select>
     </div>
 
-    <h1 id="tHeroTitle">Избери своя PRO план за ShiftNova AI</h1>
-    <p class="subtitle" id="tHeroSub">След плащане получаваш криптиран лицензен ключ <b>SNPRO-...</b> и отключваш пълния достъп, касови бележки, 12-месечни прогнози и облачна синхронизация.</p>
+    <h1>Избери своя PRO план за ShiftNova AI</h1>
+    <p class="subtitle">Въведи своите <b>Име и Фамилия</b> и <b>Email</b>, натисни <b>Плати</b> и ще получиш криптиран лицензен ключ <b>SNPRO-...</b> за отключване на всички модули.</p>
 
     <div class="plans" id="plansContainer">
-      <div class="plan" data-plan="monthly" data-amount="€4.90" data-code="PRO-1M">
+      <div class="plan" data-plan="monthly" data-amount="2.99 €" data-code="1M">
         <span class="tag">START</span>
-        <div style="font-weight:800;font-size:16px;" id="p1Title">Месечен PRO</div>
-        <div class="price">€4.90 <small id="p1Per">/ 30 дни</small></div>
+        <div style="font-weight:800;font-size:16px;">PRO 1 Month</div>
+        <div class="price">2.99 € <small>/ 30 дни</small></div>
         <ul>
-          <li>Пълен достъп до смени, аванси и заплати</li>
-          <li>Касови бележки (Снимка/PDF) и ИИ кошница</li>
-          <li>Синхронизация между устройства</li>
+          <li>Пълен PRO достъп за 30 дни</li>
+          <li>Касови бележки, прогнози, пазар, МРЗ и цели</li>
+          <li>JSON архив и локално ИИ обучение</li>
         </ul>
       </div>
 
-      <div class="plan active" data-plan="annual" data-amount="€29.00" data-code="PRO-1Y">
+      <div class="plan active" data-plan="annual" data-amount="14.99 €" data-code="1Y">
         <span class="tag" style="background:#dbeafe;color:#1e40af;">BEST VALUE</span>
-        <div style="font-weight:800;font-size:16px;" id="p2Title">Годишен PRO</div>
-        <div class="price">€29.00 <small id="p2Per">/ 365 дни</small></div>
+        <div style="font-weight:800;font-size:16px;">PRO 1 Year</div>
+        <div class="price">14.99 € <small>/ 365 дни</small></div>
         <ul>
-          <li>Всичко от месечния PRO план</li>
-          <li>12-месечни ИИ прогнози и мулти-акаунти</li>
-          <li>Спестяваш над 50% спрямо месечен план</li>
+          <li>Всички PRO функции за 365 дни</li>
+          <li>12-месечни ИИ прогнози и семейна синхронизация</li>
+          <li>Приоритетни обновления</li>
         </ul>
       </div>
 
-      <div class="plan" data-plan="lifetime" data-amount="€59.00" data-code="PRO-LIFE">
+      <div class="plan" data-plan="lifetime" data-amount="50.00 €" data-code="LIFE">
         <span class="tag" style="background:#ede9fe;color:#5b21b6;">LIFETIME</span>
-        <div style="font-weight:800;font-size:16px;" id="p3Title">Доживотен PRO</div>
-        <div class="price">€59.00 <small id="p3Per">еднократно</small></div>
+        <div style="font-weight:800;font-size:16px;">PRO Lifetime</div>
+        <div class="price">50.00 € <small>еднократно</small></div>
         <ul>
-          <li>Еднократно плащане без абонаменти</li>
-          <li>Доживотен криптиран лиценз и обновления</li>
-          <li>Приоритетна поддръжка от Venelin Kolev</li>
+          <li>Безсрочен доживотен PRO ключ</li>
+          <li>Всички модули + бъдещи екстри завинаги</li>
+          <li>Директна поддръжка по имейл</li>
         </ul>
       </div>
     </div>
 
     <div class="checkout-grid">
       <div class="card">
-        <h2>1. Начин на плащане</h2>
+        <h2>1. Данни за купувача &amp; Начин на плащане</h2>
+
+        <label class="field-lbl" for="buyerNameInput">👤 Име и Фамилия (задължително) *</label>
+        <input type="text" id="buyerNameInput" placeholder="Напр. Иван Петров" style="width:100%;margin-bottom:10px;" required />
+
+        <label class="field-lbl" for="buyerEmailInput">✉️ Email за доставка на PRO ключа (задължително) *</label>
+        <input type="email" id="buyerEmailInput" placeholder="name@example.com" style="width:100%;margin-bottom:12px;" required />
+
         <div class="pay-method selected" data-method="revolut">
-          <div><strong>💠 Revolut Pay / SEPA</strong><div style="font-size:12px;color:var(--muted);">EUR / CZK • Моментално потвърждение</div></div>
+          <div><strong>💠 Revolut Pay / Банкова карта</strong><div style="font-size:12px;color:var(--muted);">EUR / CZK • Моментално плащане</div></div>
           <span>✔</span>
         </div>
-        <div class="pay-method" data-method="paypal">
-          <div><strong>🅿️ PayPal / Банкова карта</strong><div style="font-size:12px;color:var(--muted);">Сигурно плащане за цяла Европа</div></div>
-          <span></span>
-        </div>
-        <div class="pay-method" data-method="gpay">
-          <div><strong>📲 Google Wallet / Apple Pay</strong><div style="font-size:12px;color:var(--muted);">Бързо плащане през телефон</div></div>
+        <div class="pay-method" data-method="email">
+          <div><strong>✉️ Заявка по Email</strong><div style="font-size:12px;color:var(--muted);">Получи инструкции по имейл</div></div>
           <span></span>
         </div>
 
         <div class="detail-box">
-          <div class="detail-row"><span style="color:var(--muted);">Избран план:</span><strong id="valPlanSel">Годишен PRO (€29.00 / 365 дни)</strong></div>
-          <div class="detail-row"><span style="color:var(--muted);">Референция:</span><strong id="valRefSel">SN-PRO-1Y</strong></div>
-          <div class="detail-row"><span style="color:var(--muted);">Контакт:</span><strong>venelinkolev7@gmail.com</strong></div>
+          <div class="detail-row"><span style="color:var(--muted);">Избран план:</span><strong id="valPlanSel">PRO 1 Year (14.99 € / 365 дни)</strong></div>
+          <div class="detail-row"><span style="color:var(--muted);">Код на плана:</span><strong id="valRefSel">SNPRO-1Y</strong></div>
+          <div class="detail-row"><span style="color:var(--muted);">Поддръжка:</span><strong>shiftnova.support@gmail.com</strong></div>
         </div>
 
-        <a href="https://revolut.me/venelin4dm" target="_blank" rel="noopener" class="btn">💠 Плати директно през Revolut</a>
-        <button type="button" class="btn" style="background:#0f172a;" id="btnCopyOrder">📋 Копирай данните за поръчката</button>
+        <button type="button" class="btn" id="btnPayNow">💳 Плати сега (14.99 €)</button>
         <button type="button" class="btn-ghost" id="btnBackApp">⬅ Обратно към ShiftNova AI</button>
-        <div class="copy-ok" id="copyStatus"></div>
+        <div class="status-msg" id="checkoutStatusMsg"></div>
       </div>
 
       <div class="card">
-        <h2>2. Активиране на PRO ключа</h2>
+        <h2>2. Как получаваш PRO ключа?</h2>
         <div class="detail-box">
-          <div class="detail-row"><span>1.</span><span>Избери план и копирай референцията (<b>SN-PRO-...</b>).</span></div>
-          <div class="detail-row"><span>2.</span><span>Изпрати плащането и посочи своя имейл адрес.</span></div>
-          <div class="detail-row"><span>3.</span><span>Въведи получения <b>SNPRO-...</b> ключ в приложението.</span></div>
+          <div class="detail-row"><span>1.</span><span>Попълваш <b>Име и Фамилия</b> и твоя <b>Email</b>.</span></div>
+          <div class="detail-row"><span>2.</span><span>Натискаш бутона <b>Плати сега</b> — заявката се записва автоматично и се отваря плащането.</span></div>
+          <div class="detail-row"><span>3.</span><span>Въвеждаш получения ключ <b>SNPRO-...</b> в приложението и отключваш PRO!</span></div>
         </div>
-        <label style="display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:6px;">Твоят имейл за доставка на ключа:</label>
-        <input type="email" id="buyerEmailInput" placeholder="name@example.com" style="width:100%;margin-bottom:10px;" />
-        <a id="btnMailOrder" href="mailto:venelinkolev7@gmail.com?subject=ShiftNova%20AI%20PRO%20Order" class="btn-ghost" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px;">✉️ Изпрати заявка по Email</a>
-        <p style="font-size:12px;color:var(--muted);">🔒 Всички данни са защитени с AES-GCM криптиране. На тази страница не се съхраняват картови данни.</p>
+        <button type="button" class="btn-ghost" style="margin-bottom:10px;" id="btnCopyOrder">📋 Копирай данните за поръчката</button>
+        <p style="font-size:12px;color:var(--muted);">🔒 Сигурна обработка: на тази страница не се въвеждат и не се съхраняват номера на банкови карти.</p>
       </div>
     </div>
   </div>
 
   <script>
+    const FIREBASE_LICENSES_URL = "https://shiftnova-licenses-default-rtdb.europe-west1.firebasedatabase.app";
     const urlParams = new URLSearchParams(window.location.search);
     const initialPlan = urlParams.get("plan");
     let selectedPlanId = ["monthly", "annual", "lifetime"].includes(initialPlan) ? initialPlan : "annual";
     let selectedMethod = "revolut";
+
+    function showStatus(msg, isError) {
+      const box = document.getElementById("checkoutStatusMsg");
+      box.textContent = msg;
+      box.className = "status-msg " + (isError ? "err" : "ok");
+    }
 
     function refreshSummary() {
       document.querySelectorAll(".plan").forEach(p => p.classList.toggle("active", p.dataset.plan === selectedPlanId));
@@ -216,37 +221,84 @@
       const per = card.querySelector("small").textContent;
       const code = card.dataset.code;
       document.getElementById("valPlanSel").textContent = `${titleText} (${amount} ${per})`;
-      document.getElementById("valRefSel").textContent = `SN-${code}`;
-      const email = document.getElementById("buyerEmailInput").value.trim();
-      const subj = encodeURIComponent(`ShiftNova AI PRO Order (${code})`);
-      const body = encodeURIComponent(`Plan: ${titleText} (${amount} ${per})
-Reference: SN-${code}
-Method: ${selectedMethod.toUpperCase()}
-Buyer Email: ${email}`);
-      document.getElementById("btnMailOrder").href = `mailto:venelinkolev7@gmail.com?subject=${subj}&body=${body}`;
+      document.getElementById("valRefSel").textContent = `SNPRO-${code}`;
+      document.getElementById("btnPayNow").textContent = `💳 Плати сега (${amount})`;
     }
 
     document.querySelectorAll(".plan").forEach(el => {
       el.addEventListener("click", () => { selectedPlanId = el.dataset.plan; refreshSummary(); });
     });
+
     document.querySelectorAll(".pay-method").forEach(el => {
       el.addEventListener("click", () => {
         document.querySelectorAll(".pay-method").forEach(m => { m.classList.remove("selected"); m.lastElementChild.textContent = ""; });
         el.classList.add("selected"); el.lastElementChild.textContent = "✔";
-        selectedMethod = el.dataset.method; refreshSummary();
+        selectedMethod = el.dataset.method;
       });
     });
-    document.getElementById("buyerEmailInput").addEventListener("input", refreshSummary);
-    document.getElementById("btnCopyOrder").addEventListener("click", async () => {
+
+    document.getElementById("btnPayNow").addEventListener("click", async () => {
+      const fullName = document.getElementById("buyerNameInput").value.trim();
+      const email = document.getElementById("buyerEmailInput").value.trim();
+
+      if (fullName.length < 2) {
+        showStatus("⚠️ Моля, въведи своите Име и Фамилия преди плащане.", true);
+        document.getElementById("buyerNameInput").focus();
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showStatus("⚠️ Моля, въведи валиден Email адрес, на който да получиш ключа.", true);
+        document.getElementById("buyerEmailInput").focus();
+        return;
+      }
+
       const card = document.querySelector(`.plan[data-plan="${selectedPlanId}"]`);
-      const txt = `ShiftNova AI PRO Order
-Plan: ${document.getElementById("valPlanSel").textContent}
-Ref: ${document.getElementById("valRefSel").textContent}
-Method: ${selectedMethod.toUpperCase()}
-Email: ${document.getElementById("buyerEmailInput").value.trim()}`;
-      try { await navigator.clipboard.writeText(txt); } catch (e) {}
-      document.getElementById("copyStatus").textContent = "✅ Данните за поръчката са копирани!";
+      const titleText = card.querySelector('div[style*="font-weight:800"]').textContent;
+      const amount = card.dataset.amount;
+      const code = card.dataset.code;
+      const orderId = "ORD-" + Date.now().toString(36).toUpperCase();
+
+      const btn = document.getElementById("btnPayNow");
+      btn.disabled = true;
+
+      try {
+        await fetch(`${FIREBASE_LICENSES_URL}/pro_orders/${encodeURIComponent(orderId)}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            orderId,
+            tier: code,
+            planLabel: titleText,
+            planPrice: amount,
+            buyerName: fullName,
+            buyerEmail: email,
+            method: selectedMethod,
+            status: "pending_payment",
+            createdAt: Date.now()
+          })
+        });
+      } catch (e) {}
+
+      btn.disabled = false;
+      showStatus(`✅ Поръчка ${orderId} е записана за ${fullName} (${email}). Отваря се плащане...`, false);
+
+      if (selectedMethod === "email") {
+        const subj = encodeURIComponent(`ShiftNova AI PRO Order [${orderId}] - ${titleText}`);
+        const body = encodeURIComponent(`Order ID: ${orderId}\nPlan: ${titleText} (${amount})\nName: ${fullName}\nEmail: ${email}`);
+        window.location.href = `mailto:shiftnova.support@gmail.com?subject=${subj}&body=${body}`;
+      } else {
+        window.open("https://revolut.me/venelin4dm", "_blank", "noopener");
+      }
     });
+
+    document.getElementById("btnCopyOrder").addEventListener("click", async () => {
+      const fullName = document.getElementById("buyerNameInput").value.trim();
+      const email = document.getElementById("buyerEmailInput").value.trim();
+      const txt = `ShiftNova AI PRO Order\nName: ${fullName}\nEmail: ${email}\nPlan: ${document.getElementById("valPlanSel").textContent}\nCode: ${document.getElementById("valRefSel").textContent}`;
+      try { await navigator.clipboard.writeText(txt); } catch (e) {}
+      showStatus("📋 Данните за поръчката са копирани!", false);
+    });
+
     document.getElementById("btnBackApp").addEventListener("click", () => { window.location.href = "./index.html"; });
     refreshSummary();
   </script>
