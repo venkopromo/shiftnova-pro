@@ -289,10 +289,11 @@
               <div id="profileDeptChips" class="dept-chips-bar"></div>
             </div>
           </div>
-          <div class="grid-3" style="margin-bottom:9px;">
+          <div class="grid-2" style="margin-bottom:9px;">
             <div class="field"><label data-i18n="lblRate">Нето ставка / час</label><input type="number" id="inpPersonRate" step="0.5" /></div>
             <div class="field"><label data-i18n="lblHours">Часове / смяна</label><input type="number" id="inpPersonHours" step="0.5" /></div>
             <div class="field"><label data-i18n="lblCarBonus">🚗 Бонус транспорт / мес.</label><input type="number" id="inpPersonCarBonus" step="10" /></div>
+            <div class="field"><label data-i18n="lblDefaultAdvance">💵 Стандартен петъчен аванс</label><input type="number" id="inpPersonDefaultAdvance" step="10" placeholder="напр. 50" /></div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-primary" id="btnSavePerson" data-i18n="saveSettings">💾 Запази настройките</button>
@@ -334,7 +335,16 @@
               <input type="number" id="inpRentAmountMonth" value="0" step="10" style="width:90px;padding:5px 8px;border:1.5px solid var(--border);border-radius:8px;font-weight:800;" />
             </div>
           </div>
-          <div id="topWeeklyAdvancesBar" style="border-top:1px dashed var(--border);padding-top:8px;"></div>
+          <div style="border-top:1px dashed var(--border);padding-top:8px;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--text);">
+              <span>💵 <span data-i18n="defaultAdvMasterLbl">Сума за аванс (попълва се надолу):</span></span>
+            </label>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <input type="number" id="inpMasterAdvanceAmount" value="0" step="10" style="width:95px;padding:5px 8px;border:1.5px solid var(--border-accent);border-radius:8px;font-weight:900;text-align:right;background:#fff;" />
+              <span id="lblMasterAdvanceCurr" style="font-size:12px;font-weight:800;color:var(--muted);">€</span>
+            </div>
+          </div>
+          <div id="topWeeklyAdvancesBar"></div>
         </div>
         <div class="kpi-grid" id="shiftKpiGrid"></div>
         <div id="weeklyShiftsContainer"></div>
@@ -953,7 +963,7 @@
       };
 
       const FULL_I18N = {
-        bg: {profEditBtn: "✏️ Данни ▾", profCollapseBtn: "🔼 Свий", profEmptyHint: "Натисни за въвеждане на данни...", lblMeLabel: "Аз", lblPartnerLabel: "Партньор", btnLinkAccounts: "🔗 Свържи акаунти", famLocalMode: "⚪ Локален режим (2 профила)", famConnectedStatus: "🟢 Свързани ({code})", famModalTitle: "👥 Свързване на 2 акаунта и Имена", famModalDesc: "Води смените и бюджета на 2 човека от един телефон или свържи 2 отделни телефона в реално време чрез общ код.", famNamesHeader: "✏️ Имена на профилите (Аз и Партньор)", btnSaveNames: "💾 Запази имената", famConnectedLbl: "✅ Свързана семейна стая (Код за споделяне):", btnCopy: "📋 Копирай", btnSync: "🔄 Синхронизирай", btnDisconnect: "🔌 Прекъсни", btnCreateRoom: "✨ Създай нов код за свързване", famOrEnterCode: "— ИЛИ ВЪВЕДИ КОДА НА ПАРТНЬОРА —", btnConnect: "🔗 Свържи", budgetSharedTitle: "👨‍👩‍👧 Общ бюджет", budgetMeTitle: "👤 Бюджет", budgetPartnerTitle: "👥 Бюджет", incomeLbl: "Приходи", expenseLbl: "Разходи", netLbl: "Остатък", btnClearFields: "🧹 Изчисти полетата", haveKeyTitle: "🔑 Вече имаш лицензен ключ? Въведи го тук:", phLicenseKey: "Напр. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Активирай PRO", orderKeyTitle: "Поръчай лицензен ключ:", btnOrderEmail: "✉️ Поръчка по Email", licModalTitle: "🔑 Активиране на PRO Лиценз", licModalDesc: "Въведи твоя офлайн лицензен ключ, за да отключиш касовите бележки (снимка/PDF), 12-месечните прогнози и неограничения достъп.", licModalLbl: "Лицензен ключ", licModalBtn: "✅ Отключи PRO версията", lblTxType: "Тип", optIncome: "💰 Приход (+)", optExpense: "💸 Разход (-)", optSaving: "💎 Спестяване", lblTxRepeat: "Повторение", optOnce: "Еднократно", optMonthly: "🔁 Всеки месец", lblTxAmount: "Сума", lblTxNote: "Описание", lblTxDate: "Дата", phTxNote: "Заплата / Наем / Ток / Храна", phGoalTitle: "Автомобил / Резерв", btnAddTx: "+ Запиши движение", kpiInc: "💰 Приходи", kpiExp: "💸 Разходи", kpiNetBal: "🏦 Чист баланс", noMovements: "Няма записани движения.", totalPrefix: "Общо", noExpenses: "Няма записани разходи.", receiptsLockMsg: "🔒 В безплатния тестов период качването и прегледът на снимки/PDF бележки са заключени. Активирай PRO ключ!", productsWord: "продукта", addToListBtn: "+ В списъка", shopListEmpty: "Списъкът за пазаруване е празен.", currPrefix: "Валута", hrShort: "ч", thCountry: "Държава", thGross: "Бруто / мес.", thNetMo: "Нето / мес. (оц.)", thNetHr: "Нето / час (оц.)", forecastLockMsg: "🔒 В безплатния тестов период 12-месечните прогнози са заключени. Активирай PRO ключ от таб „Покупка PRO“.", lblGoalTitle: "Име на целта", lblGoalTarget: "Целева сума", lblGoalSaved: "Събрани до момента", btnAddGoal: "+ Добави цел", noGoals: "Няма добавени цели.", oneTimeBadge: "еднокр.", plTrial1: "✓ 7 дни тест без регистрация", plTrial2: "✓ Смени, заплата, движения, калкулатор", plTrial3: "✕ Без бележки, прогнози, пазар, цели и архив", shopLockMsg: "🔒 В 7-дневния тестов период модул „Пазар“ е заключен. Активирай PRO ключ от таб „Покупка PRO“.", euLockMsg: "🔒 В 7-дневния тестов период справката за МРЗ в Европа е заключена. Активирай PRO ключ!", goalsLockMsg: "🔒 В 7-дневния тестов период модул „Цели“ е заключен. Активирай PRO ключ!", backupLockMsg: "🔒 В 7-дневния тестов период JSON архивът е заключен. Активирай PRO ключ!", perMonthBadge: "/ 30 дни", perYearBadge: "/ год.", pl1m1: "✓ Пълен PRO достъп за 30 дни", pl1m2: "✓ Бележки, прогнози, пазар, МРЗ и цели", pl1m3: "✓ JSON архив и ИИ обучение", pl1y1: "✓ Всички PRO функции за 365 дни", pl1y2: "✓ Неограничени бележки и ИИ прогнози", pl1y3: "✓ Приоритетни обновления", plLife1: "✓ Безсрочен доживотен PRO ключ", plLife2: "✓ Всички модули + бъдещи екстри завинаги", plLife3: "✓ Директна поддръжка по имейл", plSupp1: "✓ Всичко от PRO Lifetime", plSupp2: "✓ Приоритетни обновления", plSupp3: "✓ Директна поддръжка по имейл", countryCz: "📍 Чехия", supportLabel: "✉️ Поддръжка и лицензи:", gdprTitle: "GDPR и Защита на данните:", gdprBody: "Тази версия на ShiftNova AI работи изцяло офлайн на вашето устройство. Никакви лични данни, заплати или касови бележки не се изпращат към външни сървъри.", lblYear: "📆 Година", lblMonth: "🗓️ Месец", carBonusShort: "Бонус транспорт", rentShort: "Квартира / Наем", lblCarBonus: "🚗 Бонус транспорт / мес.", lblRate: "Нето ставка / час", lblHours: "Часове / смяна", lblWorkplace: "Фирма / Завод", lblDept: "Отдел по подразбиране", lblName: "Име", m01: "01 • Януари", m02: "02 • Февруари", m03: "03 • Март", m04: "04 • Април", m05: "05 • Май", m06: "06 • Юни", m07: "07 • Юли", m08: "08 • Август", m09: "09 • Септември", m10: "10 • Октомври", m11: "11 • Ноември", m12: "12 • Декември", yrSuffix: "г.", kpiWorked: "✅ Отработени", daysShort: "дни", hrsShort: "ч", kpiAdvances: "💵 Петъчни аванси", kpiNetSalary: "💰 Чиста заплата", weekLabel: "Седмица", autoFill: "⚡ Автоматично попълване", clearBtn: "Изчисти", lblWeekShift: "🔄 Смяна за седмицата", lblWeekDept: "🏭 Отдел за седмицата", shift1: "1-ва Първа ☀️", shift2: "2-ра Втора 🌆", shift3: "3-та Нощна 🌙", fridayAdvance: "Петъчен аванс", stOk: "ОК", stOff: "Неработен", stFree: "Свободен",
+        bg: {profEditBtn: "✏️ Данни ▾", profCollapseBtn: "🔼 Свий", profEmptyHint: "Натисни за въвеждане на данни...", lblMeLabel: "Аз", lblPartnerLabel: "Партньор", btnLinkAccounts: "🔗 Свържи акаунти", famLocalMode: "⚪ Локален режим (2 профила)", famConnectedStatus: "🟢 Свързани ({code})", famModalTitle: "👥 Свързване на 2 акаунта и Имена", famModalDesc: "Води смените и бюджета на 2 човека от един телефон или свържи 2 отделни телефона в реално време чрез общ код.", famNamesHeader: "✏️ Имена на профилите (Аз и Партньор)", btnSaveNames: "💾 Запази имената", famConnectedLbl: "✅ Свързана семейна стая (Код за споделяне):", btnCopy: "📋 Копирай", btnSync: "🔄 Синхронизирай", btnDisconnect: "🔌 Прекъсни", btnCreateRoom: "✨ Създай нов код за свързване", famOrEnterCode: "— ИЛИ ВЪВЕДИ КОДА НА ПАРТНЬОРА —", btnConnect: "🔗 Свържи", budgetSharedTitle: "👨‍👩‍👧 Общ бюджет", budgetMeTitle: "👤 Бюджет", budgetPartnerTitle: "👥 Бюджет", incomeLbl: "Приходи", expenseLbl: "Разходи", netLbl: "Остатък", btnClearFields: "🧹 Изчисти полетата", haveKeyTitle: "🔑 Вече имаш лицензен ключ? Въведи го тук:", phLicenseKey: "Напр. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Активирай PRO", orderKeyTitle: "Поръчай лицензен ключ:", btnOrderEmail: "✉️ Поръчка по Email", licModalTitle: "🔑 Активиране на PRO Лиценз", licModalDesc: "Въведи твоя офлайн лицензен ключ, за да отключиш касовите бележки (снимка/PDF), 12-месечните прогнози и неограничения достъп.", licModalLbl: "Лицензен ключ", licModalBtn: "✅ Отключи PRO версията", lblTxType: "Тип", optIncome: "💰 Приход (+)", optExpense: "💸 Разход (-)", optSaving: "💎 Спестяване", lblTxRepeat: "Повторение", optOnce: "Еднократно", optMonthly: "🔁 Всеки месец", lblTxAmount: "Сума", lblTxNote: "Описание", lblTxDate: "Дата", phTxNote: "Заплата / Наем / Ток / Храна", phGoalTitle: "Автомобил / Резерв", btnAddTx: "+ Запиши движение", kpiInc: "💰 Приходи", kpiExp: "💸 Разходи", kpiNetBal: "🏦 Чист баланс", noMovements: "Няма записани движения.", totalPrefix: "Общо", noExpenses: "Няма записани разходи.", receiptsLockMsg: "🔒 В безплатния тестов период качването и прегледът на снимки/PDF бележки са заключени. Активирай PRO ключ!", productsWord: "продукта", addToListBtn: "+ В списъка", shopListEmpty: "Списъкът за пазаруване е празен.", currPrefix: "Валута", hrShort: "ч", thCountry: "Държава", thGross: "Бруто / мес.", thNetMo: "Нето / мес. (оц.)", thNetHr: "Нето / час (оц.)", forecastLockMsg: "🔒 В безплатния тестов период 12-месечните прогнози са заключени. Активирай PRO ключ от таб „Покупка PRO“.", lblGoalTitle: "Име на целта", lblGoalTarget: "Целева сума", lblGoalSaved: "Събрани до момента", btnAddGoal: "+ Добави цел", noGoals: "Няма добавени цели.", oneTimeBadge: "еднокр.", plTrial1: "✓ 7 дни тест без регистрация", plTrial2: "✓ Смени, заплата, движения, калкулатор", plTrial3: "✕ Без бележки, прогнози, пазар, цели и архив", shopLockMsg: "🔒 В 7-дневния тестов период модул „Пазар“ е заключен. Активирай PRO ключ от таб „Покупка PRO“.", euLockMsg: "🔒 В 7-дневния тестов период справката за МРЗ в Европа е заключена. Активирай PRO ключ!", goalsLockMsg: "🔒 В 7-дневния тестов период модул „Цели“ е заключен. Активирай PRO ключ!", backupLockMsg: "🔒 В 7-дневния тестов период JSON архивът е заключен. Активирай PRO ключ!", perMonthBadge: "/ 30 дни", perYearBadge: "/ год.", pl1m1: "✓ Пълен PRO достъп за 30 дни", pl1m2: "✓ Бележки, прогнози, пазар, МРЗ и цели", pl1m3: "✓ JSON архив и ИИ обучение", pl1y1: "✓ Всички PRO функции за 365 дни", pl1y2: "✓ Неограничени бележки и ИИ прогнози", pl1y3: "✓ Приоритетни обновления", plLife1: "✓ Безсрочен доживотен PRO ключ", plLife2: "✓ Всички модули + бъдещи екстри завинаги", plLife3: "✓ Директна поддръжка по имейл", plSupp1: "✓ Всичко от PRO Lifetime", plSupp2: "✓ Приоритетни обновления", plSupp3: "✓ Директна поддръжка по имейл", countryCz: "📍 Чехия", supportLabel: "✉️ Поддръжка и лицензи:", gdprTitle: "GDPR и Защита на данните:", gdprBody: "Тази версия на ShiftNova AI работи изцяло офлайн на вашето устройство. Никакви лични данни, заплати или касови бележки не се изпращат към външни сървъри.", lblYear: "📆 Година", lblMonth: "🗓️ Месец", carBonusShort: "Бонус транспорт", rentShort: "Квартира / Наем", lblCarBonus: "🚗 Бонус транспорт / мес.", lblDefaultAdvance: "💵 Стандартен петъчен аванс", defaultAdvMasterLbl: "Сума за аванс (попълва се надолу):", advTakenTag: "✅ Взет", advNotTakenTag: "⬜ Не е взет", lblRate: "Нето ставка / час", lblHours: "Часове / смяна", lblWorkplace: "Фирма / Завод", lblDept: "Отдел по подразбиране", lblName: "Име", m01: "01 • Януари", m02: "02 • Февруари", m03: "03 • Март", m04: "04 • Април", m05: "05 • Май", m06: "06 • Юни", m07: "07 • Юли", m08: "08 • Август", m09: "09 • Септември", m10: "10 • Октомври", m11: "11 • Ноември", m12: "12 • Декември", yrSuffix: "г.", kpiWorked: "✅ Отработени", daysShort: "дни", hrsShort: "ч", kpiAdvances: "💵 Петъчни аванси", kpiNetSalary: "💰 Чиста заплата", weekLabel: "Седмица", autoFill: "⚡ Автоматично попълване", clearBtn: "Изчисти", lblWeekShift: "🔄 Смяна за седмицата", lblWeekDept: "🏭 Отдел за седмицата", shift1: "1-ва Първа ☀️", shift2: "2-ра Втора 🌆", shift3: "3-та Нощна 🌙", fridayAdvance: "Петъчен аванс", stOk: "ОК", stOff: "Неработен", stFree: "Свободен",
           tabShifts: "Смени", tabMoney: "Движения", tabExpenses: "Разходи", tabShop: "Пазар", tabEuWages: "МРЗ Европа",
           tabCalc: "Калкулатор", tabForecast: "Прогнози", tabGoals: "Цели", tabPricing: "Покупка PRO", tabContact: "Контакти",
           offlineBadge: "🔒 100% Локално на устройството (без сървър)",
@@ -989,7 +999,7 @@
           pricingTitle: "💳 Планове и Активиране на PRO Лиценз",
           contactTitle: "📩 Контакти & Поверителност"
         },
-        cs: {profEditBtn: "✏️ Údaje ▾", profCollapseBtn: "🔼 Sbalit", profEmptyHint: "Klikněte pro zadání údajů...", lblMeLabel: "Já", lblPartnerLabel: "Partner", btnLinkAccounts: "🔗 Propojit účty", famLocalMode: "⚪ Lokální režim (2 profily)", famConnectedStatus: "🟢 Propojeno ({code})", famModalTitle: "👥 Propojení 2 účtů a Jména", famModalDesc: "Spravujte směny a rozpočet pro 2 osoby na jednom telefonu nebo propojte 2 telefony v reálném čase.", famNamesHeader: "✏️ Jména profilů (Já a Partner)", btnSaveNames: "💾 Uložit jména", famConnectedLbl: "✅ Propojená rodinná místnost (Kód):", btnCopy: "📋 Kopírovat", btnSync: "🔄 Synchronizovat", btnDisconnect: "🔌 Odpojit", btnCreateRoom: "✨ Vytvořit nový kód", famOrEnterCode: "— NEBO ZADEJTE KÓD PARTNERA —", btnConnect: "🔗 Propojit", budgetSharedTitle: "👨‍👩‍👧 Společný rozpočet", budgetMeTitle: "👤 Rozpočet", budgetPartnerTitle: "👥 Rozpočet", incomeLbl: "Příjmy", expenseLbl: "Výdaje", netLbl: "Zůstatek", btnClearFields: "🧹 Vymazat pole", haveKeyTitle: "🔑 Už máš licenční klíč? Zadej ho zde:", phLicenseKey: "Např. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Aktivovat PRO", orderKeyTitle: "Objednat licenční klíč:", btnOrderEmail: "✉️ Objednat e-mailem", licModalTitle: "🔑 Aktivace PRO licence", licModalDesc: "Zadej svůj offline licenční klíč pro odemknutí účtenek (foto/PDF), 12měsíčních prognóz a neomezeného přístupu.", licModalLbl: "Licenční klíč", licModalBtn: "✅ Odemknout PRO verzi", lblTxType: "Typ", optIncome: "💰 Příjem (+)", optExpense: "💸 Výdaj (-)", optSaving: "💎 Úspory", lblTxRepeat: "Opakování", optOnce: "Jednorázově", optMonthly: "🔁 Každý měsíc", lblTxAmount: "Částka", lblTxNote: "Popis", lblTxDate: "Datum", phTxNote: "Mzda / Nájem / Elektřina / Jídlo", phGoalTitle: "Auto / Rezerva", btnAddTx: "+ Uložit položku", kpiInc: "💰 Příjmy", kpiExp: "💸 Výdaje", kpiNetBal: "🏦 Čistý zůstatek", noMovements: "Žádné uložené pohyby.", totalPrefix: "Celkem", noExpenses: "Žádné uložené výdaje.", receiptsLockMsg: "🔒 Ve zkušební verzi je nahrávání a náhled účtenek uzamčen. Aktivujte PRO klíč!", productsWord: "produktů", addToListBtn: "+ Do seznamu", shopListEmpty: "Nákupní seznam je prázdný.", currPrefix: "Měna", hrShort: "hod", thCountry: "Země", thGross: "Hrubá / měs.", thNetMo: "Čistá / měs. (odhad)", thNetHr: "Čistá / hod. (odhad)", forecastLockMsg: "🔒 Ve zkušební verzi jsou 12měsíční prognózy uzamčeny. Aktivujte PRO klíč v záložce „Koupit PRO“.", lblGoalTitle: "Název cíle", lblGoalTarget: "Cílová částka", lblGoalSaved: "Naspořeno", btnAddGoal: "+ Přidat cíl", noGoals: "Žádné přidané cíle.", oneTimeBadge: "jednorázově", plTrial1: "✓ 7 dní test bez registrace", plTrial2: "✓ Směny, mzda, pohyby, kalkulačka", plTrial3: "✕ Bez účtenek, prognóz, nákupu, cílů a zálohy", shopLockMsg: "🔒 Ve zkušební verzi je modul Nákup uzamčen. Aktivujte PRO klíč!", euLockMsg: "🔒 Ve zkušební verzi jsou Minimální mzdy v EU uzamčeny. Aktivujte PRO klíč!", goalsLockMsg: "🔒 Ve zkušební verzi jsou Finanční cíle uzamčeny. Aktivujte PRO klíč!", backupLockMsg: "🔒 Ve zkušební verzi je Záloha (.json) uzamčena. Aktivujte PRO klíč!", perMonthBadge: "/ 30 dní", perYearBadge: "/ rok", pl1m1: "✓ Plný PRO přístup na 30 dní", pl1m2: "✓ Účtenky, prognózy, nákup, mzdy a cíle", pl1m3: "✓ JSON záloha a učení AI", pl1y1: "✓ Všechny PRO funkce na 365 dní", pl1y2: "✓ Neomezené účtenky a AI prognózy", pl1y3: "✓ Prioritní aktualizace", plLife1: "✓ Doživotní PRO licenční klíč", plLife2: "✓ Všechny moduly + budoucí funkce navždy", plLife3: "✓ Přímá e-mailová podpora", plSupp1: "✓ Vše z PRO Lifetime", plSupp2: "✓ Prioritní aktualizace", plSupp3: "✓ Přímá e-mailová podpora", countryCz: "📍 Česko", supportLabel: "✉️ Podpora a licence:", gdprTitle: "GDPR a ochrana dat:", gdprBody: "Tato verze ShiftNova AI běží 100% offline ve vašem zařízení. Žádná osobní data, mzdy ani účtenky se neposílají na externí servery.", lblYear: "📆 Rok", lblMonth: "🗓️ Měsíc", carBonusShort: "Dopravní bonus", rentShort: "Ubytování / Nájem", lblCarBonus: "🚗 Dopravní bonus / měs.", lblRate: "Čistá sazba / hod", lblHours: "Hodiny / směna", lblWorkplace: "Firma / Závod", lblDept: "Výchozí oddělení", lblName: "Jméno", m01: "01 • Leden", m02: "02 • Únor", m03: "03 • Březen", m04: "04 • Duben", m05: "05 • Květen", m06: "06 • Červen", m07: "07 • Červenec", m08: "08 • Srpen", m09: "09 • Září", m10: "10 • Říjen", m11: "11 • Listopad", m12: "12 • Prosinec", yrSuffix: "", kpiWorked: "✅ Odpracováno", daysShort: "dní", hrsShort: "h", kpiAdvances: "💵 Páteční zálohy", kpiNetSalary: "💰 Čistá mzda", weekLabel: "Týden", autoFill: "⚡ Automaticky vyplnit", clearBtn: "Vymazat", lblWeekShift: "🔄 Směna pro týden", lblWeekDept: "🏭 Oddělení pro týden", shift1: "1. Ranní ☀️", shift2: "2. Odpolední 🌆", shift3: "3. Noční 🌙", fridayAdvance: "Páteční záloha", stOk: "OK", stOff: "Volno", stFree: "Nepracovní",
+        cs: {profEditBtn: "✏️ Údaje ▾", profCollapseBtn: "🔼 Sbalit", profEmptyHint: "Klikněte pro zadání údajů...", lblMeLabel: "Já", lblPartnerLabel: "Partner", btnLinkAccounts: "🔗 Propojit účty", famLocalMode: "⚪ Lokální režim (2 profily)", famConnectedStatus: "🟢 Propojeno ({code})", famModalTitle: "👥 Propojení 2 účtů a Jména", famModalDesc: "Spravujte směny a rozpočet pro 2 osoby na jednom telefonu nebo propojte 2 telefony v reálném čase.", famNamesHeader: "✏️ Jména profilů (Já a Partner)", btnSaveNames: "💾 Uložit jména", famConnectedLbl: "✅ Propojená rodinná místnost (Kód):", btnCopy: "📋 Kopírovat", btnSync: "🔄 Synchronizovat", btnDisconnect: "🔌 Odpojit", btnCreateRoom: "✨ Vytvořit nový kód", famOrEnterCode: "— NEBO ZADEJTE KÓD PARTNERA —", btnConnect: "🔗 Propojit", budgetSharedTitle: "👨‍👩‍👧 Společný rozpočet", budgetMeTitle: "👤 Rozpočet", budgetPartnerTitle: "👥 Rozpočet", incomeLbl: "Příjmy", expenseLbl: "Výdaje", netLbl: "Zůstatek", btnClearFields: "🧹 Vymazat pole", haveKeyTitle: "🔑 Už máš licenční klíč? Zadej ho zde:", phLicenseKey: "Např. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Aktivovat PRO", orderKeyTitle: "Objednat licenční klíč:", btnOrderEmail: "✉️ Objednat e-mailem", licModalTitle: "🔑 Aktivace PRO licence", licModalDesc: "Zadej svůj offline licenční klíč pro odemknutí účtenek (foto/PDF), 12měsíčních prognóz a neomezeného přístupu.", licModalLbl: "Licenční klíč", licModalBtn: "✅ Odemknout PRO verzi", lblTxType: "Typ", optIncome: "💰 Příjem (+)", optExpense: "💸 Výdaj (-)", optSaving: "💎 Úspory", lblTxRepeat: "Opakování", optOnce: "Jednorázově", optMonthly: "🔁 Každý měsíc", lblTxAmount: "Částka", lblTxNote: "Popis", lblTxDate: "Datum", phTxNote: "Mzda / Nájem / Elektřina / Jídlo", phGoalTitle: "Auto / Rezerva", btnAddTx: "+ Uložit položku", kpiInc: "💰 Příjmy", kpiExp: "💸 Výdaje", kpiNetBal: "🏦 Čistý zůstatek", noMovements: "Žádné uložené pohyby.", totalPrefix: "Celkem", noExpenses: "Žádné uložené výdaje.", receiptsLockMsg: "🔒 Ve zkušební verzi je nahrávání a náhled účtenek uzamčen. Aktivujte PRO klíč!", productsWord: "produktů", addToListBtn: "+ Do seznamu", shopListEmpty: "Nákupní seznam je prázdný.", currPrefix: "Měna", hrShort: "hod", thCountry: "Země", thGross: "Hrubá / měs.", thNetMo: "Čistá / měs. (odhad)", thNetHr: "Čistá / hod. (odhad)", forecastLockMsg: "🔒 Ve zkušební verzi jsou 12měsíční prognózy uzamčeny. Aktivujte PRO klíč v záložce „Koupit PRO“.", lblGoalTitle: "Název cíle", lblGoalTarget: "Cílová částka", lblGoalSaved: "Naspořeno", btnAddGoal: "+ Přidat cíl", noGoals: "Žádné přidané cíle.", oneTimeBadge: "jednorázově", plTrial1: "✓ 7 dní test bez registrace", plTrial2: "✓ Směny, mzda, pohyby, kalkulačka", plTrial3: "✕ Bez účtenek, prognóz, nákupu, cílů a zálohy", shopLockMsg: "🔒 Ve zkušební verzi je modul Nákup uzamčen. Aktivujte PRO klíč!", euLockMsg: "🔒 Ve zkušební verzi jsou Minimální mzdy v EU uzamčeny. Aktivujte PRO klíč!", goalsLockMsg: "🔒 Ve zkušební verzi jsou Finanční cíle uzamčeny. Aktivujte PRO klíč!", backupLockMsg: "🔒 Ve zkušební verzi je Záloha (.json) uzamčena. Aktivujte PRO klíč!", perMonthBadge: "/ 30 dní", perYearBadge: "/ rok", pl1m1: "✓ Plný PRO přístup na 30 dní", pl1m2: "✓ Účtenky, prognózy, nákup, mzdy a cíle", pl1m3: "✓ JSON záloha a učení AI", pl1y1: "✓ Všechny PRO funkce na 365 dní", pl1y2: "✓ Neomezené účtenky a AI prognózy", pl1y3: "✓ Prioritní aktualizace", plLife1: "✓ Doživotní PRO licenční klíč", plLife2: "✓ Všechny moduly + budoucí funkce navždy", plLife3: "✓ Přímá e-mailová podpora", plSupp1: "✓ Vše z PRO Lifetime", plSupp2: "✓ Prioritní aktualizace", plSupp3: "✓ Přímá e-mailová podpora", countryCz: "📍 Česko", supportLabel: "✉️ Podpora a licence:", gdprTitle: "GDPR a ochrana dat:", gdprBody: "Tato verze ShiftNova AI běží 100% offline ve vašem zařízení. Žádná osobní data, mzdy ani účtenky se neposílají na externí servery.", lblYear: "📆 Rok", lblMonth: "🗓️ Měsíc", carBonusShort: "Dopravní bonus", rentShort: "Ubytování / Nájem", lblCarBonus: "🚗 Dopravní bonus / měs.", lblDefaultAdvance: "💵 Výchozí páteční záloha", defaultAdvMasterLbl: "Částka zálohy (propíše se dolů):", advTakenTag: "✅ Vzato", advNotTakenTag: "⬜ Nevzato", lblRate: "Čistá sazba / hod", lblHours: "Hodiny / směna", lblWorkplace: "Firma / Závod", lblDept: "Výchozí oddělení", lblName: "Jméno", m01: "01 • Leden", m02: "02 • Únor", m03: "03 • Březen", m04: "04 • Duben", m05: "05 • Květen", m06: "06 • Červen", m07: "07 • Červenec", m08: "08 • Srpen", m09: "09 • Září", m10: "10 • Říjen", m11: "11 • Listopad", m12: "12 • Prosinec", yrSuffix: "", kpiWorked: "✅ Odpracováno", daysShort: "dní", hrsShort: "h", kpiAdvances: "💵 Páteční zálohy", kpiNetSalary: "💰 Čistá mzda", weekLabel: "Týden", autoFill: "⚡ Automaticky vyplnit", clearBtn: "Vymazat", lblWeekShift: "🔄 Směna pro týden", lblWeekDept: "🏭 Oddělení pro týden", shift1: "1. Ranní ☀️", shift2: "2. Odpolední 🌆", shift3: "3. Noční 🌙", fridayAdvance: "Páteční záloha", stOk: "OK", stOff: "Volno", stFree: "Nepracovní",
           tabShifts: "Směny", tabMoney: "Pohyby", tabExpenses: "Výdaje", tabShop: "Nákup", tabEuWages: "Min. mzdy EU",
           tabCalc: "Kalkulačka", tabForecast: "Prognózy", tabGoals: "Cíle", tabPricing: "Koupit PRO", tabContact: "Kontakty",
           offlineBadge: "🔒 100% Lokálně v zařízení (bez serveru)",
@@ -1025,7 +1035,7 @@
           pricingTitle: "💳 Plány a Aktivace PRO Licence",
           contactTitle: "📩 Kontakty & Soukromí"
         },
-        en: {profEditBtn: "✏️ Edit ▾", profCollapseBtn: "🔼 Collapse", profEmptyHint: "Tap to enter profile & rate...", lblMeLabel: "Me", lblPartnerLabel: "Partner", btnLinkAccounts: "🔗 Link Accounts", famLocalMode: "⚪ Local mode (2 profiles)", famConnectedStatus: "🟢 Linked ({code})", famModalTitle: "👥 Link 2 Accounts & Names", famModalDesc: "Manage shifts and budgets for 2 people on one device or link 2 separate phones in real time with a shared code.", famNamesHeader: "✏️ Profile Names (Me & Partner)", btnSaveNames: "💾 Save Names", famConnectedLbl: "✅ Connected Family Room (Share Code):", btnCopy: "📋 Copy", btnSync: "🔄 Sync", btnDisconnect: "🔌 Disconnect", btnCreateRoom: "✨ Create New Sync Code", famOrEnterCode: "— OR ENTER PARTNER'S CODE —", btnConnect: "🔗 Connect", budgetSharedTitle: "👨‍👩‍👧 Shared Budget", budgetMeTitle: "👤 Budget", budgetPartnerTitle: "👥 Budget", incomeLbl: "Income", expenseLbl: "Expenses", netLbl: "Net", btnClearFields: "🧹 Clear fields", haveKeyTitle: "🔑 Already have a license key? Enter it here:", phLicenseKey: "E.g. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Activate PRO", orderKeyTitle: "Order a license key:", btnOrderEmail: "✉️ Order via Email", licModalTitle: "🔑 Activate PRO License", licModalDesc: "Enter your offline license key to unlock receipts (photo/PDF), 12-month forecasts, and unlimited access.", licModalLbl: "License key", licModalBtn: "✅ Unlock PRO Version", lblTxType: "Type", optIncome: "💰 Income (+)", optExpense: "💸 Expense (-)", optSaving: "💎 Savings", lblTxRepeat: "Repeat", optOnce: "One-time", optMonthly: "🔁 Every month", lblTxAmount: "Amount", lblTxNote: "Description", lblTxDate: "Date", phTxNote: "Salary / Rent / Electricity / Food", phGoalTitle: "Car / Emergency Fund", btnAddTx: "+ Record movement", kpiInc: "💰 Income", kpiExp: "💸 Expenses", kpiNetBal: "🏦 Net balance", noMovements: "No recorded movements.", totalPrefix: "Total", noExpenses: "No recorded expenses.", receiptsLockMsg: "🔒 During the free trial, uploading and viewing receipt photos/PDFs is locked. Activate a PRO key!", productsWord: "products", addToListBtn: "+ To list", shopListEmpty: "Shopping list is empty.", currPrefix: "Currency", hrShort: "hr", thCountry: "Country", thGross: "Gross / mo.", thNetMo: "Net / mo. (est.)", thNetHr: "Net / hr. (est.)", forecastLockMsg: "🔒 During the free trial, 12-month forecasts are locked. Activate a PRO key in the “Buy PRO” tab.", lblGoalTitle: "Goal name", lblGoalTarget: "Target amount", lblGoalSaved: "Saved so far", btnAddGoal: "+ Add goal", noGoals: "No goals added yet.", oneTimeBadge: "one-time", plTrial1: "✓ 7-day trial with no sign-up", plTrial2: "✓ Shifts, wages, movements, calculator", plTrial3: "✕ No receipts, forecasts, market, goals & backup", shopLockMsg: "🔒 During the 7-day free trial, the Market (300 items + AI basket) is locked. Activate a PRO key!", euLockMsg: "🔒 During the 7-day free trial, EU Minimum Wages is locked. Activate a PRO key!", goalsLockMsg: "🔒 During the 7-day free trial, Personal Financial Goals is locked. Activate a PRO key!", backupLockMsg: "🔒 During the 7-day free trial, JSON Backup & Transfer is locked. Activate a PRO key!", perMonthBadge: "/ 30 days", perYearBadge: "/ year", pl1m1: "✓ Full PRO access for 30 days", pl1m2: "✓ Receipts, forecasts, market, EU wages & goals", pl1m3: "✓ JSON backup & AI training", pl1y1: "✓ All PRO features for 365 days", pl1y2: "✓ Unlimited receipts & AI forecasts", pl1y3: "✓ Priority updates", plLife1: "✓ Unlimited lifetime PRO key", plLife2: "✓ All modules + future upgrades forever", plLife3: "✓ Direct email support", plSupp1: "✓ Everything in PRO Lifetime", plSupp2: "✓ Priority updates", plSupp3: "✓ Direct email support", countryCz: "📍 Czechia", supportLabel: "✉️ Support & licenses:", gdprTitle: "GDPR & Data Privacy:", gdprBody: "This edition of ShiftNova AI runs completely offline on your device. No personal data, wages, or receipts are sent to external servers.", lblYear: "📆 Year", lblMonth: "🗓️ Month", carBonusShort: "Transport bonus", rentShort: "Housing / Rent", lblCarBonus: "🚗 Transport bonus / mo.", lblRate: "Net rate / hour", lblHours: "Hours / shift", lblWorkplace: "Company / Plant", lblDept: "Default Department", lblName: "Name", m01: "01 • January", m02: "02 • February", m03: "03 • March", m04: "04 • April", m05: "05 • May", m06: "06 • June", m07: "07 • July", m08: "08 • August", m09: "09 • September", m10: "10 • October", m11: "11 • November", m12: "12 • December", yrSuffix: "", kpiWorked: "✅ Worked", daysShort: "days", hrsShort: "h", kpiAdvances: "💵 Friday advances", kpiNetSalary: "💰 Net salary", weekLabel: "Week", autoFill: "⚡ Auto-fill", clearBtn: "Clear", lblWeekShift: "🔄 Shift for week", lblWeekDept: "🏭 Department for week", shift1: "1st Morning ☀️", shift2: "2nd Afternoon 🌆", shift3: "3rd Night 🌙", fridayAdvance: "Friday advance", stOk: "OK", stOff: "Off", stFree: "Free",
+        en: {profEditBtn: "✏️ Edit ▾", profCollapseBtn: "🔼 Collapse", profEmptyHint: "Tap to enter profile & rate...", lblMeLabel: "Me", lblPartnerLabel: "Partner", btnLinkAccounts: "🔗 Link Accounts", famLocalMode: "⚪ Local mode (2 profiles)", famConnectedStatus: "🟢 Linked ({code})", famModalTitle: "👥 Link 2 Accounts & Names", famModalDesc: "Manage shifts and budgets for 2 people on one device or link 2 separate phones in real time with a shared code.", famNamesHeader: "✏️ Profile Names (Me & Partner)", btnSaveNames: "💾 Save Names", famConnectedLbl: "✅ Connected Family Room (Share Code):", btnCopy: "📋 Copy", btnSync: "🔄 Sync", btnDisconnect: "🔌 Disconnect", btnCreateRoom: "✨ Create New Sync Code", famOrEnterCode: "— OR ENTER PARTNER'S CODE —", btnConnect: "🔗 Connect", budgetSharedTitle: "👨‍👩‍👧 Shared Budget", budgetMeTitle: "👤 Budget", budgetPartnerTitle: "👥 Budget", incomeLbl: "Income", expenseLbl: "Expenses", netLbl: "Net", btnClearFields: "🧹 Clear fields", haveKeyTitle: "🔑 Already have a license key? Enter it here:", phLicenseKey: "E.g. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Activate PRO", orderKeyTitle: "Order a license key:", btnOrderEmail: "✉️ Order via Email", licModalTitle: "🔑 Activate PRO License", licModalDesc: "Enter your offline license key to unlock receipts (photo/PDF), 12-month forecasts, and unlimited access.", licModalLbl: "License key", licModalBtn: "✅ Unlock PRO Version", lblTxType: "Type", optIncome: "💰 Income (+)", optExpense: "💸 Expense (-)", optSaving: "💎 Savings", lblTxRepeat: "Repeat", optOnce: "One-time", optMonthly: "🔁 Every month", lblTxAmount: "Amount", lblTxNote: "Description", lblTxDate: "Date", phTxNote: "Salary / Rent / Electricity / Food", phGoalTitle: "Car / Emergency Fund", btnAddTx: "+ Record movement", kpiInc: "💰 Income", kpiExp: "💸 Expenses", kpiNetBal: "🏦 Net balance", noMovements: "No recorded movements.", totalPrefix: "Total", noExpenses: "No recorded expenses.", receiptsLockMsg: "🔒 During the free trial, uploading and viewing receipt photos/PDFs is locked. Activate a PRO key!", productsWord: "products", addToListBtn: "+ To list", shopListEmpty: "Shopping list is empty.", currPrefix: "Currency", hrShort: "hr", thCountry: "Country", thGross: "Gross / mo.", thNetMo: "Net / mo. (est.)", thNetHr: "Net / hr. (est.)", forecastLockMsg: "🔒 During the free trial, 12-month forecasts are locked. Activate a PRO key in the “Buy PRO” tab.", lblGoalTitle: "Goal name", lblGoalTarget: "Target amount", lblGoalSaved: "Saved so far", btnAddGoal: "+ Add goal", noGoals: "No goals added yet.", oneTimeBadge: "one-time", plTrial1: "✓ 7-day trial with no sign-up", plTrial2: "✓ Shifts, wages, movements, calculator", plTrial3: "✕ No receipts, forecasts, market, goals & backup", shopLockMsg: "🔒 During the 7-day free trial, the Market (300 items + AI basket) is locked. Activate a PRO key!", euLockMsg: "🔒 During the 7-day free trial, EU Minimum Wages is locked. Activate a PRO key!", goalsLockMsg: "🔒 During the 7-day free trial, Personal Financial Goals is locked. Activate a PRO key!", backupLockMsg: "🔒 During the 7-day free trial, JSON Backup & Transfer is locked. Activate a PRO key!", perMonthBadge: "/ 30 days", perYearBadge: "/ year", pl1m1: "✓ Full PRO access for 30 days", pl1m2: "✓ Receipts, forecasts, market, EU wages & goals", pl1m3: "✓ JSON backup & AI training", pl1y1: "✓ All PRO features for 365 days", pl1y2: "✓ Unlimited receipts & AI forecasts", pl1y3: "✓ Priority updates", plLife1: "✓ Unlimited lifetime PRO key", plLife2: "✓ All modules + future upgrades forever", plLife3: "✓ Direct email support", plSupp1: "✓ Everything in PRO Lifetime", plSupp2: "✓ Priority updates", plSupp3: "✓ Direct email support", countryCz: "📍 Czechia", supportLabel: "✉️ Support & licenses:", gdprTitle: "GDPR & Data Privacy:", gdprBody: "This edition of ShiftNova AI runs completely offline on your device. No personal data, wages, or receipts are sent to external servers.", lblYear: "📆 Year", lblMonth: "🗓️ Month", carBonusShort: "Transport bonus", rentShort: "Housing / Rent", lblCarBonus: "🚗 Transport bonus / mo.", lblDefaultAdvance: "💵 Default Friday advance", defaultAdvMasterLbl: "Advance amount (auto-fills down):", advTakenTag: "✅ Taken", advNotTakenTag: "⬜ Not taken", lblRate: "Net rate / hour", lblHours: "Hours / shift", lblWorkplace: "Company / Plant", lblDept: "Default Department", lblName: "Name", m01: "01 • January", m02: "02 • February", m03: "03 • March", m04: "04 • April", m05: "05 • May", m06: "06 • June", m07: "07 • July", m08: "08 • August", m09: "09 • September", m10: "10 • October", m11: "11 • November", m12: "12 • December", yrSuffix: "", kpiWorked: "✅ Worked", daysShort: "days", hrsShort: "h", kpiAdvances: "💵 Friday advances", kpiNetSalary: "💰 Net salary", weekLabel: "Week", autoFill: "⚡ Auto-fill", clearBtn: "Clear", lblWeekShift: "🔄 Shift for week", lblWeekDept: "🏭 Department for week", shift1: "1st Morning ☀️", shift2: "2nd Afternoon 🌆", shift3: "3rd Night 🌙", fridayAdvance: "Friday advance", stOk: "OK", stOff: "Off", stFree: "Free",
           tabShifts: "Shifts", tabMoney: "Movements", tabExpenses: "Expenses", tabShop: "Market", tabEuWages: "EU Min Wages",
           tabCalc: "Calculator", tabForecast: "Forecasts", tabGoals: "Goals", tabPricing: "Buy PRO", tabContact: "Contacts",
           offlineBadge: "🔒 100% Local on device (no server)",
@@ -1061,7 +1071,7 @@
           pricingTitle: "💳 Plans & PRO License Activation",
           contactTitle: "📩 Contacts & Privacy"
         },
-        de: {profEditBtn: "✏️ Daten ▾", profCollapseBtn: "🔼 Einklappen", profEmptyHint: "Tippen zum Eingeben der Daten...", lblMeLabel: "Ich", lblPartnerLabel: "Partner", btnLinkAccounts: "🔗 Konten verknüpfen", famLocalMode: "⚪ Lokaler Modus (2 Profile)", famConnectedStatus: "🟢 Verbunden ({code})", famModalTitle: "👥 2 Konten verknüpfen & Namen", famModalDesc: "Verwalte Schichten und Budgets für 2 Personen auf einem Gerät oder verknüpfe 2 Smartphones in Echtzeit.", famNamesHeader: "✏️ Profilnamen (Ich & Partner)", btnSaveNames: "💾 Namen speichern", famConnectedLbl: "✅ Verbundener Familienraum (Code):", btnCopy: "📋 Kopieren", btnSync: "🔄 Synchronisieren", btnDisconnect: "🔌 Trennen", btnCreateRoom: "✨ Neuen Code erstellen", famOrEnterCode: "— ODER PARTNER-CODE EINGEBEN —", btnConnect: "🔗 Verbinden", budgetSharedTitle: "👨‍👩‍👧 Gemeinsames Budget", budgetMeTitle: "👤 Budget", budgetPartnerTitle: "👥 Budget", incomeLbl: "Einnahmen", expenseLbl: "Ausgaben", netLbl: "Netto", btnClearFields: "🧹 Felder leeren", haveKeyTitle: "🔑 Du hast bereits einen Lizenzschlüssel? Gib ihn hier ein:", phLicenseKey: "Z. B. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ PRO aktivieren", orderKeyTitle: "Lizenzschlüssel bestellen:", btnOrderEmail: "✉️ Per E-Mail bestellen", licModalTitle: "🔑 PRO-Lizenz aktivieren", licModalDesc: "Gib deinen Offline-Lizenzschlüssel ein, um Belege (Foto/PDF), 12-Monats-Prognosen und unbegrenzten Zugriff freizuschalten.", licModalLbl: "Lizenzschlüssel", licModalBtn: "✅ PRO-Version freischalten", lblTxType: "Typ", optIncome: "💰 Einnahme (+)", optExpense: "💸 Ausgabe (-)", optSaving: "💎 Sparen", lblTxRepeat: "Wiederholung", optOnce: "Einmalig", optMonthly: "🔁 Jeden Monat", lblTxAmount: "Betrag", lblTxNote: "Beschreibung", lblTxDate: "Datum", phTxNote: "Gehalt / Miete / Strom / Lebensmittel", phGoalTitle: "Auto / Rücklage", btnAddTx: "+ Buchung speichern", kpiInc: "💰 Einnahmen", kpiExp: "💸 Ausgaben", kpiNetBal: "🏦 Nettosaldo", noMovements: "Keine Buchungen vorhanden.", totalPrefix: "Gesamt", noExpenses: "Keine Ausgaben vorhanden.", receiptsLockMsg: "🔒 Im kostenlosen Testzeitraum sind Upload und Ansicht von Belegen/PDFs gesperrt. Aktiviere einen PRO-Schlüssel!", productsWord: "Produkte", addToListBtn: "+ Zur Liste", shopListEmpty: "Einkaufsliste ist leer.", currPrefix: "Währung", hrShort: "Std", thCountry: "Land", thGross: "Brutto / Mon.", thNetMo: "Netto / Mon. (ca.)", thNetHr: "Netto / Std. (ca.)", forecastLockMsg: "🔒 Im kostenlosen Testzeitraum sind 12-Monats-Prognosen gesperrt. Aktiviere einen PRO-Schlüssel im Tab „PRO kaufen“.", lblGoalTitle: "Zielname", lblGoalTarget: "Zielbetrag", lblGoalSaved: "Bisher gespart", btnAddGoal: "+ Ziel hinzufügen", noGoals: "Noch keine Ziele hinzugefügt.", oneTimeBadge: "einmalig", plTrial1: "✓ 7 Tage Test ohne Registrierung", plTrial2: "✓ Schichten, Lohn, Bewegungen, Rechner", plTrial3: "✕ Ohne Belege, Prognosen, Markt, Ziele & Backup", shopLockMsg: "🔒 In der Testphase ist der Markt gesperrt. Aktivieren Sie einen PRO-Schlüssel!", euLockMsg: "🔒 In der Testphase sind EU-Mindestlöhne gesperrt. Aktivieren Sie einen PRO-Schlüssel!", goalsLockMsg: "🔒 In der Testphase sind Finanzziele gesperrt. Aktivieren Sie einen PRO-Schlüssel!", backupLockMsg: "🔒 In der Testphase ist das JSON-Backup gesperrt. Aktivieren Sie einen PRO-Schlüssel!", perMonthBadge: "/ 30 Tage", perYearBadge: "/ Jahr", pl1m1: "✓ Voller PRO-Zugang für 30 Tage", pl1m2: "✓ Belege, Prognosen, Markt, Mindestlöhne & Ziele", pl1m3: "✓ JSON-Backup & KI-Training", pl1y1: "✓ Alle PRO-Funktionen für 365 Tage", pl1y2: "✓ Unbegrenzte Belege & KI-Prognosen", pl1y3: "✓ Prioritäts-Updates", plLife1: "✓ Lebenslanger PRO-Lizenzschlüssel", plLife2: "✓ Alle Module + zukünftige Updates für immer", plLife3: "✓ Direkter E-Mail-Support", plSupp1: "✓ Alles aus PRO Lifetime", plSupp2: "✓ Prioritäts-Updates", plSupp3: "✓ Direkter E-Mail-Support", countryCz: "📍 Tschechien", supportLabel: "✉️ Support & Lizenzen:", gdprTitle: "DSGVO & Datenschutz:", gdprBody: "Diese Version von ShiftNova AI läuft vollständig offline auf deinem Gerät. Es werden keine persönlichen Daten, Löhne oder Belege an externe Server gesendet.", lblYear: "📆 Jahr", lblMonth: "🗓️ Monat", carBonusShort: "Fahrtbonus", rentShort: "Wohnung / Miete", lblCarBonus: "🚗 Fahrtbonus / Mon.", lblRate: "Netto / Stunde", lblHours: "Stunden / Schicht", lblWorkplace: "Firma / Werk", lblDept: "Standardabteilung", lblName: "Name", m01: "01 • Januar", m02: "02 • Februar", m03: "03 • März", m04: "04 • April", m05: "05 • Mai", m06: "06 • Juni", m07: "07 • Juli", m08: "08 • August", m09: "09 • September", m10: "10 • Oktober", m11: "11 • November", m12: "12 • Dezember", yrSuffix: "", kpiWorked: "✅ Gearbeitet", daysShort: "Tage", hrsShort: "Std.", kpiAdvances: "💵 Freitagsvorschüsse", kpiNetSalary: "💰 Nettolohn", weekLabel: "Woche", autoFill: "⚡ Automatisch füllen", clearBtn: "Löschen", lblWeekShift: "🔄 Schicht für Woche", lblWeekDept: "🏭 Abteilung für Woche", shift1: "1. Frühschicht ☀️", shift2: "2. Spätschicht 🌆", shift3: "3. Nachtschicht 🌙", fridayAdvance: "Freitagsvorschuss", stOk: "OK", stOff: "Frei", stFree: "Offen",
+        de: {profEditBtn: "✏️ Daten ▾", profCollapseBtn: "🔼 Einklappen", profEmptyHint: "Tippen zum Eingeben der Daten...", lblMeLabel: "Ich", lblPartnerLabel: "Partner", btnLinkAccounts: "🔗 Konten verknüpfen", famLocalMode: "⚪ Lokaler Modus (2 Profile)", famConnectedStatus: "🟢 Verbunden ({code})", famModalTitle: "👥 2 Konten verknüpfen & Namen", famModalDesc: "Verwalte Schichten und Budgets für 2 Personen auf einem Gerät oder verknüpfe 2 Smartphones in Echtzeit.", famNamesHeader: "✏️ Profilnamen (Ich & Partner)", btnSaveNames: "💾 Namen speichern", famConnectedLbl: "✅ Verbundener Familienraum (Code):", btnCopy: "📋 Kopieren", btnSync: "🔄 Synchronisieren", btnDisconnect: "🔌 Trennen", btnCreateRoom: "✨ Neuen Code erstellen", famOrEnterCode: "— ODER PARTNER-CODE EINGEBEN —", btnConnect: "🔗 Verbinden", budgetSharedTitle: "👨‍👩‍👧 Gemeinsames Budget", budgetMeTitle: "👤 Budget", budgetPartnerTitle: "👥 Budget", incomeLbl: "Einnahmen", expenseLbl: "Ausgaben", netLbl: "Netto", btnClearFields: "🧹 Felder leeren", haveKeyTitle: "🔑 Du hast bereits einen Lizenzschlüssel? Gib ihn hier ein:", phLicenseKey: "Z. B. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ PRO aktivieren", orderKeyTitle: "Lizenzschlüssel bestellen:", btnOrderEmail: "✉️ Per E-Mail bestellen", licModalTitle: "🔑 PRO-Lizenz aktivieren", licModalDesc: "Gib deinen Offline-Lizenzschlüssel ein, um Belege (Foto/PDF), 12-Monats-Prognosen und unbegrenzten Zugriff freizuschalten.", licModalLbl: "Lizenzschlüssel", licModalBtn: "✅ PRO-Version freischalten", lblTxType: "Typ", optIncome: "💰 Einnahme (+)", optExpense: "💸 Ausgabe (-)", optSaving: "💎 Sparen", lblTxRepeat: "Wiederholung", optOnce: "Einmalig", optMonthly: "🔁 Jeden Monat", lblTxAmount: "Betrag", lblTxNote: "Beschreibung", lblTxDate: "Datum", phTxNote: "Gehalt / Miete / Strom / Lebensmittel", phGoalTitle: "Auto / Rücklage", btnAddTx: "+ Buchung speichern", kpiInc: "💰 Einnahmen", kpiExp: "💸 Ausgaben", kpiNetBal: "🏦 Nettosaldo", noMovements: "Keine Buchungen vorhanden.", totalPrefix: "Gesamt", noExpenses: "Keine Ausgaben vorhanden.", receiptsLockMsg: "🔒 Im kostenlosen Testzeitraum sind Upload und Ansicht von Belegen/PDFs gesperrt. Aktiviere einen PRO-Schlüssel!", productsWord: "Produkte", addToListBtn: "+ Zur Liste", shopListEmpty: "Einkaufsliste ist leer.", currPrefix: "Währung", hrShort: "Std", thCountry: "Land", thGross: "Brutto / Mon.", thNetMo: "Netto / Mon. (ca.)", thNetHr: "Netto / Std. (ca.)", forecastLockMsg: "🔒 Im kostenlosen Testzeitraum sind 12-Monats-Prognosen gesperrt. Aktiviere einen PRO-Schlüssel im Tab „PRO kaufen“.", lblGoalTitle: "Zielname", lblGoalTarget: "Zielbetrag", lblGoalSaved: "Bisher gespart", btnAddGoal: "+ Ziel hinzufügen", noGoals: "Noch keine Ziele hinzugefügt.", oneTimeBadge: "einmalig", plTrial1: "✓ 7 Tage Test ohne Registrierung", plTrial2: "✓ Schichten, Lohn, Bewegungen, Rechner", plTrial3: "✕ Ohne Belege, Prognosen, Markt, Ziele & Backup", shopLockMsg: "🔒 In der Testphase ist der Markt gesperrt. Aktivieren Sie einen PRO-Schlüssel!", euLockMsg: "🔒 In der Testphase sind EU-Mindestlöhne gesperrt. Aktivieren Sie einen PRO-Schlüssel!", goalsLockMsg: "🔒 In der Testphase sind Finanzziele gesperrt. Aktivieren Sie einen PRO-Schlüssel!", backupLockMsg: "🔒 In der Testphase ist das JSON-Backup gesperrt. Aktivieren Sie einen PRO-Schlüssel!", perMonthBadge: "/ 30 Tage", perYearBadge: "/ Jahr", pl1m1: "✓ Voller PRO-Zugang für 30 Tage", pl1m2: "✓ Belege, Prognosen, Markt, Mindestlöhne & Ziele", pl1m3: "✓ JSON-Backup & KI-Training", pl1y1: "✓ Alle PRO-Funktionen für 365 Tage", pl1y2: "✓ Unbegrenzte Belege & KI-Prognosen", pl1y3: "✓ Prioritäts-Updates", plLife1: "✓ Lebenslanger PRO-Lizenzschlüssel", plLife2: "✓ Alle Module + zukünftige Updates für immer", plLife3: "✓ Direkter E-Mail-Support", plSupp1: "✓ Alles aus PRO Lifetime", plSupp2: "✓ Prioritäts-Updates", plSupp3: "✓ Direkter E-Mail-Support", countryCz: "📍 Tschechien", supportLabel: "✉️ Support & Lizenzen:", gdprTitle: "DSGVO & Datenschutz:", gdprBody: "Diese Version von ShiftNova AI läuft vollständig offline auf deinem Gerät. Es werden keine persönlichen Daten, Löhne oder Belege an externe Server gesendet.", lblYear: "📆 Jahr", lblMonth: "🗓️ Monat", carBonusShort: "Fahrtbonus", rentShort: "Wohnung / Miete", lblCarBonus: "🚗 Fahrtbonus / Mon.", lblDefaultAdvance: "💵 Standard-Freitagsvorschuss", defaultAdvMasterLbl: "Vorschussbetrag (wird unten übernommen):", advTakenTag: "✅ Genommen", advNotTakenTag: "⬜ Offen", lblRate: "Netto / Stunde", lblHours: "Stunden / Schicht", lblWorkplace: "Firma / Werk", lblDept: "Standardabteilung", lblName: "Name", m01: "01 • Januar", m02: "02 • Februar", m03: "03 • März", m04: "04 • April", m05: "05 • Mai", m06: "06 • Juni", m07: "07 • Juli", m08: "08 • August", m09: "09 • September", m10: "10 • Oktober", m11: "11 • November", m12: "12 • Dezember", yrSuffix: "", kpiWorked: "✅ Gearbeitet", daysShort: "Tage", hrsShort: "Std.", kpiAdvances: "💵 Freitagsvorschüsse", kpiNetSalary: "💰 Nettolohn", weekLabel: "Woche", autoFill: "⚡ Automatisch füllen", clearBtn: "Löschen", lblWeekShift: "🔄 Schicht für Woche", lblWeekDept: "🏭 Abteilung für Woche", shift1: "1. Frühschicht ☀️", shift2: "2. Spätschicht 🌆", shift3: "3. Nachtschicht 🌙", fridayAdvance: "Freitagsvorschuss", stOk: "OK", stOff: "Frei", stFree: "Offen",
           tabShifts: "Schichten", tabMoney: "Umsätze", tabExpenses: "Ausgaben", tabShop: "Markt", tabEuWages: "EU-Mindestlohn",
           tabCalc: "Rechner", tabForecast: "Prognosen", tabGoals: "Ziele", tabPricing: "PRO Kaufen", tabContact: "Kontakte",
           offlineBadge: "🔒 100% Lokal auf dem Gerät (kein Server)",
@@ -1250,6 +1260,7 @@
             hours: "",
             rateEur: "",
             carBonusEur: "",
+            defaultAdvanceEur: "",
             dept: ""
           },
           shifts: {},
@@ -1304,11 +1315,11 @@
             rentAmountEur: 0,
             weekConfigs: {},
             departments: [],
-            profile: { name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", dept: "" },
+            profile: { name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", defaultAdvanceEur: "", dept: "" },
             shifts: {}
           };
         }
-        if (!state.partnerData.profile) state.partnerData.profile = { name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", dept: "" };
+        if (!state.partnerData.profile) state.partnerData.profile = { name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", defaultAdvanceEur: "", dept: "" };
         if (!state.partnerData.shifts) state.partnerData.shifts = {};
         if (!state.partnerData.weekConfigs) state.partnerData.weekConfigs = {};
         if (!Array.isArray(state.partnerData.departments)) state.partnerData.departments = [];
@@ -1762,11 +1773,20 @@
             `<option value="${c.code}" ${c.code === (state.euWageCurr || state.currency) ? "selected" : ""}>${c.code} (${c.symbol})</option>`
           ).join("");
         }
+        const curYear = new Date().getFullYear();
+        let selY = Number(state.selectedYear);
+        if (!Number.isFinite(selY) || selY < 2020 || selY > 2040) {
+          selY = curYear;
+          state.selectedYear = selY;
+        }
         let yHtml = "";
-        for (let y = 2024; y <= 2035; y++) yHtml += `<option value="${y}">${y} ${tr("yrSuffix")}</option>`;
-        document.getElementById("shiftYearSelect").innerHTML = yHtml;
-        document.getElementById("shiftYearSelect").value = String(state.selectedYear);
-        document.getElementById("shiftMonthSelect").value = String(state.selectedMonth).padStart(2, "0");
+        for (let y = 2020; y <= 2040; y++) yHtml += `<option value="${y}" ${y === selY ? "selected" : ""}>${y} ${tr("yrSuffix")}</option>`;
+        const ySelEl = document.getElementById("shiftYearSelect");
+        ySelEl.innerHTML = yHtml;
+        ySelEl.value = String(selY);
+        const mStr = String(state.selectedMonth || (new Date().getMonth() + 1)).padStart(2, "0");
+        state.selectedMonth = mStr;
+        document.getElementById("shiftMonthSelect").value = mStr;
       }
 
       const COUNTRY_I18N_MAP = {
@@ -1958,6 +1978,10 @@
         document.getElementById("inpPersonRate").value = (p.rateEur !== "" && p.rateEur !== null && p.rateEur !== undefined && Number(p.rateEur) > 0) ? (Number(p.rateEur) * cur.rateFromEur).toFixed(2) : "";
         document.getElementById("inpPersonHours").value = (p.hours !== "" && p.hours !== null && p.hours !== undefined && Number(p.hours) > 0) ? p.hours : "";
         document.getElementById("inpPersonCarBonus").value = (p.carBonusEur !== "" && p.carBonusEur !== null && p.carBonusEur !== undefined && Number(p.carBonusEur) > 0) ? Math.round(Number(p.carBonusEur) * cur.rateFromEur) : "";
+        const defAdvEl = document.getElementById("inpPersonDefaultAdvance");
+        if (defAdvEl) {
+          defAdvEl.value = (p.defaultAdvanceEur !== "" && p.defaultAdvanceEur !== null && p.defaultAdvanceEur !== undefined && Number(p.defaultAdvanceEur) > 0) ? Math.round(Number(p.defaultAdvanceEur) * cur.rateFromEur) : "";
+        }
 
         const summaryParts = [];
         if (p.name && p.name.trim()) summaryParts.push(p.name.trim());
@@ -2024,18 +2048,24 @@
         const rawRate = document.getElementById("inpPersonRate").value.trim();
         const rawHours = document.getElementById("inpPersonHours").value.trim();
         const rawBonus = document.getElementById("inpPersonCarBonus").value.trim();
+        const rawDefAdv = (document.getElementById("inpPersonDefaultAdvance")?.value || "").trim();
         const deptVal = document.getElementById("inpPersonDept").value.trim();
         if (deptVal && !getDepartments().includes(deptVal)) {
           st.departments = [...getDepartments(), deptVal];
         }
+        const defAdvEur = rawDefAdv ? toBaseEur(rawDefAdv) : "";
         st.profile = {
           name: document.getElementById("inpPersonName").value.trim(),
           workplace: document.getElementById("inpPersonWorkplace").value.trim(),
           dept: deptVal,
           rateEur: rawRate ? toBaseEur(rawRate) : "",
           hours: rawHours ? parseFloat(rawHours) : "",
-          carBonusEur: rawBonus ? toBaseEur(rawBonus) : ""
+          carBonusEur: rawBonus ? toBaseEur(rawBonus) : "",
+          defaultAdvanceEur: defAdvEur
         };
+        if (defAdvEur !== "" && Number(defAdvEur) >= 0) {
+          applyDefaultAdvanceToMonth(st, `${state.selectedYear}-${String(state.selectedMonth).padStart(2, "0")}`, Number(defAdvEur));
+        }
         profileExpandedState = false;
         saveState();
         renderAll();
@@ -2044,7 +2074,7 @@
       document.getElementById("btnClearProfile").addEventListener("click", () => {
         const st = getPersonStore();
         st.departments = [];
-        st.profile = { name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", dept: "" };
+        st.profile = { name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", defaultAdvanceEur: "", dept: "" };
         profileExpandedState = true;
         saveState();
         renderAll();
@@ -2061,6 +2091,17 @@
         saveState();
         renderAll();
       });
+      document.getElementById("inpMasterAdvanceAmount").addEventListener("input", e => {
+        const st = getPersonStore();
+        if (!st.profile) st.profile = {};
+        const advEur = Math.max(0, toBaseEur(e.target.value) || 0);
+        st.profile.defaultAdvanceEur = advEur;
+        const ymStr = `${state.selectedYear}-${String(state.selectedMonth).padStart(2, "0")}`;
+        applyDefaultAdvanceToMonth(st, ymStr, advEur);
+        saveState();
+        renderAll();
+      });
+
       document.getElementById("topWeeklyAdvancesBar").addEventListener("change", e => {
         const aInp = e.target.closest("[data-top-adv-amt]");
         if (aInp) {
@@ -2088,15 +2129,38 @@
       document.getElementById("chkRentDeductMonth").addEventListener("change", e => { getPersonStore().rentDeductEnabled = e.target.checked; saveState(); renderAll(); });
       document.getElementById("inpRentAmountMonth").addEventListener("change", e => { getPersonStore().rentAmountEur = toBaseEur(e.target.value); saveState(); renderAll(); });
 
+      function getDefaultAdvanceEur(st) {
+        const prof = (st && st.profile) || {};
+        if (prof.defaultAdvanceEur !== "" && prof.defaultAdvanceEur !== null && prof.defaultAdvanceEur !== undefined && !isNaN(Number(prof.defaultAdvanceEur))) {
+          return Number(prof.defaultAdvanceEur);
+        }
+        return 0;
+      }
+
+      function applyDefaultAdvanceToMonth(st, ymStr, amountEur) {
+        if (!st.weekConfigs) st.weekConfigs = {};
+        for (let wIdx = 0; wIdx < 6; wIdx++) {
+          const k = `${ymStr}|w${wIdx}`;
+          const ex = st.weekConfigs[k] || {};
+          st.weekConfigs[k] = {
+            shift: ex.shift || "1",
+            dept: ex.dept || ((st.profile && st.profile.dept) || ""),
+            advTaken: !!ex.advTaken,
+            advAmountEur: Number(amountEur) || 0
+          };
+        }
+      }
+
       function getWeekConfig(ymStr, wIdx, personKey) {
         const st = getPersonStore(personKey);
         const k = `${ymStr}|w${wIdx}`;
         const ex = (st.weekConfigs || {})[k] || {};
+        const fallbackAdv = getDefaultAdvanceEur(st);
         return {
           shift: ex.shift || "1",
           dept: ex.dept || ((st.profile && st.profile.dept) || ""),
           advTaken: !!ex.advTaken,
-          advAmountEur: ex.advAmountEur !== undefined ? Number(ex.advAmountEur) : 50
+          advAmountEur: ex.advAmountEur !== undefined ? Number(ex.advAmountEur) : fallbackAdv
         };
       }
 
@@ -2267,18 +2331,27 @@
         document.getElementById("chkRentDeductMonth").checked = !!st.rentDeductEnabled;
         document.getElementById("inpRentAmountMonth").value = Math.round((st.rentAmountEur || 0) * cur.rateFromEur);
 
+        const masterAdvInp = document.getElementById("inpMasterAdvanceAmount");
+        const masterAdvCurr = document.getElementById("lblMasterAdvanceCurr");
+        if (masterAdvInp && document.activeElement !== masterAdvInp) {
+          masterAdvInp.value = Math.round(getDefaultAdvanceEur(st) * cur.rateFromEur);
+        }
+        if (masterAdvCurr) masterAdvCurr.textContent = cur.symbol;
+
         const topAdvBox = document.getElementById("topWeeklyAdvancesBar");
         if (topAdvBox) {
-          topAdvBox.innerHTML = `<div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:5px;">💵 Петъчни аванси по седмици (въведи и коригирай):</div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;">
+          topAdvBox.innerHTML = `<div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:5px;">🏷️ Тагни взетите петъчни аванси по седмици:</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:6px;">
               ${met.weeks.map((_, wIdx) => {
                 const wc = getWeekConfig(met.ymStr, wIdx);
                 const dispA = Math.round(wc.advAmountEur * cur.rateFromEur);
-                return `<div style="display:flex;align-items:center;gap:4px;background:${wc.advTaken ? "#fffbeb" : "#fff"};border:1px solid ${wc.advTaken ? "#f59e0b" : "var(--border)"};border-radius:8px;padding:4px 7px;">
-                  <input type="checkbox" data-top-adv-chk="${wIdx}" ${wc.advTaken ? "checked" : ""} />
-                  <span style="font-size:11px;font-weight:800;">Седм.${wIdx + 1}:</span>
-                  <input type="number" data-top-adv-amt="${wIdx}" value="${dispA}" step="10" style="width:62px;padding:2px 5px;border:1px solid var(--border);border-radius:6px;font-size:11.5px;font-weight:800;text-align:right;" />
-                </div>`;
+                return `<label style="display:flex;align-items:center;justify-content:space-between;gap:5px;background:${wc.advTaken ? "#fef3c7" : "#fff"};border:1.5px solid ${wc.advTaken ? "#f59e0b" : "var(--border)"};border-radius:9px;padding:5px 8px;cursor:pointer;user-select:none;">
+                  <span style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;">
+                    <input type="checkbox" data-top-adv-chk="${wIdx}" ${wc.advTaken ? "checked" : ""} />
+                    <span>Седм.${wIdx + 1}</span>
+                  </span>
+                  <span style="font-size:11px;font-weight:900;color:${wc.advTaken ? "#b45309" : "var(--muted)"};">${dispA} ${cur.symbol}</span>
+                </label>`;
               }).join("")}
             </div>`;
         }
@@ -2294,7 +2367,7 @@
           const dispAdv = Math.round(wcfg.advAmountEur * cur.rateFromEur);
           return `<div class="week-block">
             <div class="week-header">
-              <div class="week-title">📆 ${tr("weekLabel")} ${wIdx + 1} (${wk[0].d} – ${wk[wk.length - 1].d}.${String(m).padStart(2, "0")})</div>
+              <div class="week-title">📆 ${tr("weekLabel")} ${wIdx + 1} (${wk[0].d} – ${wk[wk.length - 1].d}.${String(m).padStart(2, "0")}.${y})</div>
               <div style="display:flex;gap:5px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-primary btn-sm" data-fill-wk="${wIdx}">${tr("autoFill")}</button>
                 <button type="button" class="btn btn-sm" data-clr-wk="${wIdx}">${tr("clearBtn")}</button>
@@ -2321,8 +2394,9 @@
             </div>
             <div class="advance-pill ${wcfg.advTaken ? "taken" : ""}" data-adv-toggle="${wIdx}">
               <span style="font-size:12px;font-weight:800;">${wcfg.advTaken ? "☑️" : "⬜"} ${tr("fridayAdvance")} (${tr("weekLabel")} ${wIdx + 1})</span>
-              <div>
-                <input type="number" data-adv-amt="${wIdx}" value="${dispAdv}" step="10" style="width:85px;padding:4px 7px;border:1px solid var(--border);border-radius:8px;font-weight:800;text-align:right;" /> ${cur.symbol}
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:11px;font-weight:900;padding:3px 8px;border-radius:999px;background:${wcfg.advTaken ? "#f59e0b" : "#e2e8f0"};color:${wcfg.advTaken ? "#fff" : "#334155"};">${wcfg.advTaken ? tr("advTakenTag") : tr("advNotTakenTag")}</span>
+                <input type="number" data-adv-amt="${wIdx}" value="${dispAdv}" step="10" style="width:80px;padding:4px 7px;border:1px solid var(--border);border-radius:8px;font-weight:800;text-align:right;" /> ${cur.symbol}
               </div>
             </div>
             <div style="margin-top:8px;">
@@ -3219,6 +3293,7 @@
       });
 
       function renderAll() {
+        populateSelectors();
         applyLanguage();
         renderProfileInputs();
         renderWeeklyShifts();
@@ -3245,7 +3320,7 @@
           rentAmountEur: Number(st.rentAmountEur || 0),
           weekConfigs: st.weekConfigs || {},
           departments: st.departments || [],
-          profile: st.profile || { name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", dept: "" },
+          profile: st.profile || { name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", defaultAdvanceEur: "", dept: "" },
           shifts: st.shifts || {},
           updatedAt: Date.now()
         };
@@ -3298,7 +3373,7 @@
             state.rentAmountEur = Number(myNode.rentAmountEur || 0);
             state.weekConfigs = myNode.weekConfigs || {};
             state.departments = Array.isArray(myNode.departments) ? myNode.departments : [];
-            state.profile = Object.assign({ name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", dept: "" }, myNode.profile || {});
+            state.profile = Object.assign({ name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", defaultAdvanceEur: "", dept: "" }, myNode.profile || {});
             state.shifts = myNode.shifts || {};
           }
 
@@ -3309,7 +3384,7 @@
               rentAmountEur: Number(partnerNode.rentAmountEur || 0),
               weekConfigs: partnerNode.weekConfigs || {},
               departments: Array.isArray(partnerNode.departments) ? partnerNode.departments : [],
-              profile: Object.assign({ name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", dept: "" }, partnerNode.profile || {}),
+              profile: Object.assign({ name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", defaultAdvanceEur: "", dept: "" }, partnerNode.profile || {}),
               shifts: partnerNode.shifts || {}
             };
           }
