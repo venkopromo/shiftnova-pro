@@ -2444,32 +2444,90 @@
         const sharedExp = bMe.totalExpenses + bPartner.totalExpenses;
         const sharedNet = bMe.netLeft + bPartner.netLeft;
 
+        let prevY = y, prevM = m - 1;
+        if (prevM === 0) { prevM = 12; prevY -= 1; }
+        const wPrevMe = computeMonthWork(prevY, prevM, "me");
+        const wCurrMe = computeMonthWork(y, m, "me");
+        const wPrevPartner = computeMonthWork(prevY, prevM, "partner");
+        const wCurrPartner = computeMonthWork(y, m, "partner");
+        const bPrevMe = computePersonMonthBudget(prevY, prevM, "me");
+        const bPrevPartner = computePersonMonthBudget(prevY, prevM, "partner");
+
+        const renderPersonComparisonCard = (pName, pAvatar, fallbackEmoji, prevW, currW, prevB, currB) => {
+          const avHtml = (pAvatar && String(pAvatar).startsWith("data:image/"))
+            ? `<img src="${pAvatar}" alt="" />`
+            : escapeHtml(pAvatar || fallbackEmoji);
+          const prevLabel = `${String(prevM).padStart(2,"0")}.${prevY}`;
+          const currLabel = `${String(m).padStart(2,"0")}.${y}`;
+          return `
+            <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;padding:9px 11px;">
+              <div style="font-size:12px;color:var(--text);font-weight:900;display:flex;align-items:center;gap:6px;margin-bottom:7px;">
+                <span class="avatar-circle avatar-circle-sm">${avHtml}</span>
+                <span>${escapeHtml(pName)}</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:7px 8px;">
+                  <div style="font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:3px;">⏪ Предходен (${prevLabel})</div>
+                  <div style="font-size:11px;line-height:1.45;color:var(--text);">
+                    <div>💰 Заплата: <b style="color:var(--green);">${formatMoney(prevW.netSalaryEur)}</b></div>
+                    <div>⏱️ Часове: <b>${prevW.hrsTotal} ч.</b></div>
+                    <div>✅ Раб. дни: <b style="color:var(--green);">${prevW.workedDays}</b> • 🛑 Нераб.: <b style="color:var(--red);">${prevB.nonWorkedDays}</b></div>
+                    <div>💸 Разходи: <b style="color:var(--red);">-${formatMoney(prevB.totalExpenses)}</b></div>
+                  </div>
+                </div>
+                <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;padding:7px 8px;">
+                  <div style="font-size:10.5px;font-weight:800;color:var(--primary);margin-bottom:3px;">🗓️ Текущ (${currLabel})</div>
+                  <div style="font-size:11px;line-height:1.45;color:var(--text);">
+                    <div>💰 Заплата: <b style="color:var(--green);">${formatMoney(currW.netSalaryEur)}</b></div>
+                    <div>⏱️ Часове: <b>${currW.hrsTotal} ч.</b></div>
+                    <div>✅ Раб. дни: <b style="color:var(--green);">${currW.workedDays}</b> • 🛑 Нераб.: <b style="color:var(--red);">${currB.nonWorkedDays}</b></div>
+                    <div>💸 Разходи: <b style="color:var(--red);">-${formatMoney(currB.totalExpenses)}</b></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        };
+
+        const prevSharedPay = wPrevMe.netSalaryEur + wPrevPartner.netSalaryEur;
+        const currSharedPay = wCurrMe.netSalaryEur + wCurrPartner.netSalaryEur;
+        const prevSharedHrs = wPrevMe.hrsTotal + wPrevPartner.hrsTotal;
+        const currSharedHrs = wCurrMe.hrsTotal + wCurrPartner.hrsTotal;
+        const prevSharedWorkDays = wPrevMe.workedDays + wPrevPartner.workedDays;
+        const currSharedWorkDays = wCurrMe.workedDays + wCurrPartner.workedDays;
+        const prevSharedNonWork = bPrevMe.nonWorkedDays + bPrevPartner.nonWorkedDays;
+        const currSharedNonWork = bMe.nonWorkedDays + bPartner.nonWorkedDays;
+        const prevSharedExp = bPrevMe.totalExpenses + bPrevPartner.totalExpenses;
+
         const combText = document.getElementById("combinedHouseholdText");
         if (combText) {
           combText.innerHTML = `
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px;width:100%;">
-              <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:11px;padding:8px 10px;">
-                <div style="font-size:11px;color:var(--muted);font-weight:800;display:flex;align-items:center;gap:5px;"><span class="avatar-circle avatar-circle-sm">${(state.profile && state.profile.avatar && state.profile.avatar.startsWith("data:image/")) ? `<img src="${state.profile.avatar}" alt="" />` : escapeHtml((state.profile && state.profile.avatar) || "👤")}</span> <span>${escapeHtml(meName)} (${String(m).padStart(2,"0")}.${y})</span></div>
-                <div style="font-size:11.5px;margin-top:3px;color:var(--text);">
-                  <span style="color:var(--green);">+${formatMoney(bMe.totalIncome)}</span> • <span style="color:var(--red);">-${formatMoney(bMe.totalExpenses)}</span>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;width:100%;">
+              ${renderPersonComparisonCard(meName, state.profile && state.profile.avatar, "👤", wPrevMe, wCurrMe, bPrevMe, bMe)}
+              ${renderPersonComparisonCard(partnerName, state.partnerData.profile && state.partnerData.profile.avatar, "👥", wPrevPartner, wCurrPartner, bPrevPartner, bPartner)}
+              <div style="background:linear-gradient(135deg,#ecfdf5 0%,#eff6ff 100%);border:1.5px solid #6ee7b7;border-radius:12px;padding:9px 11px;">
+                <div style="font-size:12px;color:#065f46;font-weight:900;margin-bottom:7px;">👨‍👩‍👧 ${tr("budgetSharedTitle")} — Предходен vs Текущ</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+                  <div style="background:rgba(255,255,255,0.85);border:1px solid #a7f3d0;border-radius:9px;padding:7px 8px;">
+                    <div style="font-size:10.5px;font-weight:800;color:#065f46;margin-bottom:3px;">⏪ ${String(prevM).padStart(2,"0")}.${prevY}</div>
+                    <div style="font-size:11px;line-height:1.45;color:#064e3b;">
+                      <div>💰 Заплати: <b style="color:var(--green);">${formatMoney(prevSharedPay)}</b></div>
+                      <div>⏱️ Часове: <b>${prevSharedHrs} ч.</b></div>
+                      <div>✅ Раб.: <b>${prevSharedWorkDays}</b> • 🛑 Нераб.: <b>${prevSharedNonWork}</b></div>
+                      <div>💸 Разходи: <b style="color:var(--red);">-${formatMoney(prevSharedExp)}</b></div>
+                    </div>
+                  </div>
+                  <div style="background:rgba(255,255,255,0.95);border:1px solid #6ee7b7;border-radius:9px;padding:7px 8px;">
+                    <div style="font-size:10.5px;font-weight:800;color:#047857;margin-bottom:3px;">🗓️ ${String(m).padStart(2,"0")}.${y}</div>
+                    <div style="font-size:11px;line-height:1.45;color:#064e3b;">
+                      <div>💰 Заплати: <b style="color:var(--green);">${formatMoney(currSharedPay)}</b></div>
+                      <div>⏱️ Часове: <b>${currSharedHrs} ч.</b></div>
+                      <div>✅ Раб.: <b>${currSharedWorkDays}</b> • 🛑 Нераб.: <b>${currSharedNonWork}</b></div>
+                      <div>💸 Разходи: <b style="color:var(--red);">-${formatMoney(sharedExp)}</b></div>
+                    </div>
+                  </div>
                 </div>
-                <div style="font-size:13px;font-weight:900;color:var(--primary);margin-top:2px;">${tr("netLbl")}: ${formatMoney(bMe.netLeft)}</div>
-                <div style="font-size:11px;color:var(--muted);margin-top:3px;">✅ Работни: <b style="color:var(--green);">${bMe.workedDays}</b> • 🛑 Неработни: <b style="color:var(--red);">${bMe.nonWorkedDays}</b></div>
-              </div>
-              <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:11px;padding:8px 10px;">
-                <div style="font-size:11px;color:var(--muted);font-weight:800;display:flex;align-items:center;gap:5px;"><span class="avatar-circle avatar-circle-sm">${(state.partnerData.profile && state.partnerData.profile.avatar && state.partnerData.profile.avatar.startsWith("data:image/")) ? `<img src="${state.partnerData.profile.avatar}" alt="" />` : escapeHtml((state.partnerData.profile && state.partnerData.profile.avatar) || "👥")}</span> <span>${escapeHtml(partnerName)} (${String(m).padStart(2,"0")}.${y})</span></div>
-                <div style="font-size:11.5px;margin-top:3px;color:var(--text);">
-                  <span style="color:var(--green);">+${formatMoney(bPartner.totalIncome)}</span> • <span style="color:var(--red);">-${formatMoney(bPartner.totalExpenses)}</span>
-                </div>
-                <div style="font-size:13px;font-weight:900;color:var(--primary);margin-top:2px;">${tr("netLbl")}: ${formatMoney(bPartner.netLeft)}</div>
-                <div style="font-size:11px;color:var(--muted);margin-top:3px;">✅ Работни: <b style="color:var(--green);">${bPartner.workedDays}</b> • 🛑 Неработни: <b style="color:var(--red);">${bPartner.nonWorkedDays}</b></div>
-              </div>
-              <div style="background:linear-gradient(135deg,#ecfdf5 0%,#eff6ff 100%);border:1.5px solid #6ee7b7;border-radius:11px;padding:8px 10px;">
-                <div style="font-size:11px;color:#065f46;font-weight:800;">${tr("budgetSharedTitle")} (${String(m).padStart(2,"0")}.${y})</div>
-                <div style="font-size:11.5px;margin-top:3px;color:#064e3b;">
-                  <span style="color:var(--green);">+${formatMoney(sharedInc)}</span> • <span style="color:var(--red);">-${formatMoney(sharedExp)}</span>
-                </div>
-                <div style="font-size:13.5px;font-weight:900;color:var(--green);margin-top:2px;">${tr("netLbl")}: ${formatMoney(sharedNet)}</div>
+                <div style="font-size:12.5px;font-weight:900;color:#065f46;margin-top:6px;">${tr("netLbl")} (${String(m).padStart(2,"0")}.${y}): ${formatMoney(sharedNet)}</div>
               </div>
             </div>
           `;
