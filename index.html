@@ -47,21 +47,69 @@
 
     /* ACCOUNT AVATAR */
     .avatar-circle {
-      width: 36px; height: 36px; border-radius: 50%;
+      width: 44px; height: 44px; border-radius: 50%;
       background: linear-gradient(135deg, #e0f2fe 0%, #c7d2fe 100%);
-      border: 2px solid #93c5fd;
+      border: 2.5px solid #38bdf8;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.18);
       display: inline-flex; align-items: center; justify-content: center;
-      font-size: 18px; font-weight: 800; color: var(--primary);
+      font-size: 22px; font-weight: 800; color: var(--primary);
       overflow: hidden; flex-shrink: 0; position: relative;
     }
     .avatar-circle img {
       width: 100%; height: 100%; object-fit: cover; display: block;
     }
     .avatar-circle-sm {
-      width: 22px; height: 22px; font-size: 12px; border-width: 1.5px;
+      width: 28px; height: 28px; font-size: 15px; border-width: 2px;
+    }
+    .avatar-circle-md {
+      width: 54px; height: 54px; font-size: 27px; border-width: 2.5px;
     }
     .avatar-circle-lg {
-      width: 64px; height: 64px; font-size: 32px; border-width: 2.5px;
+      width: 72px; height: 72px; font-size: 36px; border-width: 3px;
+    }
+    .header-user-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 100%);
+      border: 1.5px solid #93c5fd;
+      border-radius: 999px;
+      padding: 3px 11px 3px 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.12);
+    }
+    .header-user-pill:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .header-user-meta {
+      display: flex; flex-direction: column; line-height: 1.15; text-align: left;
+    }
+    .header-user-name {
+      font-size: 12px; font-weight: 900; color: var(--text);
+      max-width: 115px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .header-user-role {
+      font-size: 9.5px; font-weight: 800; color: var(--primary);
+    }
+    .shifts-hero-user {
+      display: flex; align-items: center; gap: 12px;
+      background: #ffffff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 14px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 12px rgba(2, 132, 199, 0.08);
+    }
+    .shifts-hero-user-info {
+      flex: 1; min-width: 0;
+    }
+    .shifts-hero-user-name {
+      font-size: 15px; font-weight: 900; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .shifts-hero-user-sub {
+      font-size: 11.5px; font-weight: 700; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .avatar-picker-box {
       display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
@@ -234,6 +282,13 @@
         </div>
       </div>
       <div class="header-controls">
+        <button type="button" class="header-user-pill" id="headerUserPill" title="Профил и снимка на потребителя">
+          <span class="avatar-circle" id="headerUserAvatar" style="width:36px;height:36px;font-size:18px;">👤</span>
+          <span class="header-user-meta">
+            <span class="header-user-name" id="headerUserName">Потребител</span>
+            <span class="header-user-role" id="headerUserRole">👤 Профил ▾</span>
+          </span>
+        </button>
         <select id="langSelect" class="pill-select" title="Език"></select>
         <select id="currSelect" class="pill-select" title="Валута"></select>
         <button type="button" class="btn btn-primary btn-sm hidden" id="btnInstallPwa" data-i18n="installBtn">📲 Инсталирай</button>
@@ -286,6 +341,14 @@
     <div id="tab-shifts" class="tab-pane">
       <!-- FAMILY / 2-PERSON SWITCHER & SYNC BAR -->
       <div class="card" style="padding:11px 14px;background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%);border-color:#bfdbfe;">
+        <div class="shifts-hero-user" id="shiftsHeroUserBox">
+          <div class="avatar-circle avatar-circle-md" id="shiftsHeroAvatar" style="cursor:pointer;" title="Натисни за смяна на снимка/аватар">👤</div>
+          <div class="shifts-hero-user-info">
+            <div class="shifts-hero-user-name" id="shiftsHeroName">Потребител</div>
+            <div class="shifts-hero-user-sub" id="shiftsHeroSub">График на смените • Натисни за снимка/профил</div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnShiftsChangeAvatar">📷 Снимка</button>
+        </div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
             <button type="button" class="btn btn-primary btn-sm" id="btnSwitchMe"><span class="avatar-circle avatar-circle-sm" id="switchMeAvatar">👤</span> <span id="lblSwitchMeName">Me</span></button>
@@ -305,7 +368,7 @@
       <div class="card profile-card is-collapsed" id="profileCard">
         <div class="profile-compact-bar" id="btnToggleProfileCard" role="button" tabindex="0" aria-expanded="false">
           <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
-            <div class="avatar-circle" id="profileCompactAvatar">👤</div>
+            <div class="avatar-circle avatar-circle-md" id="profileCompactAvatar">👤</div>
             <div class="profile-compact-info">
               <div class="profile-compact-title" data-i18n="profileTitle">👤 Профил, Нето ставка, Кола &amp; Наем</div>
               <div class="profile-compact-sub" id="profileCompactSummary">Натисни за въвеждане на данни...</div>
@@ -2238,6 +2301,22 @@
         showToast("🧹 Аватарът е изчистен.");
       });
 
+      function openProfileAvatarEditor() {
+        document.querySelectorAll(".nav-tab").forEach(x => x.classList.toggle("active", x.dataset.tab === "shifts"));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("hidden", p.id !== "tab-shifts"));
+        state.activeTab = "shifts";
+        profileExpandedState = true;
+        updateProfileCollapseUi();
+        const card = document.getElementById("profileCard");
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      const headerPill = document.getElementById("headerUserPill");
+      if (headerPill) headerPill.addEventListener("click", openProfileAvatarEditor);
+      const heroAvatar = document.getElementById("shiftsHeroAvatar");
+      if (heroAvatar) heroAvatar.addEventListener("click", openProfileAvatarEditor);
+      const btnHeroCam = document.getElementById("btnShiftsChangeAvatar");
+      if (btnHeroCam) btnHeroCam.addEventListener("click", openProfileAvatarEditor);
+
 
       document.getElementById("shiftYearSelect").addEventListener("change", e => { state.selectedYear = Number(e.target.value); saveState(); renderAll(); });
       document.getElementById("shiftMonthSelect").addEventListener("change", e => { state.selectedMonth = e.target.value; saveState(); renderAll(); });
@@ -2407,6 +2486,27 @@
         document.getElementById("lblSwitchPartnerName").textContent = partnerName;
         renderAvatarInto(document.getElementById("switchMeAvatar"), state.profile && state.profile.avatar, "👤");
         renderAvatarInto(document.getElementById("switchPartnerAvatar"), state.partnerData.profile && state.partnerData.profile.avatar, "👥");
+
+        const activeStore = getPersonStore();
+        const activeProf = activeStore.profile || {};
+        const activeName = isPartner ? partnerName : meName;
+        const activeFallback = isPartner ? "👥" : "👤";
+        renderAvatarInto(document.getElementById("headerUserAvatar"), activeProf.avatar, activeFallback);
+        const hNameEl = document.getElementById("headerUserName");
+        const hRoleEl = document.getElementById("headerUserRole");
+        if (hNameEl) hNameEl.textContent = activeName;
+        if (hRoleEl) hRoleEl.textContent = activeProf.dept ? ("🏭 " + activeProf.dept) : (isPartner ? ("👥 " + tr("lblPartnerLabel")) : ("👤 " + tr("lblMeLabel")));
+
+        renderAvatarInto(document.getElementById("shiftsHeroAvatar"), activeProf.avatar, activeFallback);
+        const sHeroName = document.getElementById("shiftsHeroName");
+        const sHeroSub = document.getElementById("shiftsHeroSub");
+        if (sHeroName) sHeroName.textContent = activeName;
+        if (sHeroSub) {
+          const parts = [];
+          if (activeProf.workplace && activeProf.workplace.trim()) parts.push("🏢 " + activeProf.workplace.trim());
+          if (activeProf.dept && activeProf.dept.trim()) parts.push("🏭 " + activeProf.dept.trim());
+          sHeroSub.textContent = parts.length ? parts.join(" • ") : "📅 График на смените • Натисни 📷 за снимка/аватар";
+        }
 
         if (btnMe && btnPartner) {
           btnMe.className = isPartner ? "btn btn-sm" : "btn btn-primary btn-sm";
