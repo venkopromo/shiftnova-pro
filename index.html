@@ -2301,6 +2301,7 @@
         document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + tab));
         if (tab === "forecast") renderForecast();
         if (tab === "euwages") renderEuWages();
+        if (tab === "expenses") renderExpenses();
       });
 
       function updateProfileCollapseUi() {
@@ -3020,8 +3021,7 @@
           rows.push(["Разход", ex.date, cat.label, ex.store, "", "", "", (-ex.amountEur * mult).toFixed(2)]);
         });
 
-        const csv = "﻿" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("
-");
+        const csv = "\uFEFF" + rows.map(r => r.map(v => '"' + String(v === null || v === undefined ? "" : v).replace(/"/g, '""') + '"').join(";")).join("\n");
         const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
@@ -3454,10 +3454,10 @@
         const limFill = document.getElementById("budgetLimitFill");
         const limTxt = document.getElementById("budgetLimitStatusTxt");
         if (limInp && document.activeElement !== limInp) {
-          limInp.value = state.monthlyBudgetEur > 0 ? Math.round(state.monthlyBudgetEur * curObj.rateFromEur) : "";
+          limInp.value = Number(state.monthlyBudgetEur || 0) > 0 ? Math.round(state.monthlyBudgetEur * curObj.rateFromEur) : "";
         }
         if (limFill && limTxt) {
-          if (state.monthlyBudgetEur > 0) {
+          if (Number(state.monthlyBudgetEur || 0) > 0) {
             const pct = Math.round((totalCurExpenses / state.monthlyBudgetEur) * 100);
             limFill.style.width = Math.min(100, pct) + "%";
             limFill.style.background = pct >= 100 ? "var(--red)" : (pct >= 80 ? "var(--amber)" : "var(--green)");
@@ -4178,7 +4178,7 @@
           tips.push(`Отработени: ${met.workedDays} дни (${met.hrsTotal.toFixed(1)}ч), чиста заплата ${formatMoney(met.netSalaryEur)}`);
           if (met.premiumsEur > 0) tips.push(`добавки +${formatMoney(met.premiumsEur)}`);
           if (met.advancesEur > met.workPayEur * 0.35 && met.workPayEur > 0) tips.push("⚠️ авансите надвишават 35% от заработката");
-          if (state.monthlyBudgetEur > 0 && mFin.expenses > state.monthlyBudgetEur * 0.8) tips.push("⚠️ наближаваш месечния лимит за разходи");
+          if (Number(state.monthlyBudgetEur || 0) > 0 && mFin.expenses > state.monthlyBudgetEur * 0.8) tips.push("⚠️ наближаваш месечния лимит за разходи");
           tips.push(`месечен баланс: ${formatMoney(mFin.netBalance)}`);
           const reply = tips.join(" • ") + ".";
           document.getElementById("aiStatus").textContent = "🧠 " + reply;
