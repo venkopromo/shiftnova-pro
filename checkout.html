@@ -3,153 +3,270 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0284c7" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./launchericon-192x192.png" />
   <title>ShiftNova AI — PRO License Checkout</title>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --panel: #ffffff;
-      --panel2: #f8fafc;
-      --line: #cbd5e1;
+      --bg: #f4f7fb;
+      --bg-glow: radial-gradient(ellipse 80% 50% at 15% -10%, rgba(14, 165, 233, 0.14), transparent 60%),
+                 radial-gradient(ellipse 70% 50% at 90% 105%, rgba(79, 70, 229, 0.12), transparent 60%),
+                 #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-elev: #ffffff;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
       --text: #0f172a;
-      --muted: #475569;
+      --muted: #64748b;
       --primary: #0284c7;
-      --accent: #4f46e5;
+      --primary-grad: linear-gradient(135deg, #0284c7 0%, #2563eb 55%, #4f46e5 100%);
       --green: #059669;
+      --green-bg: rgba(5, 150, 105, 0.09);
       --red: #e11d48;
+      --red-bg: rgba(225, 29, 72, 0.08);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 30px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03);
+      --ring: 0 0 0 3px rgba(2, 132, 199, 0.18);
+    }
+    [data-theme="dark"] {
+      --bg: #090e1a;
+      --bg-glow: radial-gradient(ellipse 80% 50% at 15% -10%, rgba(14, 165, 233, 0.18), transparent 60%),
+                 radial-gradient(ellipse 70% 50% at 90% 105%, rgba(99, 102, 241, 0.16), transparent 60%),
+                 #090e1a;
+      --surface: #111827;
+      --surface-soft: #182234;
+      --surface-elev: #1e293b;
+      --border: rgba(148, 163, 184, 0.15);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --green: #34d399;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --red: #fb7185;
+      --red-bg: rgba(244, 63, 94, 0.14);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.48);
+      --ring: 0 0 0 3px rgba(56, 189, 248, 0.25);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, rgba(14,165,233,0.12), transparent 45%),
-                  radial-gradient(circle at bottom left, rgba(79,70,229,0.12), transparent 45%),
-                  var(--bg);
+      background: var(--bg-glow);
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.5;
-      padding: 16px 12px 48px;
+      padding: 20px 14px 56px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 960px; margin: 0 auto; }
+    .wrap { max-width: 980px; margin: 0 auto; }
     .top {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; margin-bottom: 18px; padding: 12px 16px;
-      background: var(--panel); border: 1.5px solid var(--line); border-radius: 16px;
-      box-shadow: 0 6px 20px rgba(15,23,42,0.06);
+      gap: 12px; margin-bottom: 26px; padding: 12px 18px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: var(--shadow-sm); backdrop-filter: blur(12px);
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-badge {
-      width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
-      background: linear-gradient(135deg, #0ea5e9, #4f46e5); color: #fff; font-size: 20px;
+      width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center;
+      background: var(--primary-grad); color: #fff; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+      flex-shrink: 0;
     }
+    .brand-name { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
     select, input {
-      background: var(--panel2); color: var(--text); border: 1.5px solid var(--line);
-      border-radius: 10px; padding: 10px 12px; font-size: 13.5px; font-weight: 700;
+      background: var(--surface-soft); color: var(--text); border: 1px solid var(--border-strong);
+      border-radius: 11px; padding: 10px 13px; font-size: 13.5px; font-weight: 600;
+      font-family: inherit; transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
     }
-    input:focus { outline: none; border-color: var(--primary); background: #fff; }
-    h1 { margin: 0 0 6px; font-size: clamp(21px, 4vw, 30px); font-weight: 900; }
-    .subtitle { color: var(--muted); margin: 0 0 20px; font-size: 14.5px; }
+    select:focus, input:focus { outline: none; border-color: var(--primary); box-shadow: var(--ring); background: var(--surface); }
+    .theme-btn {
+      background: var(--surface-soft); border: 1px solid var(--border-strong); color: var(--text);
+      border-radius: 11px; width: 40px; height: 40px; display: grid; place-items: center;
+      cursor: pointer; font-size: 16px; transition: all 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+
+    .hero { text-align: center; margin-bottom: 24px; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+      border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: var(--green-bg); color: var(--green); border: 1px solid rgba(5, 150, 105, 0.22);
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(23px, 4.2vw, 34px); font-weight: 900; letter-spacing: -0.03em; }
+    .subtitle { color: var(--muted); margin: 0 auto; max-width: 650px; font-size: 14.5px; }
+
     .plans {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px; margin-bottom: 20px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 16px; margin-bottom: 22px;
     }
     .plan {
-      background: var(--panel); border: 1.5px solid var(--line); border-radius: 16px;
-      padding: 16px; cursor: pointer; transition: all 0.15s ease;
+      position: relative; background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 20px; padding: 20px; cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
     }
-    .plan:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .plan:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: var(--shadow-md); }
     .plan.active {
-      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(2,132,199,0.18);
-      background: linear-gradient(180deg, rgba(2,132,199,0.06), var(--panel));
+      border: 2px solid var(--primary); box-shadow: var(--ring), var(--shadow-md);
+      background: linear-gradient(180deg, rgba(2, 132, 199, 0.06), var(--surface) 55%);
     }
+    .plan-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .tag {
-      display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px;
-      border-radius: 999px; background: #dcfce7; color: #166534; margin-bottom: 8px;
+      display: inline-block; font-size: 10.5px; font-weight: 800; padding: 4px 10px;
+      border-radius: 999px; letter-spacing: 0.04em; text-transform: uppercase;
     }
-    .price { font-size: 26px; font-weight: 900; margin: 4px 0; color: var(--primary); }
+    .tag-start { background: rgba(5, 150, 105, 0.12); color: var(--green); }
+    .tag-best { background: rgba(37, 99, 235, 0.14); color: var(--primary); }
+    .tag-life { background: rgba(124, 58, 237, 0.14); color: #8b5cf6; }
+    .save-pill { font-size: 10.5px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #059669, #10b981); padding: 3px 8px; border-radius: 999px; }
+    .plan-title { font-weight: 800; font-size: 16.5px; letter-spacing: -0.01em; }
+    .price { font-size: 30px; font-weight: 900; margin: 6px 0 4px; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
     .price small { font-size: 13px; font-weight: 600; color: var(--muted); }
-    .plan ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
-    .plan li { margin-bottom: 4px; }
-    .checkout-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .plan ul { margin: 12px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; }
+    .plan li { margin-bottom: 7px; display: flex; align-items: flex-start; gap: 7px; }
+    .plan li::before { content: "✓"; color: var(--green); font-weight: 900; flex-shrink: 0; }
+
+    .checkout-grid { display: grid; grid-template-columns: 1.2fr 0.95fr; gap: 18px; }
+    @media (max-width: 740px) { .checkout-grid { grid-template-columns: 1fr; } }
     .card {
-      background: var(--panel); border: 1.5px solid var(--line); border-radius: 16px;
-      padding: 16px; box-shadow: 0 6px 20px rgba(15,23,42,0.05);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 22px; box-shadow: var(--shadow-sm);
     }
-    .card h2 { margin: 0 0 12px; font-size: 17px; font-weight: 900; }
+    .card h2 { margin: 0 0 16px; font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+    .field-lbl { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .field-inp { width: 100%; margin-bottom: 13px; }
     .pay-method {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line);
-      background: var(--panel2); margin-bottom: 9px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border-strong);
+      background: var(--surface-soft); margin-bottom: 10px; cursor: pointer; transition: all 0.15s;
     }
-    .pay-method.selected { border-color: var(--green); background: #ecfdf5; }
+    .pay-method:hover { border-color: var(--primary); }
+    .pay-method.selected { border: 1.5px solid var(--green); background: var(--green-bg); }
+    .radio-dot {
+      width: 22px; height: 22px; border-radius: 999px; border: 2px solid var(--border-strong);
+      display: grid; place-items: center; font-size: 12px; font-weight: 900; flex-shrink: 0;
+    }
+    .pay-method.selected .radio-dot { background: var(--green); border-color: var(--green); color: #fff; }
+
     .detail-box {
-      background: var(--panel2); border: 1.5px dashed rgba(2,132,199,0.4);
-      border-radius: 12px; padding: 12px; font-size: 13px; margin: 12px 0 14px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; font-size: 13px; margin: 14px 0 16px;
     }
-    .detail-row { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 5px; }
-    .field-lbl { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 5px; }
+    .detail-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 5px 0; border-bottom: 1px dashed var(--border); }
+    .detail-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .detail-row span { color: var(--muted); }
+    .detail-row strong { font-variant-numeric: tabular-nums; text-align: right; }
+
+    .step-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+    .step-item { display: flex; gap: 11px; align-items: flex-start; font-size: 13.5px; }
+    .step-num {
+      width: 26px; height: 26px; border-radius: 999px; background: var(--primary-grad); color: #fff;
+      font-size: 12px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px;
+    }
+    .trust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .trust-pill {
+      background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px;
+      padding: 9px 10px; font-size: 11.5px; font-weight: 700; color: var(--muted);
+      display: flex; align-items: center; gap: 6px;
+    }
+
     .btn {
-      width: 100%; padding: 12px 15px; border-radius: 12px; border: none;
-      font-size: 14.5px; font-weight: 900; cursor: pointer;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff; margin-bottom: 9px; display: inline-block; text-align: center; text-decoration: none;
+      width: 100%; padding: 13px 16px; border-radius: 13px; border: none;
+      font-size: 14.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+      background: var(--primary-grad); color: #fff; margin-bottom: 10px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none; box-shadow: 0 6px 20px rgba(37, 99, 235, 0.28);
+      transition: transform 0.12s, filter 0.15s;
     }
+    .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
     .btn-ghost {
-      width: 100%; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line);
-      background: #fff; color: var(--text); font-size: 13.5px; font-weight: 800; cursor: pointer;
+      width: 100%; padding: 11px 14px; border-radius: 13px; border: 1px solid var(--border-strong);
+      background: var(--surface-soft); color: var(--text); font-size: 13.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: border-color 0.15s;
     }
-    .status-msg { font-size: 12.5px; font-weight: 800; margin-top: 8px; padding: 9px 11px; border-radius: 10px; display: none; }
-    .status-msg.err { display: block; background: #fff1f2; border: 1px solid #fecdd3; color: var(--red); }
-    .status-msg.ok { display: block; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+    .btn-ghost:hover { border-color: var(--primary); }
+    .status-msg { font-size: 13px; font-weight: 600; margin-top: 12px; padding: 12px 14px; border-radius: 13px; display: none; line-height: 1.55; }
+    .status-msg.err { display: block; background: var(--red-bg); border: 1px solid rgba(225, 29, 72, 0.3); color: var(--red); }
+    .status-msg.ok { display: block; background: var(--green-bg); border: 1px solid rgba(5, 150, 105, 0.32); color: var(--green); }
+    .revolut-direct-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      margin-top: 10px; width: 100%; padding: 10px 14px; border-radius: 10px;
+      background: #0f172a; color: #fff; text-decoration: none; font-weight: 800; font-size: 13px;
+    }
+    [data-theme="dark"] .revolut-direct-btn { background: #38bdf8; color: #090e1a; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top">
       <div class="brand">
-        <div class="brand-badge">⚡</div>
+        <div class="brand-badge">
+          <svg width="24" height="24" viewBox="0 0 512 512">
+            <polygon points="256,68 415,160 415,352 256,444 97,352 97,160" fill="none" stroke="#fff" stroke-width="28"/>
+            <path d="M 295 135 L 180 262 L 265 262 L 215 377 L 332 250 L 247 250 Z" fill="#fff"/>
+          </svg>
+        </div>
         <div>
-          <strong style="font-size:16px;">ShiftNova AI — PRO License</strong>
-          <div style="font-size:11.5px;color:var(--muted);font-weight:700;">EUROPE EDITION • CLOUD &amp; OFFLINE PRO</div>
+          <div class="brand-name">ShiftNova AI — PRO License</div>
+          <div class="brand-sub">EUROPE EDITION • CLOUD &amp; OFFLINE PRO</div>
         </div>
       </div>
-      <select id="langSelect">
-        <option value="bg">🇧🇬 Български</option>
-        <option value="cs">🇨🇿 Čeština</option>
-        <option value="en">🇬🇧 English</option>
-        <option value="de">🇩🇪 Deutsch</option>
-      </select>
+      <div class="top-actions">
+        <select id="langSelect" aria-label="Language">
+          <option value="bg">🇧🇬 Български</option>
+          <option value="cs">🇨🇿 Čeština</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="de">🇩🇪 Deutsch</option>
+        </select>
+        <button type="button" class="theme-btn" id="btnThemeToggle" title="Light / Dark">🌙</button>
+      </div>
     </div>
 
-    <h1>Избери своя PRO план за ShiftNova AI</h1>
-    <p class="subtitle">Въведи своите <b>Име и Фамилия</b> и <b>Email</b>, натисни <b>Плати</b> и ще получиш криптиран лицензен ключ <b>SNPRO-...</b> за отключване на всички модули.</p>
+    <div class="hero">
+      <div class="hero-pill" id="tHeroPill">🔒 Мигновена активация • Без авто-подновяване</div>
+      <h1 id="tTitle">Избери своя PRO план за ShiftNova AI</h1>
+      <p class="subtitle" id="tSubtitle">Въведи своите <b>Име и Фамилия</b> и <b>Email</b>, натисни <b>Плати</b> и ще получиш криптиран лицензен ключ <b>SNPRO-...</b> за отключване на всички модули.</p>
+    </div>
 
     <div class="plans" id="plansContainer">
       <div class="plan" data-plan="monthly" data-amount="2.99 €" data-code="1M">
-        <span class="tag">START</span>
-        <div style="font-weight:800;font-size:16px;">PRO 1 Month</div>
-        <div class="price">2.99 € <small>/ 30 дни</small></div>
-        <ul>
+        <div class="plan-head"><span class="tag tag-start">START</span></div>
+        <div class="plan-title" id="tP1Title">PRO 1 Month</div>
+        <div class="price">2.99 € <small id="tP1Per">/ 30 дни</small></div>
+        <ul id="tP1List">
           <li>Пълен PRO достъп за 30 дни</li>
           <li>Касови бележки, прогнози, пазар, МРЗ и цели</li>
-          <li>JSON архив и локално ИИ обучение</li>
+          <li>JSON архив, CSV/PDF отчети и ИИ обучение</li>
         </ul>
       </div>
 
       <div class="plan active" data-plan="annual" data-amount="14.99 €" data-code="1Y">
-        <span class="tag" style="background:#dbeafe;color:#1e40af;">BEST VALUE</span>
-        <div style="font-weight:800;font-size:16px;">PRO 1 Year</div>
-        <div class="price">14.99 € <small>/ 365 дни</small></div>
-        <ul>
+        <div class="plan-head">
+          <span class="tag tag-best" id="tBestTag">BEST VALUE</span>
+          <span class="save-pill" id="tSavePill">-58%</span>
+        </div>
+        <div class="plan-title" id="tP2Title">PRO 1 Year</div>
+        <div class="price">14.99 € <small id="tP2Per">/ 365 дни</small></div>
+        <ul id="tP2List">
           <li>Всички PRO функции за 365 дни</li>
           <li>12-месечни ИИ прогнози и семейна синхронизация</li>
-          <li>Приоритетни обновления</li>
+          <li>Приоритетни обновления и добавки за смени</li>
         </ul>
       </div>
 
       <div class="plan" data-plan="lifetime" data-amount="50.00 €" data-code="LIFE">
-        <span class="tag" style="background:#ede9fe;color:#5b21b6;">LIFETIME</span>
-        <div style="font-weight:800;font-size:16px;">PRO Lifetime</div>
-        <div class="price">50.00 € <small>еднократно</small></div>
-        <ul>
+        <div class="plan-head"><span class="tag tag-life">LIFETIME</span></div>
+        <div class="plan-title" id="tP3Title">PRO Lifetime</div>
+        <div class="price">50.00 € <small id="tP3Per">еднократно</small></div>
+        <ul id="tP3List">
           <li>Безсрочен доживотен PRO ключ</li>
           <li>Всички модули + бъдещи екстри завинаги</li>
           <li>Директна поддръжка по имейл</li>
@@ -159,27 +276,33 @@
 
     <div class="checkout-grid">
       <div class="card">
-        <h2>1. Данни за купувача &amp; Начин на плащане</h2>
+        <h2 id="tStep1">1. Данни за купувача &amp; Плащане</h2>
 
-        <label class="field-lbl" for="buyerNameInput">👤 Име и Фамилия (задължително) *</label>
-        <input type="text" id="buyerNameInput" placeholder="Напр. Иван Петров" style="width:100%;margin-bottom:10px;" required />
+        <label class="field-lbl" for="buyerNameInput" id="tLblName">👤 Име и Фамилия (задължително) *</label>
+        <input type="text" id="buyerNameInput" class="field-inp" placeholder="Напр. Иван Петров" autocomplete="name" required />
 
-        <label class="field-lbl" for="buyerEmailInput">✉️ Email за доставка на PRO ключа (задължително) *</label>
-        <input type="email" id="buyerEmailInput" placeholder="name@example.com" style="width:100%;margin-bottom:12px;" required />
+        <label class="field-lbl" for="buyerEmailInput" id="tLblEmail">✉️ Email за доставка на PRO ключа (задължително) *</label>
+        <input type="email" id="buyerEmailInput" class="field-inp" placeholder="name@example.com" autocomplete="email" required />
 
         <div class="pay-method selected" data-method="revolut">
-          <div><strong>💠 Revolut Pay / Банкова карта</strong><div style="font-size:12px;color:var(--muted);">EUR / CZK • Моментално плащане</div></div>
-          <span>✔</span>
+          <div>
+            <strong id="tPayRevTitle">💠 Revolut Pay / Банкова карта</strong>
+            <div style="font-size:12px;color:var(--muted);" id="tPayRevSub">EUR / CZK • Моментално плащане</div>
+          </div>
+          <span class="radio-dot">✓</span>
         </div>
         <div class="pay-method" data-method="email">
-          <div><strong>✉️ Заявка по Email</strong><div style="font-size:12px;color:var(--muted);">Получи инструкции по имейл</div></div>
-          <span></span>
+          <div>
+            <strong id="tPayMailTitle">✉️ Заявка по Email</strong>
+            <div style="font-size:12px;color:var(--muted);" id="tPayMailSub">Получи инструкции по имейл</div>
+          </div>
+          <span class="radio-dot"></span>
         </div>
 
         <div class="detail-box">
-          <div class="detail-row"><span style="color:var(--muted);">Избран план:</span><strong id="valPlanSel">PRO 1 Year (14.99 € / 365 дни)</strong></div>
-          <div class="detail-row"><span style="color:var(--muted);">Код на плана:</span><strong id="valRefSel">SNPRO-1Y</strong></div>
-          <div class="detail-row"><span style="color:var(--muted);">Поддръжка:</span><strong>shiftnova.support@gmail.com</strong></div>
+          <div class="detail-row"><span id="tSumPlanLbl">Избран план:</span><strong id="valPlanSel">PRO 1 Year (14.99 € / 365 дни)</strong></div>
+          <div class="detail-row"><span id="tSumCodeLbl">Код на плана:</span><strong id="valRefSel">SNPRO-1Y</strong></div>
+          <div class="detail-row"><span id="tSumSuppLbl">Поддръжка:</span><strong>shiftnova.support@gmail.com</strong></div>
         </div>
 
         <button type="button" class="btn" id="btnPayNow">💳 Плати сега (14.99 €)</button>
@@ -188,83 +311,268 @@
       </div>
 
       <div class="card">
-        <h2>2. Как получаваш PRO ключа?</h2>
-        <div class="detail-box">
-          <div class="detail-row"><span>1.</span><span>Попълваш <b>Име и Фамилия</b> и твоя <b>Email</b>.</span></div>
-          <div class="detail-row"><span>2.</span><span>Натискаш бутона <b>Плати сега</b> — заявката се записва автоматично и се отваря плащането.</span></div>
-          <div class="detail-row"><span>3.</span><span>Въвеждаш получения ключ <b>SNPRO-...</b> в приложението и отключваш PRO!</span></div>
+        <h2 id="tStep2">2. Как получаваш PRO ключа?</h2>
+        <div class="step-list" id="tStepsList">
+          <div class="step-item"><div class="step-num">1</div><div>Попълваш <b>Име и Фамилия</b> и твоя <b>Email</b> за доставка.</div></div>
+          <div class="step-item"><div class="step-num">2</div><div>Натискаш <b>Плати сега</b> — заявката се записва с уникален номер и се отваря Revolut.</div></div>
+          <div class="step-item"><div class="step-num">3</div><div>Въвеждаш получения ключ <b>SNPRO-...</b> в приложението и отключваш всички PRO функции!</div></div>
         </div>
+
         <button type="button" class="btn-ghost" style="margin-bottom:10px;" id="btnCopyOrder">📋 Копирай данните за поръчката</button>
-        <p style="font-size:12px;color:var(--muted);">🔒 Сигурна обработка: на тази страница не се въвеждат и не се съхраняват номера на банкови карти.</p>
+
+        <div class="trust-grid">
+          <div class="trust-pill" id="tTrust1">🔒 Без съхранение на карти</div>
+          <div class="trust-pill" id="tTrust2">⚡ 100% Офлайн ключ</div>
+          <div class="trust-pill" id="tTrust3">🛡️ GDPR съвместимост</div>
+          <div class="trust-pill" id="tTrust4">🇪🇺 EUR &amp; CZK плащане</div>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
     const FIREBASE_LICENSES_URL = "https://shiftnova-licenses-default-rtdb.europe-west1.firebasedatabase.app";
+    const REVOLUT_URL = "https://revolut.me/venelin4dm";
     const urlParams = new URLSearchParams(window.location.search);
     const initialPlan = urlParams.get("plan");
+    const initialLang = urlParams.get("lang");
     let selectedPlanId = ["monthly", "annual", "lifetime"].includes(initialPlan) ? initialPlan : "annual";
     let selectedMethod = "revolut";
+    let currentLang = ["bg", "cs", "en", "de"].includes(initialLang) ? initialLang : (localStorage.getItem("shiftnova_checkout_lang") || "bg");
 
-    function showStatus(msg, isError) {
+    const I18N = {
+      bg: {
+        heroPill: "🔒 Мигновена активация • Без авто-подновяване",
+        title: "Избери своя PRO план за ShiftNova AI",
+        subtitle: "Въведи своите <b>Име и Фамилия</b> и <b>Email</b>, натисни <b>Плати</b> и ще получиш криптиран лицензен ключ <b>SNPRO-...</b> за отключване на всички модули.",
+        bestTag: "НАЙ-ИЗГОДЕН", savePill: "СПЕСТИ 58%",
+        p1Per: "/ 30 дни", p2Per: "/ 365 дни", p3Per: "еднократно",
+        p1List: ["Пълен PRO достъп за 30 дни", "Касови бележки, прогнози, пазар, МРЗ и цели", "JSON архив, CSV/PDF отчети и ИИ обучение"],
+        p2List: ["Всички PRO функции за 365 дни", "12-месечни ИИ прогнози и семейна синхронизация", "Приоритетни обновления и добавки за смени"],
+        p3List: ["Безсрочен доживотен PRO ключ", "Всички модули + бъдещи екстри завинаги", "Директна поддръжка по имейл"],
+        step1: "1. Данни за купувача & Плащане",
+        lblName: "👤 Име и Фамилия (задължително) *", phName: "Напр. Иван Петров",
+        lblEmail: "✉️ Email за доставка на PRO ключа (задължително) *",
+        payRevTitle: "💠 Revolut Pay / Банкова карта", payRevSub: "EUR / CZK • Моментално плащане",
+        payMailTitle: "✉️ Заявка по Email", payMailSub: "Получи инструкции по имейл",
+        sumPlan: "Избран план:", sumCode: "Код на плана:", sumSupp: "Поддръжка:",
+        payNow: "💳 Плати сега", backApp: "⬅ Обратно към ShiftNova AI",
+        step2: "2. Как получаваш PRO ключа?",
+        steps: [
+          "Попълваш <b>Име и Фамилия</b> и твоя <b>Email</b> за доставка.",
+          "Натискаш <b>Плати сега</b> — заявката се записва с уникален номер и се отваря Revolut.",
+          "Въвеждаш получения ключ <b>SNPRO-...</b> в приложението и отключваш всички PRO функции!"
+        ],
+        copyOrder: "📋 Копирай данните за поръчката",
+        trust: ["🔒 Без съхранение на карти", "⚡ 100% Офлайн ключ", "🛡️ GDPR съвместимост", "🇪🇺 EUR & CZK плащане"],
+        errName: "⚠️ Моля, въведи своите Име и Фамилия преди плащане.",
+        errEmail: "⚠️ Моля, въведи валиден Email адрес, на който да получиш ключа.",
+        okOrder: "✅ Поръчка <b>{id}</b> е записана за <b>{name}</b> ({email}).<br>Въведи <b>{email}</b> или <b>{id}</b> в бележката при плащане в Revolut.",
+        openRevBtn: "💠 Отвори Revolut за плащане ({amt}) ↗",
+        copied: "📋 Данните за поръчката са копирани в клипборда!"
+      },
+      cs: {
+        heroPill: "🔒 Okamžitá aktivace • Bez automatického prodlužování",
+        title: "Vyberte si PRO plán pro ShiftNova AI",
+        subtitle: "Zadejte své <b>Jméno a Příjmení</b> a <b>Email</b>, klikněte na <b>Zaplatit</b> a obdržíte šifrovaný licenční klíč <b>SNPRO-...</b>.",
+        bestTag: "NEJVÝHODNĚJŠÍ", savePill: "UŠETŘÍTE 58%",
+        p1Per: "/ 30 dní", p2Per: "/ 365 dní", p3Per: "jednorázově",
+        p1List: ["Plný PRO přístup na 30 dní", "Účtenky, prognózy, nákup, min. mzdy EU a cíle", "JSON záloha, CSV/PDF výkazy a AI trénink"],
+        p2List: ["Všechny PRO funkce na 365 dní", "12měsíční AI prognózy a rodinná synchronizace", "Prioritní aktualizace a příplatky za směny"],
+        p3List: ["Doživotní PRO licenční klíč", "Všechny moduly + budoucí novinky navždy", "Přímá e-mailová podpora"],
+        step1: "1. Údaje kupujícího & Platba",
+        lblName: "👤 Jméno a Příjmení (povinné) *", phName: "Např. Jan Novák",
+        lblEmail: "✉️ Email pro doručení PRO klíče (povinné) *",
+        payRevTitle: "💠 Revolut Pay / Platební karta", payRevSub: "EUR / CZK • Okamžitá platba",
+        payMailTitle: "✉️ Objednávka e-mailem", payMailSub: "Získejte pokyny na e-mail",
+        sumPlan: "Vybraný plán:", sumCode: "Kód plánu:", sumSupp: "Podpora:",
+        payNow: "💳 Zaplatit nyní", backApp: "⬅ Zpět do ShiftNova AI",
+        step2: "2. Jak získáte PRO klíč?",
+        steps: [
+          "Vyplňte <b>Jméno a Příjmení</b> a svůj <b>Email</b> pro doručení.",
+          "Klikněte na <b>Zaplatit nyní</b> — objednávka se uloží a otevře se Revolut.",
+          "Zadejte doručený klíč <b>SNPRO-...</b> v aplikaci a odemkněte PRO!"
+        ],
+        copyOrder: "📋 Kopírovat údaje objednávky",
+        trust: ["🔒 Žádné ukládání karet", "⚡ 100% Offline klíč", "🛡️ Soulad s GDPR", "🇪🇺 Platba v EUR & CZK"],
+        errName: "⚠️ Zadejte prosím své Jméno a Příjmení.",
+        errEmail: "⚠️ Zadejte prosím platný Email pro doručení klíče.",
+        okOrder: "✅ Objednávka <b>{id}</b> uložena pro <b>{name}</b> ({email}).<br>Do poznámky v Revolut zadejte <b>{email}</b> nebo <b>{id}</b>.",
+        openRevBtn: "💠 Otevřít Revolut k platbě ({amt}) ↗",
+        copied: "📋 Údaje objednávky byly zkopírovány!"
+      },
+      en: {
+        heroPill: "🔒 Instant activation • No auto-renewal",
+        title: "Choose your ShiftNova AI PRO plan",
+        subtitle: "Enter your <b>Full Name</b> and <b>Email</b>, click <b>Pay Now</b>, and receive your encrypted license key <b>SNPRO-...</b> to unlock all PRO modules.",
+        bestTag: "BEST VALUE", savePill: "SAVE 58%",
+        p1Per: "/ 30 days", p2Per: "/ 365 days", p3Per: "one-time",
+        p1List: ["Full PRO access for 30 days", "Receipts, forecasts, market, EU wages & goals", "JSON backup, CSV/PDF reports & AI training"],
+        p2List: ["All PRO features for 365 days", "12-month AI forecasts & family sync", "Priority updates & shift premiums"],
+        p3List: ["Unlimited lifetime PRO key", "All modules + future upgrades forever", "Direct email support"],
+        step1: "1. Buyer Details & Payment",
+        lblName: "👤 Full Name (required) *", phName: "e.g. John Smith",
+        lblEmail: "✉️ Email for PRO key delivery (required) *",
+        payRevTitle: "💠 Revolut Pay / Bank Card", payRevSub: "EUR / CZK • Instant payment",
+        payMailTitle: "✉️ Request via Email", payMailSub: "Receive instructions by email",
+        sumPlan: "Selected plan:", sumCode: "Plan code:", sumSupp: "Support:",
+        payNow: "💳 Pay Now", backApp: "⬅ Back to ShiftNova AI",
+        step2: "2. How do you receive your PRO key?",
+        steps: [
+          "Fill in your <b>Full Name</b> and <b>Email</b> for delivery.",
+          "Click <b>Pay Now</b> — your order is logged with an Order ID and Revolut opens.",
+          "Enter your <b>SNPRO-...</b> key inside the app to unlock PRO instantly!"
+        ],
+        copyOrder: "📋 Copy order details",
+        trust: ["🔒 No card numbers stored", "⚡ 100% Offline key", "🛡️ GDPR compliant", "🇪🇺 EUR & CZK accepted"],
+        errName: "⚠️ Please enter your Full Name before paying.",
+        errEmail: "⚠️ Please enter a valid Email address for key delivery.",
+        okOrder: "✅ Order <b>{id}</b> recorded for <b>{name}</b> ({email}).<br>Please include <b>{email}</b> or <b>{id}</b> in your Revolut payment note.",
+        openRevBtn: "💠 Open Revolut to Pay ({amt}) ↗",
+        copied: "📋 Order details copied to clipboard!"
+      },
+      de: {
+        heroPill: "🔒 Sofortige Aktivierung • Kein Abo",
+        title: "Wähle deinen ShiftNova AI PRO Tarif",
+        subtitle: "Gib deinen <b>Vor- und Nachnamen</b> sowie deine <b>E-Mail</b> ein, klicke auf <b>Jetzt zahlen</b> und erhalte deinen Lizenzschlüssel <b>SNPRO-...</b>.",
+        bestTag: "EMPFOHLEN", savePill: "58% SPAREN",
+        p1Per: "/ 30 Tage", p2Per: "/ 365 Tage", p3Per: "einmalig",
+        p1List: ["Voller PRO-Zugang für 30 Tage", "Belege, Prognosen, Markt, EU-Mindestlohn & Ziele", "JSON-Backup, CSV/PDF-Berichte & KI-Training"],
+        p2List: ["Alle PRO-Funktionen für 365 Tage", "12-Monats-KI-Prognosen & Familiensync", "Prioritäts-Updates & Schichtzuschläge"],
+        p3List: ["Lebenslanger PRO-Lizenzschlüssel", "Alle Module + zukünftige Updates für immer", "Direkter E-Mail-Support"],
+        step1: "1. Käuferdaten & Zahlung",
+        lblName: "👤 Vor- und Nachname (Pflichtfeld) *", phName: "z. B. Max Mustermann",
+        lblEmail: "✉️ E-Mail für die Lieferung des PRO-Schlüssels *",
+        payRevTitle: "💠 Revolut Pay / Bankkarte", payRevSub: "EUR / CZK • Sofortzahlung",
+        payMailTitle: "✉️ Anfrage per E-Mail", payMailSub: "Zahlungsinfos per E-Mail erhalten",
+        sumPlan: "Gewählter Tarif:", sumCode: "Tarifcode:", sumSupp: "Support:",
+        payNow: "💳 Jetzt zahlen", backApp: "⬅ Zurück zu ShiftNova AI",
+        step2: "2. Wie erhältst du den PRO-Schlüssel?",
+        steps: [
+          "Gib <b>Vor- und Nachnamen</b> sowie deine <b>E-Mail</b> ein.",
+          "Klicke auf <b>Jetzt zahlen</b> — deine Bestellung wird gespeichert und Revolut öffnet sich.",
+          "Gib den erhaltenen Schlüssel <b>SNPRO-...</b> in der App ein und schalte PRO frei!"
+        ],
+        copyOrder: "📋 Bestelldaten kopieren",
+        trust: ["🔒 Keine Kartendaten gespeichert", "⚡ 100% Offline-Schlüssel", "🛡️ DSGVO-konform", "🇪🇺 EUR & CZK Zahlung"],
+        errName: "⚠️ Bitte gib zuerst deinen Vor- und Nachnamen ein.",
+        errEmail: "⚠️ Bitte gib eine gültige E-Mail-Adresse ein.",
+        okOrder: "✅ Bestellung <b>{id}</b> gespeichert für <b>{name}</b> ({email}).<br>Bitte gib <b>{email}</b> oder <b>{id}</b> als Verwendungszweck bei Revolut an.",
+        openRevBtn: "💠 Revolut zum Bezahlen öffnen ({amt}) ↗",
+        copied: "📋 Bestelldaten in die Zwischenablage kopiert!"
+      }
+    };
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem("shiftnova_theme", t);
+      document.getElementById("btnThemeToggle").textContent = t === "dark" ? "☀️" : "🌙";
+    }
+    applyTheme(localStorage.getItem("shiftnova_theme") || "light");
+    document.getElementById("btnThemeToggle").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(cur);
+    });
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function applyLang(lang) {
+      currentLang = I18N[lang] ? lang : "bg";
+      localStorage.setItem("shiftnova_checkout_lang", currentLang);
+      document.documentElement.lang = currentLang;
+      document.getElementById("langSelect").value = currentLang;
+      const d = I18N[currentLang];
+      document.getElementById("tHeroPill").textContent = d.heroPill;
+      document.getElementById("tTitle").textContent = d.title;
+      document.getElementById("tSubtitle").innerHTML = d.subtitle;
+      document.getElementById("tBestTag").textContent = d.bestTag;
+      document.getElementById("tSavePill").textContent = d.savePill;
+      document.getElementById("tP1Per").textContent = d.p1Per;
+      document.getElementById("tP2Per").textContent = d.p2Per;
+      document.getElementById("tP3Per").textContent = d.p3Per;
+      document.getElementById("tP1List").innerHTML = d.p1List.map(x => `<li>${x}</li>`).join("");
+      document.getElementById("tP2List").innerHTML = d.p2List.map(x => `<li>${x}</li>`).join("");
+      document.getElementById("tP3List").innerHTML = d.p3List.map(x => `<li>${x}</li>`).join("");
+      document.getElementById("tStep1").textContent = d.step1;
+      document.getElementById("tLblName").textContent = d.lblName;
+      document.getElementById("buyerNameInput").placeholder = d.phName;
+      document.getElementById("tLblEmail").textContent = d.lblEmail;
+      document.getElementById("tPayRevTitle").textContent = d.payRevTitle;
+      document.getElementById("tPayRevSub").textContent = d.payRevSub;
+      document.getElementById("tPayMailTitle").textContent = d.payMailTitle;
+      document.getElementById("tPayMailSub").textContent = d.payMailSub;
+      document.getElementById("tSumPlanLbl").textContent = d.sumPlan;
+      document.getElementById("tSumCodeLbl").textContent = d.sumCode;
+      document.getElementById("tSumSuppLbl").textContent = d.sumSupp;
+      document.getElementById("btnBackApp").textContent = d.backApp;
+      document.getElementById("tStep2").textContent = d.step2;
+      document.getElementById("tStepsList").innerHTML = d.steps.map((s, i) => `<div class="step-item"><div class="step-num">${i + 1}</div><div>${s}</div></div>`).join("");
+      document.getElementById("btnCopyOrder").textContent = d.copyOrder;
+      d.trust.forEach((t, i) => { document.getElementById("tTrust" + (i + 1)).textContent = t; });
+      refreshSummary();
+    }
+
+    function showStatus(html, isError) {
       const box = document.getElementById("checkoutStatusMsg");
-      box.textContent = msg;
+      box.innerHTML = html;
       box.className = "status-msg " + (isError ? "err" : "ok");
     }
 
     function refreshSummary() {
+      const d = I18N[currentLang];
       document.querySelectorAll(".plan").forEach(p => p.classList.toggle("active", p.dataset.plan === selectedPlanId));
       const card = document.querySelector(`.plan[data-plan="${selectedPlanId}"]`);
-      const titleText = card.querySelector('div[style*="font-weight:800"]').textContent;
+      const titleText = card.querySelector(".plan-title").textContent;
       const amount = card.dataset.amount;
       const per = card.querySelector("small").textContent;
       const code = card.dataset.code;
       document.getElementById("valPlanSel").textContent = `${titleText} (${amount} ${per})`;
       document.getElementById("valRefSel").textContent = `SNPRO-${code}`;
-      document.getElementById("btnPayNow").textContent = `💳 Плати сега (${amount})`;
+      document.getElementById("btnPayNow").textContent = `${d.payNow} (${amount})`;
     }
 
+    document.getElementById("langSelect").addEventListener("change", e => applyLang(e.target.value));
     document.querySelectorAll(".plan").forEach(el => {
       el.addEventListener("click", () => { selectedPlanId = el.dataset.plan; refreshSummary(); });
     });
-
     document.querySelectorAll(".pay-method").forEach(el => {
       el.addEventListener("click", () => {
-        document.querySelectorAll(".pay-method").forEach(m => { m.classList.remove("selected"); m.lastElementChild.textContent = ""; });
-        el.classList.add("selected"); el.lastElementChild.textContent = "✔";
+        document.querySelectorAll(".pay-method").forEach(m => { m.classList.remove("selected"); m.querySelector(".radio-dot").textContent = ""; });
+        el.classList.add("selected"); el.querySelector(".radio-dot").textContent = "✓";
         selectedMethod = el.dataset.method;
       });
     });
 
-    document.getElementById("btnPayNow").addEventListener("click", async () => {
+    document.getElementById("btnPayNow").addEventListener("click", () => {
+      const d = I18N[currentLang];
       const fullName = document.getElementById("buyerNameInput").value.trim();
       const email = document.getElementById("buyerEmailInput").value.trim();
 
       if (fullName.length < 2) {
-        showStatus("⚠️ Моля, въведи своите Име и Фамилия преди плащане.", true);
+        showStatus(d.errName, true);
         document.getElementById("buyerNameInput").focus();
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showStatus("⚠️ Моля, въведи валиден Email адрес, на който да получиш ключа.", true);
+        showStatus(d.errEmail, true);
         document.getElementById("buyerEmailInput").focus();
         return;
       }
 
       const card = document.querySelector(`.plan[data-plan="${selectedPlanId}"]`);
-      const titleText = card.querySelector('div[style*="font-weight:800"]').textContent;
+      const titleText = card.querySelector(".plan-title").textContent;
       const amount = card.dataset.amount;
       const code = card.dataset.code;
       const orderId = "ORD-" + Date.now().toString(36).toUpperCase();
 
-      const btn = document.getElementById("btnPayNow");
-      btn.disabled = true;
-
+      // Send order non-blocking with keepalive so mobile popup blocker does NOT block window.open
       try {
-        await fetch(`${FIREBASE_LICENSES_URL}/pro_orders/${encodeURIComponent(orderId)}.json`, {
+        fetch(`${FIREBASE_LICENSES_URL}/pro_orders/${encodeURIComponent(orderId)}.json`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
+          keepalive: true,
           body: JSON.stringify({
             orderId,
             tier: code,
@@ -273,34 +581,41 @@
             buyerName: fullName,
             buyerEmail: email,
             method: selectedMethod,
+            lang: currentLang,
             status: "pending_payment",
             createdAt: Date.now()
           })
-        });
+        }).catch(() => {});
       } catch (e) {}
 
-      btn.disabled = false;
-      showStatus(`✅ Поръчка ${orderId} е записана за ${fullName} (${email}). Отваря се плащане...`, false);
+      const msg = d.okOrder
+        .replace(/\{id\}/g, escapeHtml(orderId))
+        .replace(/\{name\}/g, escapeHtml(fullName))
+        .replace(/\{email\}/g, escapeHtml(email));
 
       if (selectedMethod === "email") {
+        showStatus(msg, false);
         const subj = encodeURIComponent(`ShiftNova AI PRO Order [${orderId}] - ${titleText}`);
         const body = encodeURIComponent(`Order ID: ${orderId}\nPlan: ${titleText} (${amount})\nName: ${fullName}\nEmail: ${email}`);
         window.location.href = `mailto:shiftnova.support@gmail.com?subject=${subj}&body=${body}`;
       } else {
-        window.open("https://revolut.me/venelin4dm", "_blank", "noopener");
+        const directBtn = `<a class="revolut-direct-btn" href="${REVOLUT_URL}" target="_blank" rel="noopener">${d.openRevBtn.replace("{amt}", escapeHtml(amount))}</a>`;
+        showStatus(msg + directBtn, false);
+        window.open(REVOLUT_URL, "_blank", "noopener");
       }
     });
 
     document.getElementById("btnCopyOrder").addEventListener("click", async () => {
+      const d = I18N[currentLang];
       const fullName = document.getElementById("buyerNameInput").value.trim();
       const email = document.getElementById("buyerEmailInput").value.trim();
       const txt = `ShiftNova AI PRO Order\nName: ${fullName}\nEmail: ${email}\nPlan: ${document.getElementById("valPlanSel").textContent}\nCode: ${document.getElementById("valRefSel").textContent}`;
       try { await navigator.clipboard.writeText(txt); } catch (e) {}
-      showStatus("📋 Данните за поръчката са копирани!", false);
+      showStatus(d.copied, false);
     });
 
     document.getElementById("btnBackApp").addEventListener("click", () => { window.location.href = "./index.html"; });
-    refreshSummary();
+    applyLang(currentLang);
   </script>
 </body>
 </html>
