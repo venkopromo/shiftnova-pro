@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shiftnova-ai-retail-eu-v31';
+const CACHE_NAME = 'shiftnova-ai-retail-eu-v32';
 const ASSETS = [
   './',
   './index.html',

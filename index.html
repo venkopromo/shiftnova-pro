@@ -473,6 +473,71 @@
       border-color: var(--red-border) !important;
       color: var(--red) !important;
     }
+
+    /* AVATAR PHOTO (REPLACES HEAD ICON) */
+    .avatar-wrap {
+      position: relative; width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      background: var(--primary-soft); border: 2px solid var(--border-accent);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      overflow: visible; transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+    .avatar-wrap:hover { transform: scale(1.04); border-color: var(--primary); }
+    .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+    .avatar-placeholder { font-size: 21px; line-height: 1; }
+    .avatar-cam-badge {
+      position: absolute; right: -3px; bottom: -3px; width: 19px; height: 19px; border-radius: 50%;
+      background: var(--primary-grad); color: #fff; font-size: 10px;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid var(--card-solid); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+    .avatar-sm {
+      width: 21px; height: 21px; border-radius: 50%; object-fit: cover;
+      display: inline-block; vertical-align: middle; border: 1.5px solid rgba(255, 255, 255, 0.7);
+      flex-shrink: 0;
+    }
+    .avatar-hh {
+      width: 24px; height: 24px; border-radius: 50%; object-fit: cover;
+      display: inline-block; vertical-align: middle; border: 1.5px solid var(--border-accent);
+      margin-right: 4px; flex-shrink: 0;
+    }
+    .avatar-editor-bar {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 12px; margin-bottom: 10px;
+    }
+
+    /* OVERTIME TOP BAR & DAY STATUS */
+    .ot-top-box {
+      border-top: 1px dashed var(--border); margin-top: 8px; padding-top: 9px;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .ot-controls-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px; align-items: center;
+    }
+    .ot-pill-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: var(--card-solid); border: 1px solid var(--amber-border);
+      border-radius: 10px; padding: 6px 9px; font-size: 12px; font-weight: 800;
+    }
+    .ot-pill-box input {
+      width: 78px; padding: 4px 7px; border: 1px solid var(--border-strong); border-radius: 7px;
+      background: var(--input-bg); color: var(--text); font-weight: 800; text-align: right; font-size: 12px;
+    }
+    .day-row-card.status-ot {
+      background: var(--amber-soft); border-color: var(--amber-border);
+      border-left: 4px solid var(--amber); opacity: 1;
+    }
+    .day-row-card.status-ot .day-badge { background: var(--amber); color: #fff; border-color: transparent; }
+    .ot-tag-pill {
+      display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 7px;
+      border-radius: 999px; margin-left: 4px; background: var(--amber-soft);
+      color: var(--amber); border: 1px solid var(--amber-border);
+    }
+    .ot-modal-box {
+      background: var(--amber-soft); border: 1px solid var(--amber-border);
+      border-radius: 14px; padding: 11px 12px; margin: 10px 0 12px;
+    }
   </style>
 </head>
 <body>
@@ -546,8 +611,8 @@
       <div class="card" style="padding:11px 14px;background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%);border-color:#bfdbfe;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-sm" id="btnSwitchMe">👤 <span id="lblSwitchMeName">Me</span></button>
-            <button type="button" class="btn btn-sm" id="btnSwitchPartner" style="background:#e2e8f0;color:#1e293b;">👥 <span id="lblSwitchPartnerName">Partner</span></button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnSwitchMe"><span id="switchMeAvatar">👤</span> <span id="lblSwitchMeName">Me</span></button>
+            <button type="button" class="btn btn-sm" id="btnSwitchPartner" style="background:#e2e8f0;color:#1e293b;"><span id="switchPartnerAvatar">👥</span> <span id="lblSwitchPartnerName">Partner</span></button>
             <button type="button" class="btn btn-sm" id="btnRenameProfiles" title="Rename Me & Partner">✏️</button>
           </div>
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
@@ -562,6 +627,10 @@
 
       <div class="card profile-card is-collapsed" id="profileCard">
         <div class="profile-compact-bar" id="btnToggleProfileCard" role="button" tabindex="0" aria-expanded="false">
+          <div class="avatar-wrap" id="profileHeaderAvatar" title="Натисни за да сложиш или смениш снимка">
+            <span class="avatar-placeholder">👤</span>
+            <span class="avatar-cam-badge">📷</span>
+          </div>
           <div class="profile-compact-info">
             <div class="profile-compact-title" data-i18n="profileTitle">👤 Профил, Нето ставка, Кола &amp; Наем</div>
             <div class="profile-compact-sub" id="profileCompactSummary">Натисни за въвеждане на данни...</div>
@@ -572,6 +641,21 @@
           </div>
         </div>
         <div id="profileFormBody" class="hidden">
+          <div class="avatar-editor-bar">
+            <div class="avatar-wrap" id="profileAvatarPreview" style="width:54px;height:54px;" title="Качи снимка">
+              <span class="avatar-placeholder">👤</span>
+              <span class="avatar-cam-badge">📷</span>
+            </div>
+            <div style="flex:1;min-width:170px;">
+              <div style="font-size:12.5px;font-weight:800;color:var(--text);">📷 Профилна снимка (Аватар)</div>
+              <div style="font-size:11px;color:var(--muted);">Заменя иконката 👤 в профила, смените и семейния бюджет.</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <input type="file" id="inpAvatarFile" accept="image/*" class="hidden" />
+              <button type="button" class="btn btn-primary btn-sm" id="btnPickAvatar">📷 Качи снимка</button>
+              <button type="button" class="btn btn-danger btn-sm hidden" id="btnRemoveAvatar">🗑️ Премахни</button>
+            </div>
+          </div>
           <div class="grid-3" style="margin-bottom:8px;">
             <div class="field"><label data-i18n="lblName">Име</label><input type="text" id="inpPersonName" /></div>
             <div class="field"><label data-i18n="lblWorkplace">Фирма / Завод</label><input type="text" id="inpPersonWorkplace" /></div>
@@ -634,7 +718,8 @@
               <input type="number" id="inpRentAmountMonth" value="0" step="10" style="width:90px;padding:5px 8px;border:1.5px solid var(--border);border-radius:8px;font-weight:800;" />
             </div>
           </div>
-          <div id="topWeeklyAdvancesBar" style="border-top:1px dashed var(--border);padding-top:8px;"></div>
+          <div id="topOvertimeBar" class="ot-top-box"></div>
+          <div id="topWeeklyAdvancesBar" style="border-top:1px dashed var(--border);padding-top:8px;margin-top:8px;"></div>
         </div>
         <div class="template-bar">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
@@ -1020,13 +1105,43 @@
       <div class="card-title"><span id="editDayTitle">📅 Редакция на ден</span><button type="button" class="btn btn-sm" id="btnCloseEditDay">✕</button></div>
       <input type="hidden" id="editDayKey" />
       <div class="grid-2" style="margin-bottom:8px;">
-        <div class="field"><label>Статус</label><select id="editDayStatus"><option value="ok">✅ Работен (ОК)</option><option value="off">❌ Неработен</option></select></div>
-        <div class="field"><label>Смяна</label><select id="editDayShift"><option value="1">1-ва Първа ☀️</option><option value="2">2-ра Втора 🌆</option><option value="3">3-та Нощна 🌙</option></select></div>
+        <div class="field">
+          <label>Статус</label>
+          <select id="editDayStatus">
+            <option value="ok">✅ Работен (ОК)</option>
+            <option value="ot">⚡ Само извънреден труд</option>
+            <option value="off">❌ Неработен</option>
+          </select>
+        </div>
+        <div class="field" id="editDayShiftWrap"><label>Редовна смяна</label><select id="editDayShift"><option value="1">1-ва Първа ☀️</option><option value="2">2-ра Втора 🌆</option><option value="3">3-та Нощна 🌙</option></select></div>
       </div>
-      <div class="grid-2" style="margin-bottom:10px;">
-        <div class="field"><label>Часове</label><input type="number" id="editDayHours" step="0.5" /></div>
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div class="field" id="editDayHoursWrap"><label>Редовни часове</label><input type="number" id="editDayHours" step="0.5" min="0" /></div>
         <div class="field"><label>Отдел</label><select id="editDayDeptSelect"></select></div>
       </div>
+
+      <div class="ot-modal-box">
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--amber);cursor:pointer;">
+          <input type="checkbox" id="editDayOtEnabled" />
+          <span>⚡ Извънреден труд за този ден (часове, смяна &amp; ставка)</span>
+        </label>
+        <div id="editDayOtFields" class="hidden" style="margin-top:9px;">
+          <div class="grid-3" style="margin-bottom:7px;">
+            <div class="field"><label>⏱️ Часове ИТ</label><input type="number" id="editDayOtHours" step="0.5" min="0" placeholder="напр. 4" /></div>
+            <div class="field">
+              <label>🔄 Смяна ИТ</label>
+              <select id="editDayOtShift">
+                <option value="1">1-ва Първа ☀️</option>
+                <option value="2">2-ра Втора 🌆</option>
+                <option value="3">3-та Нощна 🌙</option>
+              </select>
+            </div>
+            <div class="field"><label>💰 Ставка ИТ/ч (корекция)</label><input type="number" id="editDayOtRateCustom" step="0.5" min="0" placeholder="По подразбиране" /></div>
+          </div>
+          <div id="editDayOtPreview" style="font-size:12px;font-weight:800;color:var(--text);"></div>
+        </div>
+      </div>
+
       <div style="display:flex;gap:8px;">
         <button type="button" class="btn btn-primary" style="flex:1;" id="btnSaveDayShift">✓ Запази</button>
         <button type="button" class="btn btn-danger" id="btnClearDayShift">Изчисти</button>
@@ -1639,6 +1754,7 @@
           fcManualCarryEur: 0,
           euWageCurr: "EUR",
           weekConfigs: {},
+          monthOtAdjustEur: {},
           departments: [],
           profile: {
             name: "",
@@ -1649,6 +1765,8 @@
             nightBonusPct: "",
             weekendBonusPct: "",
             overtimeBonusPct: "",
+            otRateEur: "",
+            avatar: "",
             dept: ""
           },
           shifts: {},
@@ -1667,6 +1785,7 @@
             rentDeductEnabled: false,
             rentAmountEur: 0,
             weekConfigs: {},
+            monthOtAdjustEur: {},
             departments: [],
             profile: {
               name: "",
@@ -1677,6 +1796,8 @@
               nightBonusPct: "",
               weekendBonusPct: "",
               overtimeBonusPct: "",
+              otRateEur: "",
+              avatar: "",
               dept: ""
             },
             shifts: {}
@@ -1713,6 +1834,8 @@
         if (!state.partnerData.profile) state.partnerData.profile = { name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", dept: "" };
         if (!state.partnerData.shifts) state.partnerData.shifts = {};
         if (!state.partnerData.weekConfigs) state.partnerData.weekConfigs = {};
+        if (!state.partnerData.monthOtAdjustEur || typeof state.partnerData.monthOtAdjustEur !== "object") state.partnerData.monthOtAdjustEur = {};
+        if (!state.monthOtAdjustEur || typeof state.monthOtAdjustEur !== "object") state.monthOtAdjustEur = {};
         if (!Array.isArray(state.partnerData.departments)) state.partnerData.departments = [];
       }
 
@@ -2332,8 +2455,92 @@
         }
       }
 
+      function renderAvatarSlots() {
+        ensurePartnerData();
+        const meAv = (state.profile && state.profile.avatar) || "";
+        const partnerAv = (state.partnerData.profile && state.partnerData.profile.avatar) || "";
+        const activeAv = state.activePerson === "partner" ? partnerAv : meAv;
+
+        const swMe = document.getElementById("switchMeAvatar");
+        const swPt = document.getElementById("switchPartnerAvatar");
+        if (swMe) swMe.innerHTML = meAv ? `<img class="avatar-sm" src="${meAv}" alt="" />` : "👤";
+        if (swPt) swPt.innerHTML = partnerAv ? `<img class="avatar-sm" src="${partnerAv}" alt="" />` : "👥";
+
+        const innerHtml = activeAv
+          ? `<img src="${activeAv}" alt="Avatar" /><span class="avatar-cam-badge">📷</span>`
+          : `<span class="avatar-placeholder">👤</span><span class="avatar-cam-badge">📷</span>`;
+        const hdrAv = document.getElementById("profileHeaderAvatar");
+        const prvAv = document.getElementById("profileAvatarPreview");
+        if (hdrAv) hdrAv.innerHTML = innerHtml;
+        if (prvAv) prvAv.innerHTML = innerHtml;
+
+        const rmBtn = document.getElementById("btnRemoveAvatar");
+        if (rmBtn) rmBtn.classList.toggle("hidden", !activeAv);
+      }
+
+      function compressImageToAvatarDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const size = 160;
+              const canvas = document.createElement("canvas");
+              canvas.width = size;
+              canvas.height = size;
+              const ctx = canvas.getContext("2d");
+              const minSide = Math.min(img.width, img.height);
+              const sx = (img.width - minSide) / 2;
+              const sy = (img.height - minSide) / 2;
+              ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+              resolve(canvas.toDataURL("image/jpeg", 0.82));
+            };
+            img.onerror = reject;
+            img.src = String(reader.result || "");
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function triggerAvatarUpload() {
+        const inp = document.getElementById("inpAvatarFile");
+        if (inp) inp.click();
+      }
+
+      document.getElementById("profileHeaderAvatar").addEventListener("click", e => {
+        e.stopPropagation();
+        triggerAvatarUpload();
+      });
+      document.getElementById("profileAvatarPreview").addEventListener("click", triggerAvatarUpload);
+      document.getElementById("btnPickAvatar").addEventListener("click", triggerAvatarUpload);
+      document.getElementById("inpAvatarFile").addEventListener("change", async e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressImageToAvatarDataUrl(file);
+          const st = getPersonStore();
+          if (!st.profile) st.profile = {};
+          st.profile.avatar = dataUrl;
+          saveState();
+          renderAll();
+          showToast("📷 Профилната снимка е запазена!");
+        } catch (err) {
+          showToast("⚠️ Неуспешно зареждане на снимката.");
+        } finally {
+          e.target.value = "";
+        }
+      });
+      document.getElementById("btnRemoveAvatar").addEventListener("click", () => {
+        const st = getPersonStore();
+        if (st.profile) st.profile.avatar = "";
+        saveState();
+        renderAll();
+        showToast("🗑️ Снимката е премахната.");
+      });
+
       document.getElementById("btnToggleProfileCard").addEventListener("click", e => {
-        if (e.target.closest("#btnProfileAiAdvice")) return;
+        if (e.target.closest("#btnProfileAiAdvice") || e.target.closest("#profileHeaderAvatar")) return;
         profileExpandedState = !profileExpandedState;
         updateProfileCollapseUi();
       });
@@ -2388,6 +2595,7 @@
         if (sumEl) {
           sumEl.textContent = summaryParts.length ? summaryParts.join(" • ") : tr("profEmptyHint");
         }
+        renderAvatarSlots();
         updateProfileCollapseUi();
       }
       document.getElementById("btnAddDepartment").addEventListener("click", () => {
@@ -2450,6 +2658,7 @@
         const rawNight = document.getElementById("inpNightBonusPct").value.trim();
         const rawWknd = document.getElementById("inpWeekendBonusPct").value.trim();
         const rawOt = document.getElementById("inpOvertimeBonusPct").value.trim();
+        const prevProf = st.profile || {};
         st.profile = {
           name: document.getElementById("inpPersonName").value.trim(),
           workplace: document.getElementById("inpPersonWorkplace").value.trim(),
@@ -2459,7 +2668,9 @@
           carBonusEur: rawBonus ? toBaseEur(rawBonus) : "",
           nightBonusPct: rawNight ? Math.max(0, parseFloat(rawNight)) : "",
           weekendBonusPct: rawWknd ? Math.max(0, parseFloat(rawWknd)) : "",
-          overtimeBonusPct: rawOt ? Math.max(0, parseFloat(rawOt)) : ""
+          overtimeBonusPct: rawOt ? Math.max(0, parseFloat(rawOt)) : "",
+          otRateEur: prevProf.otRateEur !== undefined ? prevProf.otRateEur : "",
+          avatar: prevProf.avatar || ""
         };
         profileExpandedState = false;
         saveState();
@@ -2469,7 +2680,7 @@
       document.getElementById("btnClearProfile").addEventListener("click", () => {
         const st = getPersonStore();
         st.departments = [];
-        st.profile = { name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", nightBonusPct: "", weekendBonusPct: "", overtimeBonusPct: "", dept: "" };
+        st.profile = { name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", nightBonusPct: "", weekendBonusPct: "", overtimeBonusPct: "", otRateEur: "", avatar: "", dept: "" };
         profileExpandedState = true;
         saveState();
         renderAll();
@@ -2486,6 +2697,28 @@
         saveState();
         renderAll();
       });
+      document.getElementById("topOvertimeBar").addEventListener("change", e => {
+        const st = getPersonStore();
+        const ymStr = `${state.selectedYear}-${String(state.selectedMonth).padStart(2, "0")}`;
+        if (e.target.id === "inpOtRateMonth") {
+          const val = parseFloat(e.target.value);
+          if (!st.profile) st.profile = {};
+          st.profile.otRateEur = (!isNaN(val) && val > 0) ? toBaseEur(val) : "";
+          saveState();
+          renderAll();
+          showToast("⚡ Ставката за извънреден труд е обновена!");
+          return;
+        }
+        if (e.target.id === "inpOtAdjustMonth") {
+          const val = parseFloat(e.target.value);
+          if (!st.monthOtAdjustEur || typeof st.monthOtAdjustEur !== "object") st.monthOtAdjustEur = {};
+          st.monthOtAdjustEur[ymStr] = !isNaN(val) ? toBaseEur(val) : 0;
+          saveState();
+          renderAll();
+          showToast("✏️ Корекцията за извънреден труд е запазена!");
+        }
+      });
+
       document.getElementById("topWeeklyAdvancesBar").addEventListener("change", e => {
         const aInp = e.target.closest("[data-top-adv-amt]");
         if (aInp) {
@@ -2525,25 +2758,65 @@
         };
       }
 
+      function getEffectiveOtRateEur(prof) {
+        const p = prof || {};
+        if (p.otRateEur !== "" && p.otRateEur !== null && p.otRateEur !== undefined && Number(p.otRateEur) > 0) {
+          return Number(p.otRateEur);
+        }
+        const rate = Number(p.rateEur || 0);
+        const pct = Number(p.overtimeBonusPct || 0);
+        return rate * (1 + pct / 100);
+      }
+
       function computeDayPayDetails(rec, dow, prof) {
         const rate = Number(prof.rateEur || 0);
         const stdHours = Number(prof.hours || 8) || 8;
-        const h = Number(rec.hours || prof.hours || 0);
-        const basePay = h * rate;
         const nightPct = Number(prof.nightBonusPct || 0);
         const weekendPct = Number(prof.weekendBonusPct || 0);
         const overtimePct = Number(prof.overtimeBonusPct || 0);
+        const defaultOtRate = getEffectiveOtRateEur(prof);
 
-        const isNight = String(rec.shift || "1") === "3";
         const isWeekend = (dow === 0 || dow === 6);
-        const overtimeHrs = Math.max(0, h - stdHours);
+        let regHours = 0, basePay = 0, nightBonus = 0, weekendBonus = 0, autoOtBonus = 0;
+        let otHours = 0, otPay = 0, otShift = rec.otShift || rec.shift || "1", isNight = false;
 
-        const nightBonus = (isNight && nightPct > 0) ? (h * rate * (nightPct / 100)) : 0;
-        const weekendBonus = (isWeekend && weekendPct > 0) ? (h * rate * (weekendPct / 100)) : 0;
-        const overtimeBonus = (overtimeHrs > 0 && overtimePct > 0) ? (overtimeHrs * rate * (overtimePct / 100)) : 0;
-        const premiumTotal = nightBonus + weekendBonus + overtimeBonus;
+        if (rec.status === "ot") {
+          otHours = Number(rec.otHours !== undefined && rec.otHours !== "" ? rec.otHours : (rec.hours || prof.hours || 8)) || 0;
+          const dayOtRate = (rec.otRateEur !== "" && rec.otRateEur !== null && rec.otRateEur !== undefined && Number(rec.otRateEur) > 0)
+            ? Number(rec.otRateEur)
+            : defaultOtRate;
+          otPay = otHours * dayOtRate;
+          isNight = String(otShift) === "3";
+        } else if (rec.status === "ok") {
+          regHours = Number(rec.hours !== undefined && rec.hours !== "" ? rec.hours : (prof.hours || 0)) || 0;
+          basePay = regHours * rate;
+          isNight = String(rec.shift || "1") === "3";
+          if (isNight && nightPct > 0) nightBonus = regHours * rate * (nightPct / 100);
+          if (isWeekend && weekendPct > 0) weekendBonus = regHours * rate * (weekendPct / 100);
 
-        return { h, basePay, nightBonus, weekendBonus, overtimeBonus, premiumTotal, totalPay: basePay + premiumTotal, isNight, isWeekend, overtimeHrs };
+          if (rec.otEnabled && Number(rec.otHours || 0) > 0) {
+            otHours = Number(rec.otHours || 0);
+            const dayOtRate = (rec.otRateEur !== "" && rec.otRateEur !== null && rec.otRateEur !== undefined && Number(rec.otRateEur) > 0)
+              ? Number(rec.otRateEur)
+              : defaultOtRate;
+            otPay = otHours * dayOtRate;
+          } else {
+            const extraHrs = Math.max(0, regHours - stdHours);
+            if (extraHrs > 0 && overtimePct > 0) {
+              autoOtBonus = extraHrs * rate * (overtimePct / 100);
+            }
+          }
+        }
+
+        const premiumTotal = nightBonus + weekendBonus + autoOtBonus;
+        const h = regHours + otHours;
+        const totalPay = basePay + premiumTotal + otPay;
+
+        return {
+          h, regHours, otHours, otShift, otPay,
+          basePay, nightBonus, weekendBonus, overtimeBonus: autoOtBonus,
+          premiumTotal, totalPay, isNight, isWeekend
+        };
       }
 
       function computeMonthWork(y, m, personKey) {
@@ -2553,7 +2826,8 @@
         const ymStr = `${y}-${String(m).padStart(2, "0")}`;
         const daysInMonth = new Date(y, m, 0).getDate();
         const weeks = [];
-        let cur = [], workedDays = 0, offDays = 0, hrsTotal = 0, basePayEur = 0, premiumsEur = 0, nightDays = 0, weekendDays = 0, overtimeHrsTotal = 0;
+        let cur = [], workedDays = 0, otDays = 0, offDays = 0, hrsTotal = 0, regHrsTotal = 0, otHrsTotal = 0;
+        let basePayEur = 0, premiumsEur = 0, otPayEur = 0, nightDays = 0, weekendDays = 0;
 
         for (let d = 1; d <= daysInMonth; d++) {
           const dt = new Date(y, m - 1, d);
@@ -2562,15 +2836,18 @@
           const dateStr = `${ymStr}-${String(d).padStart(2, "0")}`;
           const rec = shiftsMap[dateStr];
           let dayPay = null;
-          if (rec && rec.status === "ok") {
+          if (rec && (rec.status === "ok" || rec.status === "ot")) {
             workedDays++;
             dayPay = computeDayPayDetails(rec, dow, prof);
             hrsTotal += dayPay.h;
+            regHrsTotal += dayPay.regHours;
+            otHrsTotal += dayPay.otHours;
             basePayEur += dayPay.basePay;
             premiumsEur += dayPay.premiumTotal;
+            otPayEur += dayPay.otPay;
+            if (dayPay.otHours > 0) otDays++;
             if (dayPay.isNight) nightDays++;
             if (dayPay.isWeekend) weekendDays++;
-            overtimeHrsTotal += dayPay.overtimeHrs;
           } else if (rec && rec.status === "off") {
             offDays++;
           }
@@ -2581,7 +2858,10 @@
           }
         }
 
-        const workPayEur = basePayEur + premiumsEur;
+        const otAdjustEur = Number((st.monthOtAdjustEur && st.monthOtAdjustEur[ymStr]) || 0);
+        const otTotalPayEur = otPayEur + otAdjustEur;
+        const workPayEur = basePayEur + premiumsEur + otTotalPayEur;
+
         let advancesEur = 0;
         weeks.forEach((_, wIdx) => {
           const wc = getWeekConfig(ymStr, wIdx, personKey);
@@ -2593,8 +2873,8 @@
         const netSalaryEur = workPayEur + carExtraEur - advancesEur - rentDeductEur;
 
         return {
-          ymStr, weeks, workedDays, offDays, daysInMonth, hrsTotal,
-          basePayEur, premiumsEur, workPayEur, nightDays, weekendDays, overtimeHrsTotal,
+          ymStr, weeks, workedDays, otDays, offDays, daysInMonth, hrsTotal, regHrsTotal, otHrsTotal,
+          basePayEur, premiumsEur, otPayEur, otAdjustEur, otTotalPayEur, workPayEur, nightDays, weekendDays,
           carExtraEur, advancesEur, rentDeductEur, netSalaryEur
         };
       }
@@ -2676,12 +2956,17 @@
         const sharedExp = bMe.totalExpenses + bPartner.totalExpenses;
         const sharedNet = bMe.netLeft + bPartner.netLeft;
 
+        const meAv = (state.profile && state.profile.avatar) || "";
+        const partnerAv = (state.partnerData.profile && state.partnerData.profile.avatar) || "";
+        const meBadgeIcon = meAv ? `<img class="avatar-hh" src="${meAv}" alt="" />` : "👤 ";
+        const partnerBadgeIcon = partnerAv ? `<img class="avatar-hh" src="${partnerAv}" alt="" />` : "👥 ";
+
         const combText = document.getElementById("combinedHouseholdText");
         if (combText) {
           combText.innerHTML = `
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px;width:100%;">
               <div class="hh-box">
-                <div style="font-size:11px;color:var(--muted);font-weight:800;">👤 ${escapeHtml(meName)} (${String(m).padStart(2,"0")}.${y})</div>
+                <div style="font-size:11px;color:var(--muted);font-weight:800;display:flex;align-items:center;">${meBadgeIcon}<span>${escapeHtml(meName)} (${String(m).padStart(2,"0")}.${y})</span></div>
                 <div style="font-size:11.5px;margin-top:3px;color:var(--text);">
                   <span style="color:var(--green);">+${formatMoney(bMe.totalIncome)}</span> • <span style="color:var(--red);">-${formatMoney(bMe.totalExpenses)}</span>
                 </div>
@@ -2689,7 +2974,7 @@
                 <div style="font-size:11px;color:var(--muted);margin-top:3px;">✅ Работни: <b style="color:var(--green);">${bMe.workedDays}</b> • 🛑 Неработни: <b style="color:var(--red);">${bMe.nonWorkedDays}</b></div>
               </div>
               <div class="hh-box">
-                <div style="font-size:11px;color:var(--muted);font-weight:800;">👥 ${escapeHtml(partnerName)} (${String(m).padStart(2,"0")}.${y})</div>
+                <div style="font-size:11px;color:var(--muted);font-weight:800;display:flex;align-items:center;">${partnerBadgeIcon}<span>${escapeHtml(partnerName)} (${String(m).padStart(2,"0")}.${y})</span></div>
                 <div style="font-size:11.5px;margin-top:3px;color:var(--text);">
                   <span style="color:var(--green);">+${formatMoney(bPartner.totalIncome)}</span> • <span style="color:var(--red);">-${formatMoney(bPartner.totalExpenses)}</span>
                 </div>
@@ -2723,6 +3008,29 @@
         document.getElementById("chkRentDeductMonth").checked = !!st.rentDeductEnabled;
         document.getElementById("inpRentAmountMonth").value = Math.round((st.rentAmountEur || 0) * cur.rateFromEur);
 
+        const topOtBox = document.getElementById("topOvertimeBar");
+        if (topOtBox) {
+          const effOtRateEur = getEffectiveOtRateEur(prof);
+          const dispOtRate = (effOtRateEur * cur.rateFromEur).toFixed(cur.code === "CZK" || cur.code === "HUF" ? 0 : 2);
+          const dispOtAdj = met.otAdjustEur ? (met.otAdjustEur * cur.rateFromEur).toFixed(cur.code === "CZK" || cur.code === "HUF" ? 0 : 2) : "0";
+          topOtBox.innerHTML = `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:12px;font-weight:800;color:var(--amber);">⚡ Извънреден труд (ИТ) — Заплащане &amp; Корекция:</span>
+              <span style="font-size:12px;font-weight:900;color:var(--amber);">⏱️ ${met.otHrsTotal.toFixed(1)} ч • 💰 +${formatMoney(met.otTotalPayEur)}</span>
+            </div>
+            <div class="ot-controls-grid">
+              <div class="ot-pill-box">
+                <span>⚡ Ставка ИТ/ч:</span>
+                <span><input type="number" id="inpOtRateMonth" value="${dispOtRate}" step="0.5" min="0" /> ${cur.symbol}</span>
+              </div>
+              <div class="ot-pill-box">
+                <span>✏️ ± Корекция сума:</span>
+                <span><input type="number" id="inpOtAdjustMonth" value="${dispOtAdj}" step="5" /> ${cur.symbol}</span>
+              </div>
+            </div>
+          `;
+        }
+
         const topAdvBox = document.getElementById("topWeeklyAdvancesBar");
         if (topAdvBox) {
           topAdvBox.innerHTML = `<div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:5px;">💵 Петъчни аванси по седмици (въведи и коригирай):</div>
@@ -2741,8 +3049,8 @@
 
         document.getElementById("shiftKpiGrid").innerHTML = `
           <div class="kpi-box"><div class="kpi-lbl">${tr("kpiWorked")}</div><div class="kpi-val" style="color:var(--green);">${met.workedDays} ${tr("daysShort")} (${met.hrsTotal.toFixed(1)}${tr("hrsShort")})</div></div>
-          <div class="kpi-box"><div class="kpi-lbl">🌙 Добавки (Нощ/Уик/OT)</div><div class="kpi-val" style="color:#8b5cf6;">+${formatMoney(met.premiumsEur)}</div></div>
-          <div class="kpi-box"><div class="kpi-lbl">${tr("kpiAdvances")}</div><div class="kpi-val" style="color:var(--amber);">-${formatMoney(met.advancesEur)}</div></div>
+          <div class="kpi-box" style="border-color:var(--amber-border);background:var(--amber-soft);"><div class="kpi-lbl">⚡ Извънреден труд (${met.otHrsTotal.toFixed(1)}${tr("hrsShort")})</div><div class="kpi-val" style="color:var(--amber);">+${formatMoney(met.otTotalPayEur)}</div>${met.premiumsEur > 0 ? `<div style="font-size:10px;color:#8b5cf6;font-weight:800;">+Нощ/Уик: ${formatMoney(met.premiumsEur)}</div>` : ""}</div>
+          <div class="kpi-box"><div class="kpi-lbl">${tr("kpiAdvances")}</div><div class="kpi-val" style="color:var(--red);">-${formatMoney(met.advancesEur)}</div></div>
           <div class="kpi-box" style="border-color:var(--border-accent);background:var(--primary-soft);"><div class="kpi-lbl">${tr("kpiNetSalary")}</div><div class="kpi-val" style="color:var(--primary);">${formatMoney(met.netSalaryEur)}</div></div>
         `;
 
@@ -2785,28 +3093,39 @@
             <div style="margin-top:8px;">
               ${wk.map(it => {
                 const isOk = it.rec && it.rec.status === "ok";
+                const isOtOnly = it.rec && it.rec.status === "ot";
                 const isOff = it.rec && it.rec.status === "off";
-                const cls = isOk ? "status-ok" : (isOff ? "status-off" : (it.isWk ? "" : "weekend"));
-                const badge = isOk ? tr("stOk") : (isOff ? tr("stOff") : tr("stFree"));
+                const isWorked = isOk || isOtOnly;
+                const cls = isOk ? "status-ok" : (isOtOnly ? "status-ot" : (isOff ? "status-off" : (it.isWk ? "" : "weekend")));
+                const badge = isOk ? tr("stOk") : (isOtOnly ? "⚡ ИТ" : (isOff ? tr("stOff") : tr("stFree")));
                 const dept = it.rec ? (it.rec.dept || wcfg.dept) : wcfg.dept;
-                const h = it.rec ? (it.rec.hours || prof.hours || 0) : (prof.hours || 0);
+                const h = isWorked && it.dayPay ? it.dayPay.h : (prof.hours || 0);
                 const shNum = it.rec ? String(it.rec.shift || wcfg.shift || "1") : String(wcfg.shift || "1");
-                const shIcon = shNum === "3" ? "🌙 3-та" : (shNum === "2" ? "🌆 2-ра" : "☀️ 1-ва");
+                const shLabel = n => n === "3" ? "🌙 3-та" : (n === "2" ? "🌆 2-ра" : "☀️ 1-ва");
+                const otInfoTag = (isWorked && it.dayPay && it.dayPay.otHours > 0)
+                  ? `<span class="ot-tag-pill">⚡ ИТ ${it.dayPay.otHours}ч (${shLabel(String(it.dayPay.otShift))}) • +${formatMoney(it.dayPay.otPay)}</span>`
+                  : "";
                 const premTags = [];
                 if (isOk && it.dayPay) {
                   if (it.dayPay.nightBonus > 0) premTags.push("🌙 +Нощна");
                   if (it.dayPay.weekendBonus > 0) premTags.push("🗓️ +Уикенд");
                   if (it.dayPay.overtimeBonus > 0) premTags.push("⚡ +OT");
                 }
-                const earnedTxt = (isOk && it.dayPay) ? ("• +" + formatMoney(it.dayPay.totalPay)) : "";
+                const earnedTxt = (isWorked && it.dayPay) ? ("• +" + formatMoney(it.dayPay.totalPay)) : "";
                 return `<div class="day-row-card ${cls}" data-day="${it.dateStr}" data-widx="${wIdx}">
-                  <div>
-                    <div style="font-size:12.5px;font-weight:800;">${it.d}.${String(m).padStart(2, "0")} (${dayNames[it.dow]})${isOk ? `<span class="shift-pill">${shIcon}</span>` : ""}${dept ? ` • <b>${escapeHtml(dept)}</b>` : ""}</div>
-                    <div style="font-size:11px;color:var(--muted);">${h}ч ${earnedTxt}${premTags.map(t => `<span class="prem-pill">${t}</span>`).join("")}</div>
+                  <div style="min-width:0;flex:1;">
+                    <div style="font-size:12.5px;font-weight:800;display:flex;align-items:center;flex-wrap:wrap;gap:3px;">
+                      <span>${it.d}.${String(m).padStart(2, "0")} (${dayNames[it.dow]})</span>
+                      ${isOk ? `<span class="shift-pill">${shLabel(shNum)}</span>` : ""}
+                      ${dept ? `<span>• <b>${escapeHtml(dept)}</b></span>` : ""}
+                      ${otInfoTag}
+                    </div>
+                    <div style="font-size:11px;color:var(--muted);margin-top:2px;">${h}ч ${earnedTxt}${premTags.map(t => `<span class="prem-pill">${t}</span>`).join("")}</div>
                   </div>
-                  <div style="display:flex;align-items:center;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
                     <span class="day-badge">${badge}</span>
-                    <button type="button" class="btn btn-sm" data-ed-day="${it.dateStr}">✏️</button>
+                    <button type="button" class="btn btn-sm" data-ot-day="${it.dateStr}" title="Добави / коригирай извънреден труд" style="border-color:var(--amber-border);color:var(--amber);">⚡</button>
+                    <button type="button" class="btn btn-sm" data-ed-day="${it.dateStr}" title="Редактирай деня">✏️</button>
                   </div>
                 </div>`;
               }).join("")}
@@ -2816,7 +3135,7 @@
 
         document.getElementById("monthClosingCard").innerHTML = `
           <div style="font-weight:900;color:var(--primary);margin-bottom:5px;">📊 Обобщение за ${String(m).padStart(2, "0")}.${y}</div>
-          <div style="font-size:12.5px;line-height:1.7;">Основна: <b>${formatMoney(met.basePayEur)}</b>${met.premiumsEur > 0 ? ` • Добавки: <b style="color:#8b5cf6;">+${formatMoney(met.premiumsEur)}</b>` : ""} • Транспорт: <b>+${formatMoney(met.carExtraEur)}</b> • Аванси: <b>-${formatMoney(met.advancesEur)}</b> • Наем: <b>-${formatMoney(met.rentDeductEur)}</b> → Чисто: <b style="color:var(--green);font-size:14px;">${formatMoney(met.netSalaryEur)}</b></div>
+          <div style="font-size:12.5px;line-height:1.7;">Основна: <b>${formatMoney(met.basePayEur)}</b>${met.otTotalPayEur !== 0 ? ` • Извънреден труд (${met.otHrsTotal.toFixed(1)}ч): <b style="color:var(--amber);">+${formatMoney(met.otTotalPayEur)}</b>` : ""}${met.premiumsEur > 0 ? ` • Нощ/Уик: <b style="color:#8b5cf6;">+${formatMoney(met.premiumsEur)}</b>` : ""} • Транспорт: <b>+${formatMoney(met.carExtraEur)}</b> • Аванси: <b>-${formatMoney(met.advancesEur)}</b> • Наем: <b>-${formatMoney(met.rentDeductEur)}</b> → Чисто: <b style="color:var(--green);font-size:14px;">${formatMoney(met.netSalaryEur)}</b></div>
         `;
         window._wks = met.weeks;
       }
@@ -2872,19 +3191,41 @@
           (window._wks[idx] || []).forEach(it => delete st.shifts[it.dateStr]);
           saveState(); renderAll(); return;
         }
+        const otQuick = e.target.closest("[data-ot-day]");
         const ed = e.target.closest("[data-ed-day]");
-        if (ed) {
+        if (ed || otQuick) {
           e.stopPropagation();
-          const ds = ed.dataset.edDay, rec = st.shifts[ds] || {};
+          const ds = (otQuick ? otQuick.dataset.otDay : ed.dataset.edDay);
+          const rec = st.shifts[ds] || {};
+          const cur = getCurrencyObj();
+          const defOtRateEur = getEffectiveOtRateEur(st.profile);
+          const dtObj = new Date(ds + "T00:00:00");
+          const isWknd = dtObj.getDay() === 0 || dtObj.getDay() === 6;
+
           document.getElementById("editDayKey").value = ds;
           document.getElementById("editDayTitle").textContent = `📅 ${ds}`;
-          document.getElementById("editDayStatus").value = rec.status || "ok";
+          const initStatus = rec.status || (otQuick && isWknd ? "ot" : "ok");
+          document.getElementById("editDayStatus").value = initStatus;
           document.getElementById("editDayShift").value = rec.shift || "1";
-          document.getElementById("editDayHours").value = rec.hours || Number(st.profile.hours) || 8;
+          document.getElementById("editDayHours").value = rec.hours !== undefined ? rec.hours : (Number(st.profile.hours) || 8);
+
           const curD = rec.dept || st.profile.dept || "";
           const allD = Array.from(new Set([...getDepartments(), curD].filter(Boolean)));
           document.getElementById("editDayDeptSelect").innerHTML = `<option value="">— Избери отдел —</option>` + allD.map(d => `<option value="${escapeHtml(d)}" ${d === curD ? "selected" : ""}>🏭 ${escapeHtml(d)}</option>`).join("");
+
+          const otOn = !!otQuick || initStatus === "ot" || !!rec.otEnabled || Number(rec.otHours || 0) > 0;
+          document.getElementById("editDayOtEnabled").checked = otOn;
+          document.getElementById("editDayOtHours").value = Number(rec.otHours || 0) > 0 ? rec.otHours : (initStatus === "ot" ? (Number(st.profile.hours) || 8) : (otQuick ? 4 : ""));
+          document.getElementById("editDayOtShift").value = rec.otShift || rec.shift || "1";
+          const rateInp = document.getElementById("editDayOtRateCustom");
+          rateInp.placeholder = (defOtRateEur * cur.rateFromEur).toFixed(cur.code === "CZK" || cur.code === "HUF" ? 0 : 2) + " " + cur.symbol;
+          rateInp.value = (rec.otRateEur !== "" && rec.otRateEur !== null && rec.otRateEur !== undefined && Number(rec.otRateEur) > 0)
+            ? (Number(rec.otRateEur) * cur.rateFromEur).toFixed(cur.code === "CZK" || cur.code === "HUF" ? 0 : 2)
+            : "";
+
+          syncEditDayOtUi();
           document.getElementById("editDayModal").classList.add("open");
+          if (otQuick) setTimeout(() => document.getElementById("editDayOtHours").focus(), 60);
           return;
         }
         const rowCard = e.target.closest("[data-day]");
@@ -2892,8 +3233,39 @@
           const ds = rowCard.dataset.day, wIdx = Number(rowCard.dataset.widx);
           const wcfg = getWeekConfig(ymStr, wIdx), prev = st.shifts[ds] || {};
           const nextStatus = prev.status === "ok" ? "off" : "ok";
-          st.shifts[ds] = { status: nextStatus, shift: wcfg.shift, dept: prev.dept || wcfg.dept, hours: prev.hours || Number(st.profile.hours) || 8 };
+          st.shifts[ds] = Object.assign({}, prev, { status: nextStatus, shift: prev.shift || wcfg.shift, dept: prev.dept || wcfg.dept, hours: prev.hours || Number(st.profile.hours) || 8 });
           saveState(); renderAll();
+        }
+      });
+
+      function syncEditDayOtUi() {
+        const status = document.getElementById("editDayStatus").value;
+        const otChk = document.getElementById("editDayOtEnabled");
+        if (status === "ot") otChk.checked = true;
+        if (status === "off") otChk.checked = false;
+        const isOtOnly = status === "ot";
+        document.getElementById("editDayShiftWrap").style.opacity = isOtOnly ? "0.45" : "1";
+        document.getElementById("editDayHoursWrap").style.opacity = isOtOnly ? "0.45" : "1";
+        document.getElementById("editDayOtFields").classList.toggle("hidden", !otChk.checked);
+
+        const st = getPersonStore();
+        const otHrs = parseFloat(document.getElementById("editDayOtHours").value) || 0;
+        const customRateRaw = document.getElementById("editDayOtRateCustom").value.trim();
+        const effRateEur = customRateRaw ? toBaseEur(customRateRaw) : getEffectiveOtRateEur(st.profile);
+        const otPayEur = otHrs * effRateEur;
+        const prevEl = document.getElementById("editDayOtPreview");
+        if (prevEl) {
+          prevEl.textContent = otHrs > 0
+            ? `💰 Извънреден труд за деня: ${otHrs} ч × ${formatMoney(effRateEur)}/ч = +${formatMoney(otPayEur)}`
+            : `💡 Въведи часове извънреден труд (ставка: ${formatMoney(effRateEur)}/ч)`;
+        }
+      }
+
+      ["editDayStatus", "editDayOtEnabled", "editDayOtHours", "editDayOtShift", "editDayOtRateCustom"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("change", syncEditDayOtUi);
+          el.addEventListener("input", syncEditDayOtUi);
         }
       });
 
@@ -2905,13 +3277,25 @@
         if (deptVal && !getDepartments().includes(deptVal)) {
           st.departments = [...getDepartments(), deptVal];
         }
+        const status = document.getElementById("editDayStatus").value;
+        const otEnabled = status !== "off" && (status === "ot" || document.getElementById("editDayOtEnabled").checked);
+        const otHours = otEnabled ? (parseFloat(document.getElementById("editDayOtHours").value) || 0) : 0;
+        const otShift = document.getElementById("editDayOtShift").value || "1";
+        const otRateRaw = document.getElementById("editDayOtRateCustom").value.trim();
+        const otRateEur = (otEnabled && otRateRaw && parseFloat(otRateRaw) > 0) ? toBaseEur(otRateRaw) : "";
+
         st.shifts[ds] = {
-          status: document.getElementById("editDayStatus").value,
+          status,
           shift: document.getElementById("editDayShift").value,
-          hours: parseFloat(document.getElementById("editDayHours").value) || 8,
-          dept: deptVal
+          hours: status === "ot" ? 0 : (parseFloat(document.getElementById("editDayHours").value) || 8),
+          dept: deptVal,
+          otEnabled: otEnabled && otHours > 0,
+          otHours,
+          otShift,
+          otRateEur
         };
         saveState(); document.getElementById("editDayModal").classList.remove("open"); renderAll();
+        showToast("✅ Денят е запазен!");
       });
       document.getElementById("btnClearDayShift").addEventListener("click", () => {
         const st = getPersonStore();
@@ -2992,24 +3376,27 @@
         const cur = getCurrencyObj();
         const mult = cur.rateFromEur;
         const rows = [
-          ["Дата", "Статус", "Смяна", "Отдел", "Часове", `Основна (${cur.code})`, `Добавки (${cur.code})`, `Общо (${cur.code})`]
+          ["Дата", "Статус", "Смяна", "Отдел", "Ред. часове", "ИТ часове", "ИТ смяна", `Основна (${cur.code})`, `Извънреден труд (${cur.code})`, `Нощ/Уик (${cur.code})`, `Общо (${cur.code})`]
         ];
         met.weeks.forEach(wk => wk.forEach(it => {
           if (!it.rec) return;
-          const dp = it.dayPay || { h: 0, basePay: 0, premiumTotal: 0, totalPay: 0 };
+          const dp = it.dayPay || { h: 0, regHours: 0, otHours: 0, otShift: "", basePay: 0, otPay: 0, premiumTotal: 0, totalPay: 0 };
           rows.push([
             it.dateStr,
-            it.rec.status === "ok" ? "Работен" : "Неработен",
-            it.rec.shift || "1",
+            it.rec.status === "ok" ? "Работен" : (it.rec.status === "ot" ? "Извънреден" : "Неработен"),
+            it.rec.status === "ot" ? "—" : (it.rec.shift || "1"),
             it.rec.dept || "",
-            dp.h,
+            dp.regHours,
+            dp.otHours,
+            dp.otHours > 0 ? dp.otShift : "",
             (dp.basePay * mult).toFixed(2),
+            (dp.otPay * mult).toFixed(2),
             (dp.premiumTotal * mult).toFixed(2),
             (dp.totalPay * mult).toFixed(2)
           ]);
         }));
         rows.push([]);
-        rows.push(["ОБОБЩЕНИЕ", `${String(m).padStart(2,"0")}.${y}`, "", "", met.hrsTotal.toFixed(1), (met.basePayEur * mult).toFixed(2), (met.premiumsEur * mult).toFixed(2), (met.workPayEur * mult).toFixed(2)]);
+        rows.push(["ОБОБЩЕНИЕ", `${String(m).padStart(2,"0")}.${y}`, "", "", met.regHrsTotal.toFixed(1), met.otHrsTotal.toFixed(1), "", (met.basePayEur * mult).toFixed(2), (met.otTotalPayEur * mult).toFixed(2), (met.premiumsEur * mult).toFixed(2), (met.workPayEur * mult).toFixed(2)]);
         rows.push(["Транспорт бонус (+)", "", "", "", "", "", "", (met.carExtraEur * mult).toFixed(2)]);
         rows.push(["Петъчни аванси (-)", "", "", "", "", "", "", (-met.advancesEur * mult).toFixed(2)]);
         rows.push(["Наем (-)", "", "", "", "", "", "", (-met.rentDeductEur * mult).toFixed(2)]);
@@ -3039,18 +3426,20 @@
         const monthExp = (state.expenses || []).filter(ex => (ex.date || "").startsWith(met.ymStr));
         const monthExpSum = monthExp.reduce((s, x) => s + Number(x.amountEur || 0), 0);
 
-        const shiftRowsHtml = met.weeks.flat().filter(it => it.rec && it.rec.status === "ok").map(it => {
-          const dp = it.dayPay || { h: 0, basePay: 0, premiumTotal: 0, totalPay: 0 };
+        const shiftRowsHtml = met.weeks.flat().filter(it => it.rec && (it.rec.status === "ok" || it.rec.status === "ot")).map(it => {
+          const dp = it.dayPay || { h: 0, regHours: 0, otHours: 0, otShift: "", basePay: 0, otPay: 0, premiumTotal: 0, totalPay: 0 };
+          const shTxt = it.rec.status === "ot" ? `⚡ ИТ (${dp.otShift}-ва)` : `${it.rec.shift || "1"}-ва${dp.otHours > 0 ? ` + ⚡${dp.otHours}ч (${dp.otShift}-ва)` : ""}`;
           return `<tr>
             <td>${it.dateStr}</td>
-            <td>${it.rec.shift || "1"}-ва</td>
+            <td>${shTxt}</td>
             <td>${escapeHtml(it.rec.dept || "-")}</td>
             <td>${dp.h} ч</td>
             <td>${formatMoney(dp.basePay)}</td>
+            <td>${dp.otPay > 0 ? "+" + formatMoney(dp.otPay) : "—"}</td>
             <td>${dp.premiumTotal > 0 ? "+" + formatMoney(dp.premiumTotal) : "—"}</td>
             <td><b>${formatMoney(dp.totalPay)}</b></td>
           </tr>`;
-        }).join("") || `<tr><td colspan="7" style="text-align:center;color:#64748b;">Няма отработени смени за този месец.</td></tr>`;
+        }).join("") || `<tr><td colspan="8" style="text-align:center;color:#64748b;">Няма отработени смени за този месец.</td></tr>`;
 
         const w = window.open("", "_blank");
         if (!w) { showToast("⚠️ Разреши изскачащите прозорци за PDF отчет."); return; }
@@ -3071,21 +3460,21 @@
             @media print{.no-print{display:none;}}
           </style></head><body>
           <div class="hdr">
-            <div><h2 style="margin:0;color:#0284c7;">⚡ ShiftNova AI — Месечен фиш &amp; Отчет</h2><div style="font-size:13px;color:#475569;margin-top:4px;">Служител: <b>${escapeHtml(prof.name || "—")}</b> • Фирма: <b>${escapeHtml(prof.workplace || "—")}</b></div></div>
+            <div style="display:flex;align-items:center;gap:12px;">${prof.avatar ? `<img src="${prof.avatar}" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #0284c7;" />` : ""}<div><h2 style="margin:0;color:#0284c7;">⚡ ShiftNova AI — Месечен фиш &amp; Отчет</h2><div style="font-size:13px;color:#475569;margin-top:4px;">Служител: <b>${escapeHtml(prof.name || "—")}</b> • Фирма: <b>${escapeHtml(prof.workplace || "—")}</b></div></div></div>
             <div style="text-align:right;"><div style="font-size:20px;font-weight:900;">${String(m).padStart(2,"0")}.${y}</div><div style="font-size:11px;color:#64748b;">Генериран: ${new Date().toLocaleDateString("bg-BG")}</div></div>
           </div>
           <div class="kpis">
             <div class="kpi"><small>Отработени</small><b>${met.workedDays} дни (${met.hrsTotal.toFixed(1)} ч)</b></div>
-            <div class="kpi"><small>Добавки (Нощ/Уик/OT)</small><b style="color:#6d28d9;">+${formatMoney(met.premiumsEur)}</b></div>
+            <div class="kpi"><small>Извънреден труд (${met.otHrsTotal.toFixed(1)} ч)</small><b style="color:#d97706;">+${formatMoney(met.otTotalPayEur)}</b></div>
             <div class="kpi"><small>Аванси &amp; Наем</small><b style="color:#d97706;">-${formatMoney(met.advancesEur + met.rentDeductEur)}</b></div>
             <div class="kpi"><small>Чиста заплата</small><b style="color:#059669;">${formatMoney(met.netSalaryEur)}</b></div>
           </div>
           <table>
-            <thead><tr><th>Дата</th><th>Смяна</th><th>Отдел</th><th>Часове</th><th>Основна</th><th>Добавки</th><th>Общо</th></tr></thead>
+            <thead><tr><th>Дата</th><th>Смяна / ИТ</th><th>Отдел</th><th>Часове</th><th>Основна</th><th>Извънр. труд</th><th>Нощ/Уик</th><th>Общо</th></tr></thead>
             <tbody>${shiftRowsHtml}</tbody>
           </table>
           <div class="summary">
-            <div>Основна заработка: <b>${formatMoney(met.basePayEur)}</b> • Добавки: <b>+${formatMoney(met.premiumsEur)}</b> • Бонус транспорт: <b>+${formatMoney(met.carExtraEur)}</b></div>
+            <div>Основна заработка: <b>${formatMoney(met.basePayEur)}</b> • Извънреден труд (${met.otHrsTotal.toFixed(1)} ч): <b>+${formatMoney(met.otTotalPayEur)}</b> • Нощ/Уик: <b>+${formatMoney(met.premiumsEur)}</b> • Бонус транспорт: <b>+${formatMoney(met.carExtraEur)}</b></div>
             <div>Удръжки: Петъчни аванси <b>-${formatMoney(met.advancesEur)}</b> • Наем <b>-${formatMoney(met.rentDeductEur)}</b></div>
             <div style="font-size:16px;margin-top:4px;">💰 Чиста сума за получаване: <b style="color:#059669;">${formatMoney(met.netSalaryEur)}</b> • Записани разходи за месеца: <b style="color:#e11d48;">-${formatMoney(monthExpSum)}</b></div>
           </div>
@@ -4243,6 +4632,7 @@
           rentDeductEnabled: !!st.rentDeductEnabled,
           rentAmountEur: Number(st.rentAmountEur || 0),
           weekConfigs: st.weekConfigs || {},
+          monthOtAdjustEur: st.monthOtAdjustEur || {},
           departments: st.departments || [],
           profile: st.profile || { name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", dept: "" },
           shifts: st.shifts || {},
@@ -4296,6 +4686,7 @@
             state.rentDeductEnabled = !!myNode.rentDeductEnabled;
             state.rentAmountEur = Number(myNode.rentAmountEur || 0);
             state.weekConfigs = myNode.weekConfigs || {};
+            state.monthOtAdjustEur = myNode.monthOtAdjustEur || {};
             state.departments = Array.isArray(myNode.departments) ? myNode.departments : [];
             state.profile = Object.assign({ name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", dept: "" }, myNode.profile || {});
             state.shifts = myNode.shifts || {};
@@ -4307,6 +4698,7 @@
               rentDeductEnabled: !!partnerNode.rentDeductEnabled,
               rentAmountEur: Number(partnerNode.rentAmountEur || 0),
               weekConfigs: partnerNode.weekConfigs || {},
+              monthOtAdjustEur: partnerNode.monthOtAdjustEur || {},
               departments: Array.isArray(partnerNode.departments) ? partnerNode.departments : [],
               profile: Object.assign({ name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", dept: "" }, partnerNode.profile || {}),
               shifts: partnerNode.shifts || {}
