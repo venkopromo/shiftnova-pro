@@ -174,8 +174,8 @@
     }
 
     /* NAVIGATION TABS */
-    .nav-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
-    @media (min-width: 720px) { .nav-tabs { grid-template-columns: repeat(10, 1fr); } }
+    .nav-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    @media (min-width: 760px) { .nav-tabs { grid-template-columns: repeat(11, 1fr); } }
     .nav-tab {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 9px 4px; font-size: 16px; font-weight: 700; font-family: inherit;
@@ -538,6 +538,56 @@
       background: var(--amber-soft); border: 1px solid var(--amber-border);
       border-radius: 14px; padding: 11px 12px; margin: 10px 0 12px;
     }
+    .ot-dept-breakdown {
+      display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px;
+    }
+    .ot-dept-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--card-solid); border: 1px solid var(--amber-border);
+      color: var(--amber); border-radius: 999px; padding: 2px 9px;
+      font-size: 11px; font-weight: 800;
+    }
+
+    /* LABOR LAW INFO PAGE */
+    .law-hero {
+      background: var(--card-tint); border: 1px solid var(--border-accent);
+      border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .law-hero-title { font-size: 17px; font-weight: 900; letter-spacing: -0.02em; color: var(--text); }
+    .law-hero-sub { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    .law-cards-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; margin-bottom: 13px;
+    }
+    @media (max-width: 640px) { .law-cards-grid { grid-template-columns: 1fr; } }
+    .law-card {
+      background: var(--card-soft); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .law-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .law-card-title { font-size: 14px; font-weight: 900; color: var(--text); }
+    .law-pill {
+      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .law-pill.blue { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--border-accent); }
+    .law-pill.purple { background: rgba(139, 92, 246, 0.14); color: #7c3aed; border: 1px solid rgba(139, 92, 246, 0.32); }
+    [data-theme="dark"] .law-pill.purple { color: #c4b5fd; }
+    .law-pill.amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+    .law-pill.green { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
+    .law-list {
+      margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px;
+      font-size: 12.5px; color: var(--text);
+    }
+    .law-list li { display: flex; align-items: flex-start; gap: 7px; line-height: 1.45; }
+    .law-list li::before { content: "•"; color: var(--primary); font-weight: 900; flex-shrink: 0; }
+    .law-note-box {
+      background: var(--amber-soft); border: 1px solid var(--amber-border);
+      border-radius: 12px; padding: 10px 12px; font-size: 11.5px; color: var(--text); line-height: 1.5;
+    }
   </style>
 </head>
 <body>
@@ -584,6 +634,7 @@
       <button type="button" class="nav-tab" data-tab="expenses">🧾<span class="lbl" data-i18n="tabExpenses">Разходи</span></button>
       <button type="button" class="nav-tab" data-tab="shop">🛒<span class="lbl" data-i18n="tabShop">Пазар</span></button>
       <button type="button" class="nav-tab" data-tab="euwages">🇪🇺<span class="lbl" data-i18n="tabEuWages">МРЗ Европа</span></button>
+      <button type="button" class="nav-tab" data-tab="laborlaw">⚖️<span class="lbl" data-i18n="tabLaborLaw">Трудово право</span></button>
       <button type="button" class="nav-tab" data-tab="calc">🧮<span class="lbl" data-i18n="tabCalc">Калкулатор</span></button>
       <button type="button" class="nav-tab" data-tab="forecast">📈<span class="lbl" data-i18n="tabForecast">Прогнози</span></button>
       <button type="button" class="nav-tab" data-tab="goals">💎<span class="lbl" data-i18n="tabGoals">Цели</span></button>
@@ -917,6 +968,64 @@
       </div>
     </div>
 
+    <!-- TAB 5B: LABOR LAW & SHIFT RULES BY COUNTRY -->
+    <div id="tab-laborlaw" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="lawTitle">⚖️ Трудово право — Нормална смяна, Нощна &amp; Извънреден труд</span>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <select id="laborLawCountrySelect" class="pill-select" style="max-width:220px;" title="Избери държава">
+              <option value="CZ">🇨🇿 Чехия (Česko)</option>
+              <option value="BG">🇧🇬 България (EUR)</option>
+              <option value="DE">🇩🇪 Германия (Deutschland)</option>
+              <option value="SK">🇸🇰 Словакия (Slovensko)</option>
+              <option value="PL">🇵🇱 Полша (Polska)</option>
+              <option value="AT">🇦🇹 Австрия (Österreich)</option>
+              <option value="NL">🇳🇱 Нидерландия (Nederland)</option>
+              <option value="FR">🇫🇷 Франция (France)</option>
+              <option value="UK">🇬🇧 Великобритания (UK)</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="btnApplyCountryLawToProfile" data-i18n="lawApplyBtn">⚡ Приложи % в профила</button>
+          </div>
+        </div>
+
+        <div id="laborLawHero" class="law-hero"></div>
+        <div class="kpi-grid-4" id="laborLawKpiGrid"></div>
+        <div class="law-cards-grid" id="laborLawCardsGrid"></div>
+
+        <div class="card" style="background:var(--card-soft);border-color:var(--border-accent);margin-bottom:10px;">
+          <div class="card-title" style="margin-bottom:8px;">
+            <span id="lawCalcTitle">🧮 Бърз законов симулатор за избраната държава</span>
+          </div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div class="field">
+              <label id="lawCalcRateLbl">💰 Часова ставка (използва твоята или въведи друга)</label>
+              <input type="number" id="lawCalcRate" step="0.5" min="0" placeholder="напр. 10" />
+            </div>
+            <div class="field">
+              <label id="lawCalcHoursLbl">⏱️ Часове за симулация</label>
+              <input type="number" id="lawCalcHours" step="0.5" min="1" value="8" />
+            </div>
+          </div>
+          <div class="table-wrap" style="margin-top:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="lawThShiftType">Вид смяна / труд</th>
+                  <th data-i18n="lawThBonus">Законова добавка</th>
+                  <th data-i18n="lawThEffRate">Ефективна ставка / ч</th>
+                  <th data-i18n="lawThTotal">Общо за часовете</th>
+                </tr>
+              </thead>
+              <tbody id="lawCalcTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="law-note-box" id="laborLawDisclaimer"></div>
+      </div>
+    </div>
+
     <!-- TAB 6: CALCULATOR -->
     <div id="tab-calc" class="tab-pane hidden">
       <div class="card">
@@ -1123,10 +1232,10 @@
       <div class="ot-modal-box">
         <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--amber);cursor:pointer;">
           <input type="checkbox" id="editDayOtEnabled" />
-          <span>⚡ Извънреден труд за този ден (часове, смяна &amp; ставка)</span>
+          <span>⚡ Извънреден труд за този ден (часове, смяна, отдел &amp; ставка)</span>
         </label>
         <div id="editDayOtFields" class="hidden" style="margin-top:9px;">
-          <div class="grid-3" style="margin-bottom:7px;">
+          <div class="grid-2" style="margin-bottom:7px;">
             <div class="field"><label>⏱️ Часове ИТ</label><input type="number" id="editDayOtHours" step="0.5" min="0" placeholder="напр. 4" /></div>
             <div class="field">
               <label>🔄 Смяна ИТ</label>
@@ -1135,6 +1244,15 @@
                 <option value="2">2-ра Втора 🌆</option>
                 <option value="3">3-та Нощна 🌙</option>
               </select>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-bottom:7px;">
+            <div class="field">
+              <label>🏭 Отдел за ИТ</label>
+              <div style="display:flex;align-items:center;gap:5px;">
+                <select id="editDayOtDeptSelect" style="flex:1;"></select>
+                <button type="button" id="btnQuickAddOtDept" class="btn btn-primary btn-sm" title="Добави нов отдел" style="padding:8px 10px;font-size:14px;line-height:1;">+</button>
+              </div>
             </div>
             <div class="field"><label>💰 Ставка ИТ/ч (корекция)</label><input type="number" id="editDayOtRateCustom" step="0.5" min="0" placeholder="По подразбиране" /></div>
           </div>
@@ -1440,7 +1558,7 @@
 
       const FULL_I18N = {
         bg: {profEditBtn: "✏️ Данни ▾", profCollapseBtn: "🔼 Свий", profEmptyHint: "Натисни за въвеждане на данни...", lblMeLabel: "Аз", lblPartnerLabel: "Партньор", btnLinkAccounts: "🔗 Свържи акаунти", famLocalMode: "⚪ Локален режим (2 профила)", famConnectedStatus: "🟢 Свързани ({code})", famModalTitle: "👥 Свързване на 2 акаунта и Имена", famModalDesc: "Води смените и бюджета на 2 човека от един телефон или свържи 2 отделни телефона в реално време чрез общ код.", famNamesHeader: "✏️ Имена на профилите (Аз и Партньор)", btnSaveNames: "💾 Запази имената", famConnectedLbl: "✅ Свързана семейна стая (Код за споделяне):", btnCopy: "📋 Копирай", btnSync: "🔄 Синхронизирай", btnDisconnect: "🔌 Прекъсни", btnCreateRoom: "✨ Създай нов код за свързване", famOrEnterCode: "— ИЛИ ВЪВЕДИ КОДА НА ПАРТНЬОРА —", btnConnect: "🔗 Свържи", budgetSharedTitle: "👨‍👩‍👧 Общ бюджет", budgetMeTitle: "👤 Бюджет", budgetPartnerTitle: "👥 Бюджет", incomeLbl: "Приходи", expenseLbl: "Разходи", netLbl: "Остатък", btnClearFields: "🧹 Изчисти полетата", haveKeyTitle: "🔑 Вече имаш лицензен ключ? Въведи го тук:", phLicenseKey: "Напр. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Активирай PRO", orderKeyTitle: "Поръчай лицензен ключ:", btnOrderEmail: "✉️ Поръчка по Email", licModalTitle: "🔑 Активиране на PRO Лиценз", licModalDesc: "Въведи твоя офлайн лицензен ключ, за да отключиш касовите бележки (снимка/PDF), 12-месечните прогнози и неограничения достъп.", licModalLbl: "Лицензен ключ", licModalBtn: "✅ Отключи PRO версията", lblTxType: "Тип", optIncome: "💰 Приход (+)", optExpense: "💸 Разход (-)", optSaving: "💎 Спестяване", lblTxRepeat: "Повторение", optOnce: "Еднократно", optMonthly: "🔁 Всеки месец", lblTxAmount: "Сума", lblTxNote: "Описание", lblTxDate: "Дата", phTxNote: "Заплата / Наем / Ток / Храна", phGoalTitle: "Автомобил / Резерв", btnAddTx: "+ Запиши движение", kpiInc: "💰 Приходи", kpiExp: "💸 Разходи", kpiNetBal: "🏦 Чист баланс", noMovements: "Няма записани движения.", totalPrefix: "Общо", noExpenses: "Няма записани разходи.", receiptsLockMsg: "🔒 В безплатния тестов период качването и прегледът на снимки/PDF бележки са заключени. Активирай PRO ключ!", productsWord: "продукта", addToListBtn: "+ В списъка", shopListEmpty: "Списъкът за пазаруване е празен.", currPrefix: "Валута", hrShort: "ч", thCountry: "Държава", thGross: "Бруто / мес.", thNetMo: "Нето / мес. (оц.)", thNetHr: "Нето / час (оц.)", forecastLockMsg: "🔒 В безплатния тестов период 12-месечните прогнози са заключени. Активирай PRO ключ от таб „Покупка PRO“.", lblGoalTitle: "Име на целта", lblGoalTarget: "Целева сума", lblGoalSaved: "Събрани до момента", btnAddGoal: "+ Добави цел", noGoals: "Няма добавени цели.", oneTimeBadge: "еднокр.", plTrial1: "✓ 7 дни тест без регистрация", plTrial2: "✓ Смени, заплата, движения, калкулатор", plTrial3: "✕ Без бележки, прогнози, пазар, цели и архив", shopLockMsg: "🔒 В 7-дневния тестов период модул „Пазар“ е заключен. Активирай PRO ключ от таб „Покупка PRO“.", euLockMsg: "🔒 В 7-дневния тестов период справката за МРЗ в Европа е заключена. Активирай PRO ключ!", goalsLockMsg: "🔒 В 7-дневния тестов период модул „Цели“ е заключен. Активирай PRO ключ!", backupLockMsg: "🔒 В 7-дневния тестов период JSON архивът е заключен. Активирай PRO ключ!", perMonthBadge: "/ 30 дни", perYearBadge: "/ год.", pl1m1: "✓ Пълен PRO достъп за 30 дни", pl1m2: "✓ Бележки, прогнози, пазар, МРЗ и цели", pl1m3: "✓ JSON архив и ИИ обучение", pl1y1: "✓ Всички PRO функции за 365 дни", pl1y2: "✓ Неограничени бележки и ИИ прогнози", pl1y3: "✓ Приоритетни обновления", plLife1: "✓ Безсрочен доживотен PRO ключ", plLife2: "✓ Всички модули + бъдещи екстри завинаги", plLife3: "✓ Директна поддръжка по имейл", plSupp1: "✓ Всичко от PRO Lifetime", plSupp2: "✓ Приоритетни обновления", plSupp3: "✓ Директна поддръжка по имейл", countryCz: "📍 Чехия", supportLabel: "✉️ Поддръжка и лицензи:", gdprTitle: "GDPR и Защита на данните:", gdprBody: "Тази версия на ShiftNova AI работи изцяло офлайн на вашето устройство. Никакви лични данни, заплати или касови бележки не се изпращат към външни сървъри.", lblYear: "📆 Година", lblMonth: "🗓️ Месец", carBonusShort: "Бонус транспорт", rentShort: "Квартира / Наем", lblCarBonus: "🚗 Бонус транспорт / мес.", lblRate: "Нето ставка / час", lblHours: "Часове / смяна", lblWorkplace: "Фирма / Завод", lblDept: "Отдел по подразбиране", lblName: "Име", m01: "01 • Януари", m02: "02 • Февруари", m03: "03 • Март", m04: "04 • Април", m05: "05 • Май", m06: "06 • Юни", m07: "07 • Юли", m08: "08 • Август", m09: "09 • Септември", m10: "10 • Октомври", m11: "11 • Ноември", m12: "12 • Декември", yrSuffix: "г.", kpiWorked: "✅ Отработени", daysShort: "дни", hrsShort: "ч", kpiAdvances: "💵 Петъчни аванси", kpiNetSalary: "💰 Чиста заплата", weekLabel: "Седмица", autoFill: "⚡ Автоматично попълване", clearBtn: "Изчисти", lblWeekShift: "🔄 Смяна за седмицата", lblWeekDept: "🏭 Отдел за седмицата", shift1: "1-ва Първа ☀️", shift2: "2-ра Втора 🌆", shift3: "3-та Нощна 🌙", fridayAdvance: "Петъчен аванс", stOk: "ОК", stOff: "Неработен", stFree: "Свободен",
-          tabShifts: "Смени", tabMoney: "Движения", tabExpenses: "Разходи", tabShop: "Пазар", tabEuWages: "МРЗ Европа",
+          tabShifts: "Смени", tabMoney: "Движения", tabExpenses: "Разходи", tabShop: "Пазар", tabEuWages: "МРЗ Европа", tabLaborLaw: "Трудово право", lawTitle: "⚖️ Трудово право — Нормална смяна, Нощна & Извънреден труд", lawApplyBtn: "⚡ Приложи % в профила", lawThShiftType: "Вид смяна / труд", lawThBonus: "Законова добавка", lawThEffRate: "Ефективна ставка / ч", lawThTotal: "Общо за часовете",
           tabCalc: "Калкулатор", tabForecast: "Прогнози", tabGoals: "Цели", tabPricing: "Покупка PRO", tabContact: "Контакти",
           offlineBadge: "🔒 100% Локално на устройството (без сървър)",
           activateProBtn: "🔑 Активирай PRO ключ",
@@ -1476,7 +1594,7 @@
           contactTitle: "📩 Контакти & Поверителност"
         },
         cs: {profEditBtn: "✏️ Údaje ▾", profCollapseBtn: "🔼 Sbalit", profEmptyHint: "Klikněte pro zadání údajů...", lblMeLabel: "Já", lblPartnerLabel: "Partner", btnLinkAccounts: "🔗 Propojit účty", famLocalMode: "⚪ Lokální režim (2 profily)", famConnectedStatus: "🟢 Propojeno ({code})", famModalTitle: "👥 Propojení 2 účtů a Jména", famModalDesc: "Spravujte směny a rozpočet pro 2 osoby na jednom telefonu nebo propojte 2 telefony v reálném čase.", famNamesHeader: "✏️ Jména profilů (Já a Partner)", btnSaveNames: "💾 Uložit jména", famConnectedLbl: "✅ Propojená rodinná místnost (Kód):", btnCopy: "📋 Kopírovat", btnSync: "🔄 Synchronizovat", btnDisconnect: "🔌 Odpojit", btnCreateRoom: "✨ Vytvořit nový kód", famOrEnterCode: "— NEBO ZADEJTE KÓD PARTNERA —", btnConnect: "🔗 Propojit", budgetSharedTitle: "👨‍👩‍👧 Společný rozpočet", budgetMeTitle: "👤 Rozpočet", budgetPartnerTitle: "👥 Rozpočet", incomeLbl: "Příjmy", expenseLbl: "Výdaje", netLbl: "Zůstatek", btnClearFields: "🧹 Vymazat pole", haveKeyTitle: "🔑 Už máš licenční klíč? Zadej ho zde:", phLicenseKey: "Např. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Aktivovat PRO", orderKeyTitle: "Objednat licenční klíč:", btnOrderEmail: "✉️ Objednat e-mailem", licModalTitle: "🔑 Aktivace PRO licence", licModalDesc: "Zadej svůj offline licenční klíč pro odemknutí účtenek (foto/PDF), 12měsíčních prognóz a neomezeného přístupu.", licModalLbl: "Licenční klíč", licModalBtn: "✅ Odemknout PRO verzi", lblTxType: "Typ", optIncome: "💰 Příjem (+)", optExpense: "💸 Výdaj (-)", optSaving: "💎 Úspory", lblTxRepeat: "Opakování", optOnce: "Jednorázově", optMonthly: "🔁 Každý měsíc", lblTxAmount: "Částka", lblTxNote: "Popis", lblTxDate: "Datum", phTxNote: "Mzda / Nájem / Elektřina / Jídlo", phGoalTitle: "Auto / Rezerva", btnAddTx: "+ Uložit položku", kpiInc: "💰 Příjmy", kpiExp: "💸 Výdaje", kpiNetBal: "🏦 Čistý zůstatek", noMovements: "Žádné uložené pohyby.", totalPrefix: "Celkem", noExpenses: "Žádné uložené výdaje.", receiptsLockMsg: "🔒 Ve zkušební verzi je nahrávání a náhled účtenek uzamčen. Aktivujte PRO klíč!", productsWord: "produktů", addToListBtn: "+ Do seznamu", shopListEmpty: "Nákupní seznam je prázdný.", currPrefix: "Měna", hrShort: "hod", thCountry: "Země", thGross: "Hrubá / měs.", thNetMo: "Čistá / měs. (odhad)", thNetHr: "Čistá / hod. (odhad)", forecastLockMsg: "🔒 Ve zkušební verzi jsou 12měsíční prognózy uzamčeny. Aktivujte PRO klíč v záložce „Koupit PRO“.", lblGoalTitle: "Název cíle", lblGoalTarget: "Cílová částka", lblGoalSaved: "Naspořeno", btnAddGoal: "+ Přidat cíl", noGoals: "Žádné přidané cíle.", oneTimeBadge: "jednorázově", plTrial1: "✓ 7 dní test bez registrace", plTrial2: "✓ Směny, mzda, pohyby, kalkulačka", plTrial3: "✕ Bez účtenek, prognóz, nákupu, cílů a zálohy", shopLockMsg: "🔒 Ve zkušební verzi je modul Nákup uzamčen. Aktivujte PRO klíč!", euLockMsg: "🔒 Ve zkušební verzi jsou Minimální mzdy v EU uzamčeny. Aktivujte PRO klíč!", goalsLockMsg: "🔒 Ve zkušební verzi jsou Finanční cíle uzamčeny. Aktivujte PRO klíč!", backupLockMsg: "🔒 Ve zkušební verzi je Záloha (.json) uzamčena. Aktivujte PRO klíč!", perMonthBadge: "/ 30 dní", perYearBadge: "/ rok", pl1m1: "✓ Plný PRO přístup na 30 dní", pl1m2: "✓ Účtenky, prognózy, nákup, mzdy a cíle", pl1m3: "✓ JSON záloha a učení AI", pl1y1: "✓ Všechny PRO funkce na 365 dní", pl1y2: "✓ Neomezené účtenky a AI prognózy", pl1y3: "✓ Prioritní aktualizace", plLife1: "✓ Doživotní PRO licenční klíč", plLife2: "✓ Všechny moduly + budoucí funkce navždy", plLife3: "✓ Přímá e-mailová podpora", plSupp1: "✓ Vše z PRO Lifetime", plSupp2: "✓ Prioritní aktualizace", plSupp3: "✓ Přímá e-mailová podpora", countryCz: "📍 Česko", supportLabel: "✉️ Podpora a licence:", gdprTitle: "GDPR a ochrana dat:", gdprBody: "Tato verze ShiftNova AI běží 100% offline ve vašem zařízení. Žádná osobní data, mzdy ani účtenky se neposílají na externí servery.", lblYear: "📆 Rok", lblMonth: "🗓️ Měsíc", carBonusShort: "Dopravní bonus", rentShort: "Ubytování / Nájem", lblCarBonus: "🚗 Dopravní bonus / měs.", lblRate: "Čistá sazba / hod", lblHours: "Hodiny / směna", lblWorkplace: "Firma / Závod", lblDept: "Výchozí oddělení", lblName: "Jméno", m01: "01 • Leden", m02: "02 • Únor", m03: "03 • Březen", m04: "04 • Duben", m05: "05 • Květen", m06: "06 • Červen", m07: "07 • Červenec", m08: "08 • Srpen", m09: "09 • Září", m10: "10 • Říjen", m11: "11 • Listopad", m12: "12 • Prosinec", yrSuffix: "", kpiWorked: "✅ Odpracováno", daysShort: "dní", hrsShort: "h", kpiAdvances: "💵 Páteční zálohy", kpiNetSalary: "💰 Čistá mzda", weekLabel: "Týden", autoFill: "⚡ Automaticky vyplnit", clearBtn: "Vymazat", lblWeekShift: "🔄 Směna pro týden", lblWeekDept: "🏭 Oddělení pro týden", shift1: "1. Ranní ☀️", shift2: "2. Odpolední 🌆", shift3: "3. Noční 🌙", fridayAdvance: "Páteční záloha", stOk: "OK", stOff: "Volno", stFree: "Nepracovní",
-          tabShifts: "Směny", tabMoney: "Pohyby", tabExpenses: "Výdaje", tabShop: "Nákup", tabEuWages: "Min. mzdy EU",
+          tabShifts: "Směny", tabMoney: "Pohyby", tabExpenses: "Výdaje", tabShop: "Nákup", tabEuWages: "Min. mzdy EU", tabLaborLaw: "Zákoník práce", lawTitle: "⚖️ Pracovní právo — Běžná směna, Noční & Přesčasy", lawApplyBtn: "⚡ Použít % do profilu", lawThShiftType: "Typ směny / práce", lawThBonus: "Zákonný příplatek", lawThEffRate: "Efektivní sazba / hod", lawThTotal: "Celkem za hodiny",
           tabCalc: "Kalkulačka", tabForecast: "Prognózy", tabGoals: "Cíle", tabPricing: "Koupit PRO", tabContact: "Kontakty",
           offlineBadge: "🔒 100% Lokálně v zařízení (bez serveru)",
           activateProBtn: "🔑 Aktivovat PRO klíč",
@@ -1512,7 +1630,7 @@
           contactTitle: "📩 Kontakty & Soukromí"
         },
         en: {profEditBtn: "✏️ Edit ▾", profCollapseBtn: "🔼 Collapse", profEmptyHint: "Tap to enter profile & rate...", lblMeLabel: "Me", lblPartnerLabel: "Partner", btnLinkAccounts: "🔗 Link Accounts", famLocalMode: "⚪ Local mode (2 profiles)", famConnectedStatus: "🟢 Linked ({code})", famModalTitle: "👥 Link 2 Accounts & Names", famModalDesc: "Manage shifts and budgets for 2 people on one device or link 2 separate phones in real time with a shared code.", famNamesHeader: "✏️ Profile Names (Me & Partner)", btnSaveNames: "💾 Save Names", famConnectedLbl: "✅ Connected Family Room (Share Code):", btnCopy: "📋 Copy", btnSync: "🔄 Sync", btnDisconnect: "🔌 Disconnect", btnCreateRoom: "✨ Create New Sync Code", famOrEnterCode: "— OR ENTER PARTNER'S CODE —", btnConnect: "🔗 Connect", budgetSharedTitle: "👨‍👩‍👧 Shared Budget", budgetMeTitle: "👤 Budget", budgetPartnerTitle: "👥 Budget", incomeLbl: "Income", expenseLbl: "Expenses", netLbl: "Net", btnClearFields: "🧹 Clear fields", haveKeyTitle: "🔑 Already have a license key? Enter it here:", phLicenseKey: "E.g. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ Activate PRO", orderKeyTitle: "Order a license key:", btnOrderEmail: "✉️ Order via Email", licModalTitle: "🔑 Activate PRO License", licModalDesc: "Enter your offline license key to unlock receipts (photo/PDF), 12-month forecasts, and unlimited access.", licModalLbl: "License key", licModalBtn: "✅ Unlock PRO Version", lblTxType: "Type", optIncome: "💰 Income (+)", optExpense: "💸 Expense (-)", optSaving: "💎 Savings", lblTxRepeat: "Repeat", optOnce: "One-time", optMonthly: "🔁 Every month", lblTxAmount: "Amount", lblTxNote: "Description", lblTxDate: "Date", phTxNote: "Salary / Rent / Electricity / Food", phGoalTitle: "Car / Emergency Fund", btnAddTx: "+ Record movement", kpiInc: "💰 Income", kpiExp: "💸 Expenses", kpiNetBal: "🏦 Net balance", noMovements: "No recorded movements.", totalPrefix: "Total", noExpenses: "No recorded expenses.", receiptsLockMsg: "🔒 During the free trial, uploading and viewing receipt photos/PDFs is locked. Activate a PRO key!", productsWord: "products", addToListBtn: "+ To list", shopListEmpty: "Shopping list is empty.", currPrefix: "Currency", hrShort: "hr", thCountry: "Country", thGross: "Gross / mo.", thNetMo: "Net / mo. (est.)", thNetHr: "Net / hr. (est.)", forecastLockMsg: "🔒 During the free trial, 12-month forecasts are locked. Activate a PRO key in the “Buy PRO” tab.", lblGoalTitle: "Goal name", lblGoalTarget: "Target amount", lblGoalSaved: "Saved so far", btnAddGoal: "+ Add goal", noGoals: "No goals added yet.", oneTimeBadge: "one-time", plTrial1: "✓ 7-day trial with no sign-up", plTrial2: "✓ Shifts, wages, movements, calculator", plTrial3: "✕ No receipts, forecasts, market, goals & backup", shopLockMsg: "🔒 During the 7-day free trial, the Market (300 items + AI basket) is locked. Activate a PRO key!", euLockMsg: "🔒 During the 7-day free trial, EU Minimum Wages is locked. Activate a PRO key!", goalsLockMsg: "🔒 During the 7-day free trial, Personal Financial Goals is locked. Activate a PRO key!", backupLockMsg: "🔒 During the 7-day free trial, JSON Backup & Transfer is locked. Activate a PRO key!", perMonthBadge: "/ 30 days", perYearBadge: "/ year", pl1m1: "✓ Full PRO access for 30 days", pl1m2: "✓ Receipts, forecasts, market, EU wages & goals", pl1m3: "✓ JSON backup & AI training", pl1y1: "✓ All PRO features for 365 days", pl1y2: "✓ Unlimited receipts & AI forecasts", pl1y3: "✓ Priority updates", plLife1: "✓ Unlimited lifetime PRO key", plLife2: "✓ All modules + future upgrades forever", plLife3: "✓ Direct email support", plSupp1: "✓ Everything in PRO Lifetime", plSupp2: "✓ Priority updates", plSupp3: "✓ Direct email support", countryCz: "📍 Czechia", supportLabel: "✉️ Support & licenses:", gdprTitle: "GDPR & Data Privacy:", gdprBody: "This edition of ShiftNova AI runs completely offline on your device. No personal data, wages, or receipts are sent to external servers.", lblYear: "📆 Year", lblMonth: "🗓️ Month", carBonusShort: "Transport bonus", rentShort: "Housing / Rent", lblCarBonus: "🚗 Transport bonus / mo.", lblRate: "Net rate / hour", lblHours: "Hours / shift", lblWorkplace: "Company / Plant", lblDept: "Default Department", lblName: "Name", m01: "01 • January", m02: "02 • February", m03: "03 • March", m04: "04 • April", m05: "05 • May", m06: "06 • June", m07: "07 • July", m08: "08 • August", m09: "09 • September", m10: "10 • October", m11: "11 • November", m12: "12 • December", yrSuffix: "", kpiWorked: "✅ Worked", daysShort: "days", hrsShort: "h", kpiAdvances: "💵 Friday advances", kpiNetSalary: "💰 Net salary", weekLabel: "Week", autoFill: "⚡ Auto-fill", clearBtn: "Clear", lblWeekShift: "🔄 Shift for week", lblWeekDept: "🏭 Department for week", shift1: "1st Morning ☀️", shift2: "2nd Afternoon 🌆", shift3: "3rd Night 🌙", fridayAdvance: "Friday advance", stOk: "OK", stOff: "Off", stFree: "Free",
-          tabShifts: "Shifts", tabMoney: "Movements", tabExpenses: "Expenses", tabShop: "Market", tabEuWages: "EU Min Wages",
+          tabShifts: "Shifts", tabMoney: "Movements", tabExpenses: "Expenses", tabShop: "Market", tabEuWages: "EU Min Wages", tabLaborLaw: "Labor Law", lawTitle: "⚖️ Labor Law — Normal Shift, Night Shift & Overtime", lawApplyBtn: "⚡ Apply % to Profile", lawThShiftType: "Shift / Work Type", lawThBonus: "Statutory Bonus", lawThEffRate: "Effective Rate / hr", lawThTotal: "Total for Hours",
           tabCalc: "Calculator", tabForecast: "Forecasts", tabGoals: "Goals", tabPricing: "Buy PRO", tabContact: "Contacts",
           offlineBadge: "🔒 100% Local on device (no server)",
           activateProBtn: "🔑 Activate PRO Key",
@@ -1548,7 +1666,7 @@
           contactTitle: "📩 Contacts & Privacy"
         },
         de: {profEditBtn: "✏️ Daten ▾", profCollapseBtn: "🔼 Einklappen", profEmptyHint: "Tippen zum Eingeben der Daten...", lblMeLabel: "Ich", lblPartnerLabel: "Partner", btnLinkAccounts: "🔗 Konten verknüpfen", famLocalMode: "⚪ Lokaler Modus (2 Profile)", famConnectedStatus: "🟢 Verbunden ({code})", famModalTitle: "👥 2 Konten verknüpfen & Namen", famModalDesc: "Verwalte Schichten und Budgets für 2 Personen auf einem Gerät oder verknüpfe 2 Smartphones in Echtzeit.", famNamesHeader: "✏️ Profilnamen (Ich & Partner)", btnSaveNames: "💾 Namen speichern", famConnectedLbl: "✅ Verbundener Familienraum (Code):", btnCopy: "📋 Kopieren", btnSync: "🔄 Synchronisieren", btnDisconnect: "🔌 Trennen", btnCreateRoom: "✨ Neuen Code erstellen", famOrEnterCode: "— ODER PARTNER-CODE EINGEBEN —", btnConnect: "🔗 Verbinden", budgetSharedTitle: "👨‍👩‍👧 Gemeinsames Budget", budgetMeTitle: "👤 Budget", budgetPartnerTitle: "👥 Budget", incomeLbl: "Einnahmen", expenseLbl: "Ausgaben", netLbl: "Netto", btnClearFields: "🧹 Felder leeren", haveKeyTitle: "🔑 Du hast bereits einen Lizenzschlüssel? Gib ihn hier ein:", phLicenseKey: "Z. B. SNPRO-LIFE-XXXX-XXXXXX", btnActivateProNow: "✅ PRO aktivieren", orderKeyTitle: "Lizenzschlüssel bestellen:", btnOrderEmail: "✉️ Per E-Mail bestellen", licModalTitle: "🔑 PRO-Lizenz aktivieren", licModalDesc: "Gib deinen Offline-Lizenzschlüssel ein, um Belege (Foto/PDF), 12-Monats-Prognosen und unbegrenzten Zugriff freizuschalten.", licModalLbl: "Lizenzschlüssel", licModalBtn: "✅ PRO-Version freischalten", lblTxType: "Typ", optIncome: "💰 Einnahme (+)", optExpense: "💸 Ausgabe (-)", optSaving: "💎 Sparen", lblTxRepeat: "Wiederholung", optOnce: "Einmalig", optMonthly: "🔁 Jeden Monat", lblTxAmount: "Betrag", lblTxNote: "Beschreibung", lblTxDate: "Datum", phTxNote: "Gehalt / Miete / Strom / Lebensmittel", phGoalTitle: "Auto / Rücklage", btnAddTx: "+ Buchung speichern", kpiInc: "💰 Einnahmen", kpiExp: "💸 Ausgaben", kpiNetBal: "🏦 Nettosaldo", noMovements: "Keine Buchungen vorhanden.", totalPrefix: "Gesamt", noExpenses: "Keine Ausgaben vorhanden.", receiptsLockMsg: "🔒 Im kostenlosen Testzeitraum sind Upload und Ansicht von Belegen/PDFs gesperrt. Aktiviere einen PRO-Schlüssel!", productsWord: "Produkte", addToListBtn: "+ Zur Liste", shopListEmpty: "Einkaufsliste ist leer.", currPrefix: "Währung", hrShort: "Std", thCountry: "Land", thGross: "Brutto / Mon.", thNetMo: "Netto / Mon. (ca.)", thNetHr: "Netto / Std. (ca.)", forecastLockMsg: "🔒 Im kostenlosen Testzeitraum sind 12-Monats-Prognosen gesperrt. Aktiviere einen PRO-Schlüssel im Tab „PRO kaufen“.", lblGoalTitle: "Zielname", lblGoalTarget: "Zielbetrag", lblGoalSaved: "Bisher gespart", btnAddGoal: "+ Ziel hinzufügen", noGoals: "Noch keine Ziele hinzugefügt.", oneTimeBadge: "einmalig", plTrial1: "✓ 7 Tage Test ohne Registrierung", plTrial2: "✓ Schichten, Lohn, Bewegungen, Rechner", plTrial3: "✕ Ohne Belege, Prognosen, Markt, Ziele & Backup", shopLockMsg: "🔒 In der Testphase ist der Markt gesperrt. Aktivieren Sie einen PRO-Schlüssel!", euLockMsg: "🔒 In der Testphase sind EU-Mindestlöhne gesperrt. Aktivieren Sie einen PRO-Schlüssel!", goalsLockMsg: "🔒 In der Testphase sind Finanzziele gesperrt. Aktivieren Sie einen PRO-Schlüssel!", backupLockMsg: "🔒 In der Testphase ist das JSON-Backup gesperrt. Aktivieren Sie einen PRO-Schlüssel!", perMonthBadge: "/ 30 Tage", perYearBadge: "/ Jahr", pl1m1: "✓ Voller PRO-Zugang für 30 Tage", pl1m2: "✓ Belege, Prognosen, Markt, Mindestlöhne & Ziele", pl1m3: "✓ JSON-Backup & KI-Training", pl1y1: "✓ Alle PRO-Funktionen für 365 Tage", pl1y2: "✓ Unbegrenzte Belege & KI-Prognosen", pl1y3: "✓ Prioritäts-Updates", plLife1: "✓ Lebenslanger PRO-Lizenzschlüssel", plLife2: "✓ Alle Module + zukünftige Updates für immer", plLife3: "✓ Direkter E-Mail-Support", plSupp1: "✓ Alles aus PRO Lifetime", plSupp2: "✓ Prioritäts-Updates", plSupp3: "✓ Direkter E-Mail-Support", countryCz: "📍 Tschechien", supportLabel: "✉️ Support & Lizenzen:", gdprTitle: "DSGVO & Datenschutz:", gdprBody: "Diese Version von ShiftNova AI läuft vollständig offline auf deinem Gerät. Es werden keine persönlichen Daten, Löhne oder Belege an externe Server gesendet.", lblYear: "📆 Jahr", lblMonth: "🗓️ Monat", carBonusShort: "Fahrtbonus", rentShort: "Wohnung / Miete", lblCarBonus: "🚗 Fahrtbonus / Mon.", lblRate: "Netto / Stunde", lblHours: "Stunden / Schicht", lblWorkplace: "Firma / Werk", lblDept: "Standardabteilung", lblName: "Name", m01: "01 • Januar", m02: "02 • Februar", m03: "03 • März", m04: "04 • April", m05: "05 • Mai", m06: "06 • Juni", m07: "07 • Juli", m08: "08 • August", m09: "09 • September", m10: "10 • Oktober", m11: "11 • November", m12: "12 • Dezember", yrSuffix: "", kpiWorked: "✅ Gearbeitet", daysShort: "Tage", hrsShort: "Std.", kpiAdvances: "💵 Freitagsvorschüsse", kpiNetSalary: "💰 Nettolohn", weekLabel: "Woche", autoFill: "⚡ Automatisch füllen", clearBtn: "Löschen", lblWeekShift: "🔄 Schicht für Woche", lblWeekDept: "🏭 Abteilung für Woche", shift1: "1. Frühschicht ☀️", shift2: "2. Spätschicht 🌆", shift3: "3. Nachtschicht 🌙", fridayAdvance: "Freitagsvorschuss", stOk: "OK", stOff: "Frei", stFree: "Offen",
-          tabShifts: "Schichten", tabMoney: "Umsätze", tabExpenses: "Ausgaben", tabShop: "Markt", tabEuWages: "EU-Mindestlohn",
+          tabShifts: "Schichten", tabMoney: "Umsätze", tabExpenses: "Ausgaben", tabShop: "Markt", tabEuWages: "EU-Mindestlohn", tabLaborLaw: "Arbeitsrecht", lawTitle: "⚖️ Arbeitsrecht — Normalschicht, Nachtarbeit & Überstunden", lawApplyBtn: "⚡ % im Profil übernehmen", lawThShiftType: "Schicht / Arbeitsart", lawThBonus: "Gesetzl. Zuschlag", lawThEffRate: "Effektivsatz / Std", lawThTotal: "Gesamt für Stunden",
           tabCalc: "Rechner", tabForecast: "Prognosen", tabGoals: "Ziele", tabPricing: "PRO Kaufen", tabContact: "Kontakte",
           offlineBadge: "🔒 100% Lokal auf dem Gerät (kein Server)",
           activateProBtn: "🔑 PRO-Schlüssel aktivieren",
@@ -1753,6 +1871,7 @@
           fcRolloverMode: "auto",
           fcManualCarryEur: 0,
           euWageCurr: "EUR",
+          lawCountry: "CZ",
           weekConfigs: {},
           monthOtAdjustEur: {},
           departments: [],
@@ -2424,6 +2543,7 @@
         document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + tab));
         if (tab === "forecast") renderForecast();
         if (tab === "euwages") renderEuWages();
+        if (tab === "laborlaw") renderLaborLaw();
         if (tab === "expenses") renderExpenses();
       });
 
@@ -2828,6 +2948,7 @@
         const weeks = [];
         let cur = [], workedDays = 0, otDays = 0, offDays = 0, hrsTotal = 0, regHrsTotal = 0, otHrsTotal = 0;
         let basePayEur = 0, premiumsEur = 0, otPayEur = 0, nightDays = 0, weekendDays = 0;
+        const otByDept = {};
 
         for (let d = 1; d <= daysInMonth; d++) {
           const dt = new Date(y, m - 1, d);
@@ -2845,7 +2966,11 @@
             basePayEur += dayPay.basePay;
             premiumsEur += dayPay.premiumTotal;
             otPayEur += dayPay.otPay;
-            if (dayPay.otHours > 0) otDays++;
+            if (dayPay.otHours > 0) {
+              otDays++;
+              const otDeptKey = (rec.otDept || rec.dept || "").trim() || "Без отдел";
+              otByDept[otDeptKey] = (otByDept[otDeptKey] || 0) + dayPay.otHours;
+            }
             if (dayPay.isNight) nightDays++;
             if (dayPay.isWeekend) weekendDays++;
           } else if (rec && rec.status === "off") {
@@ -2875,7 +3000,7 @@
         return {
           ymStr, weeks, workedDays, otDays, offDays, daysInMonth, hrsTotal, regHrsTotal, otHrsTotal,
           basePayEur, premiumsEur, otPayEur, otAdjustEur, otTotalPayEur, workPayEur, nightDays, weekendDays,
-          carExtraEur, advancesEur, rentDeductEur, netSalaryEur
+          otByDept, carExtraEur, advancesEur, rentDeductEur, netSalaryEur
         };
       }
 
@@ -3028,6 +3153,7 @@
                 <span><input type="number" id="inpOtAdjustMonth" value="${dispOtAdj}" step="5" /> ${cur.symbol}</span>
               </div>
             </div>
+            ${Object.keys(met.otByDept || {}).length ? `<div class="ot-dept-breakdown"><span style="font-size:11px;font-weight:800;color:var(--muted);align-self:center;">🏭 ИТ по отдели:</span>${Object.entries(met.otByDept).map(([dn, hrs]) => `<span class="ot-dept-badge">🏭 ${escapeHtml(dn)}: ${hrs.toFixed(1)} ч</span>`).join("")}</div>` : ""}
           `;
         }
 
@@ -3102,8 +3228,10 @@
                 const h = isWorked && it.dayPay ? it.dayPay.h : (prof.hours || 0);
                 const shNum = it.rec ? String(it.rec.shift || wcfg.shift || "1") : String(wcfg.shift || "1");
                 const shLabel = n => n === "3" ? "🌙 3-та" : (n === "2" ? "🌆 2-ра" : "☀️ 1-ва");
+                const otDeptName = (it.rec && it.rec.otDept) ? it.rec.otDept : "";
+                const otDeptBadgeTxt = otDeptName ? ` • 🏭 ${escapeHtml(otDeptName)}` : "";
                 const otInfoTag = (isWorked && it.dayPay && it.dayPay.otHours > 0)
-                  ? `<span class="ot-tag-pill">⚡ ИТ ${it.dayPay.otHours}ч (${shLabel(String(it.dayPay.otShift))}) • +${formatMoney(it.dayPay.otPay)}</span>`
+                  ? `<span class="ot-tag-pill">⚡ ИТ ${it.dayPay.otHours}ч (${shLabel(String(it.dayPay.otShift))}${otDeptBadgeTxt}) • +${formatMoney(it.dayPay.otPay)}</span>`
                   : "";
                 const premTags = [];
                 if (isOk && it.dayPay) {
@@ -3210,8 +3338,10 @@
           document.getElementById("editDayHours").value = rec.hours !== undefined ? rec.hours : (Number(st.profile.hours) || 8);
 
           const curD = rec.dept || st.profile.dept || "";
-          const allD = Array.from(new Set([...getDepartments(), curD].filter(Boolean)));
+          const curOtD = rec.otDept !== undefined ? rec.otDept : (initStatus === "ot" ? curD : "");
+          const allD = Array.from(new Set([...getDepartments(), curD, curOtD].filter(Boolean)));
           document.getElementById("editDayDeptSelect").innerHTML = `<option value="">— Избери отдел —</option>` + allD.map(d => `<option value="${escapeHtml(d)}" ${d === curD ? "selected" : ""}>🏭 ${escapeHtml(d)}</option>`).join("");
+          document.getElementById("editDayOtDeptSelect").innerHTML = `<option value="">— Същият отдел / Без —</option>` + allD.map(d => `<option value="${escapeHtml(d)}" ${d === curOtD ? "selected" : ""}>🏭 ${escapeHtml(d)}</option>`).join("");
 
           const otOn = !!otQuick || initStatus === "ot" || !!rec.otEnabled || Number(rec.otHours || 0) > 0;
           document.getElementById("editDayOtEnabled").checked = otOn;
@@ -3253,15 +3383,36 @@
         const customRateRaw = document.getElementById("editDayOtRateCustom").value.trim();
         const effRateEur = customRateRaw ? toBaseEur(customRateRaw) : getEffectiveOtRateEur(st.profile);
         const otPayEur = otHrs * effRateEur;
+        const otDeptSel = document.getElementById("editDayOtDeptSelect");
+        const otDeptChosen = otDeptSel ? otDeptSel.value.trim() : "";
+        const otDeptTxt = otDeptChosen ? ` • 🏭 ${otDeptChosen}` : "";
         const prevEl = document.getElementById("editDayOtPreview");
         if (prevEl) {
           prevEl.textContent = otHrs > 0
-            ? `💰 Извънреден труд за деня: ${otHrs} ч × ${formatMoney(effRateEur)}/ч = +${formatMoney(otPayEur)}`
-            : `💡 Въведи часове извънреден труд (ставка: ${formatMoney(effRateEur)}/ч)`;
+            ? `💰 Извънреден труд: ${otHrs} ч × ${formatMoney(effRateEur)}/ч = +${formatMoney(otPayEur)}${otDeptTxt}`
+            : `💡 Въведи часове извънреден труд (ставка: ${formatMoney(effRateEur)}/ч)${otDeptTxt}`;
         }
       }
 
-      ["editDayStatus", "editDayOtEnabled", "editDayOtHours", "editDayOtShift", "editDayOtRateCustom"].forEach(id => {
+      document.getElementById("btnQuickAddOtDept").addEventListener("click", () => {
+        const entered = prompt("🏭 Въведи име на отдел за извънредния труд (напр. Paint Shop, Assembly, Logistics):");
+        if (!entered || !entered.trim()) return;
+        const clean = entered.trim();
+        const st = getPersonStore();
+        if (!Array.isArray(st.departments)) st.departments = [];
+        if (!st.departments.includes(clean)) st.departments.push(clean);
+        saveState();
+        const regSel = document.getElementById("editDayDeptSelect");
+        const otSel = document.getElementById("editDayOtDeptSelect");
+        const prevReg = regSel.value;
+        const allD = Array.from(new Set([...getDepartments(), prevReg, clean].filter(Boolean)));
+        regSel.innerHTML = `<option value="">— Избери отдел —</option>` + allD.map(d => `<option value="${escapeHtml(d)}" ${d === prevReg ? "selected" : ""}>🏭 ${escapeHtml(d)}</option>`).join("");
+        otSel.innerHTML = `<option value="">— Същият отдел / Без —</option>` + allD.map(d => `<option value="${escapeHtml(d)}" ${d === clean ? "selected" : ""}>🏭 ${escapeHtml(d)}</option>`).join("");
+        syncEditDayOtUi();
+        showToast("✅ Отделът „" + clean + "“ е добавен и избран за ИТ!");
+      });
+
+      ["editDayStatus", "editDayOtEnabled", "editDayOtHours", "editDayOtShift", "editDayOtDeptSelect", "editDayOtRateCustom"].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
           el.addEventListener("change", syncEditDayOtUi);
@@ -3281,6 +3432,10 @@
         const otEnabled = status !== "off" && (status === "ot" || document.getElementById("editDayOtEnabled").checked);
         const otHours = otEnabled ? (parseFloat(document.getElementById("editDayOtHours").value) || 0) : 0;
         const otShift = document.getElementById("editDayOtShift").value || "1";
+        const otDeptVal = otEnabled ? (document.getElementById("editDayOtDeptSelect").value.trim() || "") : "";
+        if (otDeptVal && !getDepartments().includes(otDeptVal)) {
+          st.departments = [...getDepartments(), otDeptVal];
+        }
         const otRateRaw = document.getElementById("editDayOtRateCustom").value.trim();
         const otRateEur = (otEnabled && otRateRaw && parseFloat(otRateRaw) > 0) ? toBaseEur(otRateRaw) : "";
 
@@ -3288,10 +3443,11 @@
           status,
           shift: document.getElementById("editDayShift").value,
           hours: status === "ot" ? 0 : (parseFloat(document.getElementById("editDayHours").value) || 8),
-          dept: deptVal,
+          dept: status === "ot" ? (deptVal || otDeptVal) : deptVal,
           otEnabled: otEnabled && otHours > 0,
           otHours,
           otShift,
+          otDept: otEnabled && otHours > 0 ? otDeptVal : "",
           otRateEur
         };
         saveState(); document.getElementById("editDayModal").classList.remove("open"); renderAll();
@@ -3376,7 +3532,7 @@
         const cur = getCurrencyObj();
         const mult = cur.rateFromEur;
         const rows = [
-          ["Дата", "Статус", "Смяна", "Отдел", "Ред. часове", "ИТ часове", "ИТ смяна", `Основна (${cur.code})`, `Извънреден труд (${cur.code})`, `Нощ/Уик (${cur.code})`, `Общо (${cur.code})`]
+          ["Дата", "Статус", "Смяна", "Отдел", "Ред. часове", "ИТ часове", "ИТ смяна", "Отдел ИТ", `Основна (${cur.code})`, `Извънреден труд (${cur.code})`, `Нощ/Уик (${cur.code})`, `Общо (${cur.code})`]
         ];
         met.weeks.forEach(wk => wk.forEach(it => {
           if (!it.rec) return;
@@ -3389,6 +3545,7 @@
             dp.regHours,
             dp.otHours,
             dp.otHours > 0 ? dp.otShift : "",
+            dp.otHours > 0 ? (it.rec.otDept || it.rec.dept || "") : "",
             (dp.basePay * mult).toFixed(2),
             (dp.otPay * mult).toFixed(2),
             (dp.premiumTotal * mult).toFixed(2),
@@ -3396,7 +3553,7 @@
           ]);
         }));
         rows.push([]);
-        rows.push(["ОБОБЩЕНИЕ", `${String(m).padStart(2,"0")}.${y}`, "", "", met.regHrsTotal.toFixed(1), met.otHrsTotal.toFixed(1), "", (met.basePayEur * mult).toFixed(2), (met.otTotalPayEur * mult).toFixed(2), (met.premiumsEur * mult).toFixed(2), (met.workPayEur * mult).toFixed(2)]);
+        rows.push(["ОБОБЩЕНИЕ", `${String(m).padStart(2,"0")}.${y}`, "", "", met.regHrsTotal.toFixed(1), met.otHrsTotal.toFixed(1), "", "", (met.basePayEur * mult).toFixed(2), (met.otTotalPayEur * mult).toFixed(2), (met.premiumsEur * mult).toFixed(2), (met.workPayEur * mult).toFixed(2)]);
         rows.push(["Транспорт бонус (+)", "", "", "", "", "", "", (met.carExtraEur * mult).toFixed(2)]);
         rows.push(["Петъчни аванси (-)", "", "", "", "", "", "", (-met.advancesEur * mult).toFixed(2)]);
         rows.push(["Наем (-)", "", "", "", "", "", "", (-met.rentDeductEur * mult).toFixed(2)]);
@@ -3432,7 +3589,7 @@
           return `<tr>
             <td>${it.dateStr}</td>
             <td>${shTxt}</td>
-            <td>${escapeHtml(it.rec.dept || "-")}</td>
+            <td>${it.rec.status === "ot" ? ("⚡ " + escapeHtml(it.rec.otDept || it.rec.dept || "-")) : (escapeHtml(it.rec.dept || "-") + (dp.otHours > 0 && it.rec.otDept && it.rec.otDept !== it.rec.dept ? " / ⚡ " + escapeHtml(it.rec.otDept) : ""))}</td>
             <td>${dp.h} ч</td>
             <td>${formatMoney(dp.basePay)}</td>
             <td>${dp.otPay > 0 ? "+" + formatMoney(dp.otPay) : "—"}</td>
@@ -4224,6 +4381,556 @@
         }).join("");
       }
 
+      const LABOR_LAW_DB = {
+        CZ: {
+          flag: "🇨🇿",
+          name: "Чехия (Česká republika)",
+          lawTitle: "Zákoník práce (закон № 262/2006 Sb.) • Актуално 2026",
+          normalKpi: "40 ч/седм. (37.5 ч при 3 смени)",
+          nightKpi: "22:00–06:00 • мин. +10%",
+          overtimeKpi: "мин. +25% • до 150 ч/год.",
+          weekendKpi: "Сб/Нд +10% • Празник +100%",
+          applyPct: { night: 10, weekend: 10, overtime: 25, holiday: 100 },
+          normalShift: {
+            pill: "37.5 – 40 ч/седм.",
+            items: [
+              "<b>1-сменен режим:</b> 40 часа седмично (8 ч/ден).",
+              "<b>2-сменен режим:</b> 38.75 часа седмично (7.75 ч/ден).",
+              "<b>3-сменен и непрекъснат режим:</b> 37.5 часа седмично (7.5 ч/ден).",
+              "<b>Макс. смяна:</b> до 12 часа на смяна.",
+              "<b>Почивка за хранене:</b> мин. 30 мин. най-късно след 6 ч работа (неплатена, освен при непрекъснат процес).",
+              "<b>Почивки между смени:</b> мин. 11 ч дневна почивка и мин. 35 ч непрекъсната седмична почивка.",
+              "<b>Платен отпуск:</b> минимум 4 седмици (20 дни) годишно."
+            ]
+          },
+          nightShift: {
+            pill: "22:00 – 06:00 • +10%",
+            items: [
+              "<b>Нощен интервал:</b> от 22:00 до 06:00 ч.",
+              "<b>Законов минимум:</b> най-малко <b>+10%</b> от средното часово възнаграждение (много заводи/КТД дават 15%–20%).",
+              "<b>Продължителност:</b> средно до 8 часа за 24 ч в период от 26 седмици.",
+              "<b>Медицински преглед:</b> задължителен профилактичен преглед за сметка на работодателя преди и по време на нощен труд.",
+              "<b>Натрупване:</b> нощната добавка се начислява отделно и се събира с добавките за уикенд, празник и извънреден труд."
+            ]
+          },
+          overtime: {
+            pill: "мин. +25% или отпуск",
+            items: [
+              "<b>Законов минимум:</b> основна заплата + най-малко <b>+25%</b> от средното възнаграждение (или платен компенсаторен отпуск / náhradní volno до 3 мес. по споразумение).",
+              "<b>Нареден ИТ от работодател:</b> макс. <b>8 ч/седмица</b> и <b>150 ч/година</b> (само по сериозни производствени причини).",
+              "<b>Със съгласие на работника:</b> общо средно до 8 ч/седм. за 26 седмици (до 52 седм. при КТД), т.е. ~416 ч/год.",
+              "<b>Забрана:</b> не може да се нарежда на бременни, непълнолетни и родители на дете под 1 г. без съгласие."
+            ]
+          },
+          weekendHoliday: {
+            pill: "Сб/Нд +10% • Празн. +100%",
+            items: [
+              "<b>Събота и Неделя:</b> най-малко <b>+10%</b> от средното възнаграждение (често 25%–50% по фирмени правила).",
+              "<b>Официален празник (Svátek):</b> платен компенсаторен ден почивка или по споразумение добавка <b>+100%</b> (двойно заплащане).",
+              "<b>Натрупване на добавки:</b> при ИТ през нощта в събота/неделя се сумират всички: +25% ИТ + 10% нощна + 10% уикенд = <b>+45%</b>!",
+              "<b>График предварително:</b> работодателят е длъжен да обяви писмения график поне <b>2 седмици предварително</b>.",
+              "<b>Агенционна работа:</b> агенционните служители имат право на равни условия и добавки с кменовите служители."
+            ]
+          },
+          disclaimer: "⚖️ Ориентировъчна справка по чешкия Zákoník práce (2026). Посочените проценти са законовите минимуми върху средното брутно възнаграждение (průměrný výdělek). Твоят трудов договор или колективен договор (kolektivní smlouva) може да предвижда по-високи добавки."
+        },
+        BG: {
+          flag: "🇧🇬",
+          name: "България (Кодекс на труда)",
+          lawTitle: "Кодекс на труда (КТ) & НСОРЗ • Актуално 2026 (EUR)",
+          normalKpi: "40 ч/седм. (8 ч/ден)",
+          nightKpi: "22:00–06:00 • 0.93 €/ч (7ч норма)",
+          overtimeKpi: "+50% раб. / +75% уик. / +100% пр.",
+          weekendKpi: "Уикенд +75% • Празник +100%",
+          applyPct: { night: 15, weekend: 75, overtime: 50, holiday: 100 },
+          normalShift: {
+            pill: "40 ч/седм. • 8 ч/ден",
+            items: [
+              "<b>Нормална смяна:</b> 8 часа дневно при 5-дневна работна седмица (40 ч/седм.).",
+              "<b>Сумирано изчисляване (СИРВ):</b> макс. 12 ч смяна и до 56 ч седмично.",
+              "<b>Почивка за хранене:</b> минимум 30 мин. (не влиза в работното време).",
+              "<b>Междудневна и седмична почивка:</b> мин. 12 ч между смени и 48 ч непрекъсната седмична почивка (36 ч при смени).",
+              "<b>Платен годишен отпуск:</b> минимум 20 работни дни."
+            ]
+          },
+          nightShift: {
+            pill: "22:00 – 06:00 • 0.93 €/ч",
+            items: [
+              "<b>Нощен интервал:</b> от 22:00 до 06:00 ч. (нормална продължителност 7 ч / 35 ч седмично).",
+              "<b>Законов минимум (2026):</b> поне 0.15% от МРЗ (620.20 €) = <b>0.93 € на нощен час</b> (не по-малко от 0.51 €).",
+              "<b>Коефициент 1.143:</b> при сумирано отчитане (4+ нощни часа в смяна) нощните часове се превръщат в дневни с коефициент 8/7 = <b>1.143</b>.",
+              "<b>Безплатна храна / ободряващи напитки:</b> работодателят осигурява топла храна и напитки при нощен труд."
+            ]
+          },
+          overtime: {
+            pill: "+50% / +75% / +100%",
+            items: [
+              "<b>Работен ден:</b> най-малко <b>+50%</b> увеличение (чл. 262 КТ).",
+              "<b>Почивен ден (Сб/Нд):</b> най-малко <b>+75%</b> увеличение.",
+              "<b>Официален празник:</b> най-малко <b>+100%</b> увеличение (освен двойната надница за празник).",
+              "<b>Годишен лимит:</b> до <b>150 часа</b> (до 300 ч с отраслов КТД); макс. 30 ч дневен или 20 ч нощен труд на месец."
+            ]
+          },
+          weekendHoliday: {
+            pill: "Празник мин. двойно",
+            items: [
+              "<b>Работа на официален празник:</b> заплаща се най-малко в <b>двоен размер (+100%)</b>, дори по график.",
+              "<b>Извънреден труд на празник:</b> двойна ставка + 100% за извънреден труд.",
+              "<b>Почивка след уикенд ИТ:</b> при работа и в двата почивни дни се полага 24 ч непрекъсната почивка следващата седмица.",
+              "<b>Забрана за ИТ:</b> непълнолетни, бременни и майки на деца до 6 г. без писмено съгласие."
+            ]
+          },
+          disclaimer: "⚖️ Справка по българския Кодекс на труда (актуално 2026 г. в EUR, МРЗ 620.20 €). За нощния труд в симулатора е приложена ориентировъчна процентна добавка; по закон минимумът е фиксираните 0.93 €/ч + коефициент 1.143 при СИРВ."
+        },
+        DE: {
+          flag: "🇩🇪",
+          name: "Германия (Deutschland)",
+          lawTitle: "Arbeitszeitgesetz (ArbZG) & § 3b EStG • Актуално 2026",
+          normalKpi: "8 ч/ден (макс. 10 ч)",
+          nightKpi: "23:00–06:00 • ~+25% (до 30%)",
+          overtimeKpi: "По договор / Tarif (~+25%)",
+          weekendKpi: "Неделя ~+50% • Празн. +100%",
+          applyPct: { night: 25, weekend: 50, overtime: 25, holiday: 100 },
+          normalShift: {
+            pill: "8 ч/ден • 35–40 ч/седм.",
+            items: [
+              "<b>Законова норма:</b> 8 ч/ден (до 10 ч/ден, ако средно за 6 месеца не надвишава 8 ч/ден); договорите обичайно са 35–40 ч/седм.",
+              "<b>Почивки (Pause):</b> 30 мин. при работа над 6 ч; 45 мин. при работа над 9 ч (неплатени).",
+              "<b>Дневна почивка:</b> минимум <b>11 часа</b> непрекъсната почивка между две смени.",
+              "<b>Платен отпуск:</b> законов минимум 20 дни (5-дневна седмица), в практиката 25–30 дни."
+            ]
+          },
+          nightShift: {
+            pill: "23:00 – 06:00 • +25%",
+            items: [
+              "<b>Нощен интервал:</b> от 23:00 до 06:00 ч. (в пекарни 22:00–05:00).",
+              "<b>Добавка (Nachtzuschlag):</b> Федералният трудов съд (BAG) определя ориентир <b>+25%</b> (при постоянен нощен труд <b>+30%</b>) или платен отпуск.",
+              "<b>Данъчно облекчение (§ 3b EStG):</b> нощните добавки са необлагаеми до 25% (и до 40% за интервала 00:00–04:00 ч., ако смяната е почнала преди 00:00)."
+            ]
+          },
+          overtime: {
+            pill: "По Tarifvertrag (~+25%)",
+            items: [
+              "<b>Законова рамка:</b> ArbZG не фиксира единен % — определя се в договора или Tarifvertrag (обичайно <b>+25%</b>, или часова сметка / Arbeitszeitkonto).",
+              "<b>Абсолютен таван:</b> максимум 10 ч/ден и средно до 48 ч/седм. за 6 месеца.",
+              "<b>Временна заетост (Zeitarbeit / DGB-GVP):</b> стандартно +25% за часове над 15% от месечната норма."
+            ]
+          },
+          weekendHoliday: {
+            pill: "Неделя +50% • Празн. +100%",
+            items: [
+              "<b>Неделя и празници:</b> по принцип работата е забранена, с изключения за непрекъснато производство, логистика, болници.",
+              "<b>Компенсация:</b> задължителен заместващ почивен ден (Ersatzruhetag) + добавка по Tarifvertrag.",
+              "<b>Необлагаеми тавани (§ 3b EStG):</b> Неделя до <b>+50%</b>, официални празници до <b>+125%</b>, Коледа/1 май до <b>+150%</b>."
+            ]
+          },
+          disclaimer: "⚖️ Справка по немския Arbeitszeitgesetz (ArbZG) и данъчните прагове по § 3b EStG (2026). Процентите за извънреден и неделен труд зависят от твоя договор или Tarifvertrag."
+        },
+        SK: {
+          flag: "🇸🇰",
+          name: "Словакия (Slovensko)",
+          lawTitle: "Zákonník práce (311/2001 Z. z.) • Актуално 2026",
+          normalKpi: "40 ч (37.5 ч при 3 смени)",
+          nightKpi: "22:00–06:00 • +40% от мин. ч.",
+          overtimeKpi: "мин. +25% (35% рисков)",
+          weekendKpi: "Сб +50% / Нд +100% мин.ч.",
+          applyPct: { night: 20, weekend: 50, overtime: 25, holiday: 100 },
+          normalShift: {
+            pill: "37.5 – 40 ч/седм.",
+            items: [
+              "<b>1-сменен:</b> 40 ч/седм. • <b>2-сменен:</b> 38.75 ч/седм. • <b>3-сменен / непрекъснат:</b> 37.5 ч/седм.",
+              "<b>Почивка:</b> 30 мин. след максимум 6 ч работа.",
+              "<b>Междудневна почивка:</b> мин. 12 часа между смени.",
+              "<b>Отпуск:</b> 4 седмици (5 седмици за служители над 33 г. или грижещи се за дете)."
+            ]
+          },
+          nightShift: {
+            pill: "22:00 – 06:00 • +40% МЧЗ",
+            items: [
+              "<b>Нощен интервал:</b> 22:00 – 06:00 ч.",
+              "<b>Минимум по закон:</b> най-малко <b>40% от минималната часова заплата</b> (50% при рисков труд).",
+              "<b>Натрупване:</b> сумира се с добавките за събота, неделя, празник и извънреден труд."
+            ]
+          },
+          overtime: {
+            pill: "мин. +25% / +35%",
+            items: [
+              "<b>Законова добавка:</b> мин. <b>+25%</b> от средното възнаграждение (35% за рисков труд) или платен отпуск по споразумение.",
+              "<b>Лимити:</b> нареден до 150 ч/год.; със съгласие на работника общо до 400 ч/год."
+            ]
+          },
+          weekendHoliday: {
+            pill: "Сб +50% • Нд/Празн. +100%",
+            items: [
+              "<b>Събота:</b> мин. <b>+50%</b> от минималната часова заплата.",
+              "<b>Неделя:</b> мин. <b>+100%</b> от минималната часова заплата.",
+              "<b>Официален празник:</b> мин. <b>+100%</b> от средното лично възнаграждение."
+            ]
+          },
+          disclaimer: "⚖️ Справка по словашкия Zákonník práce (2026). Забележка: добавките за нощен труд, събота и неделя се изчисляват като % от държавната минимална часова заплата, а извънредният и празничният труд — от твоето средно възнаграждение."
+        },
+        PL: {
+          flag: "🇵🇱",
+          name: "Полша (Polska)",
+          lawTitle: "Kodeks pracy • Актуално 2026",
+          normalKpi: "40 ч/седм. (8 ч/ден)",
+          nightKpi: "8ч в 21:00–07:00 • +20% МРЗ",
+          overtimeKpi: "+50% ден / +100% нощ, Нд",
+          weekendKpi: "Нд/Празн. почивен ден или +100%",
+          applyPct: { night: 20, weekend: 100, overtime: 50, holiday: 100 },
+          normalShift: {
+            pill: "40 ч/седм. • 8 ч/ден",
+            items: [
+              "<b>Нормална смяна:</b> 8 ч/ден и средно 40 ч/седм. при 5-дневна седмица.",
+              "<b>Платени почивки:</b> 15 мин. при смяна ≥ 6 ч; още +15 мин. при смяна > 9 ч.",
+              "<b>Междудневна / седмична почивка:</b> мин. 11 ч дневно и 35 ч седмично.",
+              "<b>Платен отпуск:</b> 20 дни (под 10 г. стаж) или 26 дни (10+ г. стаж)."
+            ]
+          },
+          nightShift: {
+            pill: "21:00 – 07:00 • +20% МРЗ",
+            items: [
+              "<b>Нощен интервал:</b> 8 последователни часа, определени от работодателя между 21:00 и 07:00 ч.",
+              "<b>Добавка (umowa o pracę):</b> мин. <b>20% от часовата ставка на МРЗ</b> за съответния месец.",
+              "<b>Натрупване:</b> нощната добавка се сумира с добавката за извънреден труд."
+            ]
+          },
+          overtime: {
+            pill: "+50% / +100%",
+            items: [
+              "<b>Обикновен работен ден:</b> <b>+50%</b> добавка.",
+              "<b>Нощем, Неделя, Празник или почивен ден:</b> <b>+100%</b> добавка.",
+              "<b>Лимит:</b> 150 ч/год. по подразбиране (може да се увеличи договорно при спазване на средно 48 ч/седм.)."
+            ]
+          },
+          weekendHoliday: {
+            pill: "Неделя / Празник +100%",
+            items: [
+              "<b>Неделя / Празник:</b> работодателят предоставя друг почивен ден в рамките на 6 дни, иначе дължи <b>+100%</b> добавка.",
+              "<b>Внимание (Umowa zlecenie):</b> при граждански договор добавките по Kodeks pracy не важат автоматично — зависят от договора."
+            ]
+          },
+          disclaimer: "⚖️ Справка по полския Kodeks pracy (2026) за трудов договор (umowa o pracę)."
+        },
+        AT: {
+          flag: "🇦🇹",
+          name: "Австрия (Österreich)",
+          lawTitle: "Arbeitszeitgesetz (AZG) & Kollektivvertrag • Актуално 2026",
+          normalKpi: "38.5 – 40 ч/седм.",
+          nightKpi: "22:00–05:00 • +20–50% (KV)",
+          overtimeKpi: "мин. +50% (+100% нощ/Нд)",
+          weekendKpi: "Неделя/Празник +100% (KV)",
+          applyPct: { night: 25, weekend: 100, overtime: 50, holiday: 100 },
+          normalShift: {
+            pill: "38.5 – 40 ч/седм.",
+            items: [
+              "<b>Нормална седмица:</b> 40 ч по закон (38.5 ч в повечето индустриални KV).",
+              "<b>Таван:</b> макс. 12 ч/ден и 60 ч/седм. (средно до 48 ч/седм. за 17 седмици).",
+              "<b>Почивка:</b> мин. 30 мин. при работа над 6 ч; 11 ч дневна и 36 ч седмична почивка.",
+              "<b>Отпуск & 13/14-та заплата:</b> 5 седмици (25 дни) платен отпуск + 13-та и 14-та заплата по KV."
+            ]
+          },
+          nightShift: {
+            pill: "22:00 – 05:00 • KV +20–50%",
+            items: [
+              "<b>Нощен интервал:</b> 22:00 – 05:00 ч. (по някои KV 22:00 – 06:00).",
+              "<b>Добавки:</b> уреждат се в браншовия Kollektivvertrag — обичайно <b>+20% до +50%</b> + допълнителни почивни дни при тежък нощен труд."
+            ]
+          },
+          overtime: {
+            pill: "мин. +50% / +100%",
+            items: [
+              "<b>Законов минимум (Überstunden):</b> най-малко <b>+50%</b> или компенсаторен отпуск 1:1.5.",
+              "<b>Нощен / Неделен / Празничен ИТ:</b> обичайно <b>+100%</b> по Kollektivvertrag."
+            ]
+          },
+          weekendHoliday: {
+            pill: "Празник / Нд +100%",
+            items: [
+              "<b>Неделя и празници:</b> защитени почивни дни; при разрешени смени KV предвижда <b>+100%</b> + заместваща почивка.",
+              "<b>Данъчни облекчения:</b> добавките за нощен, неделен и празничен труд (SEG-Zulagen) са данъчно облекчени до месечен лимит."
+            ]
+          },
+          disclaimer: "⚖️ Справка по австрийския AZG и стандартните браншови Kollektivverträge (2026)."
+        },
+        NL: {
+          flag: "🇳🇱",
+          name: "Нидерландия (Nederland)",
+          lawTitle: "Arbeidstijdenwet (ATW) & CAO • Актуално 2026",
+          normalKpi: "36 – 40 ч/седм.",
+          nightKpi: "00:00–06:00 • +20–33% (CAO)",
+          overtimeKpi: "+25–50% (+100% Нд)",
+          weekendKpi: "Сменен 15–37.5% • Нд +50–100%",
+          applyPct: { night: 25, weekend: 50, overtime: 50, holiday: 100 },
+          normalShift: {
+            pill: "36 – 40 ч/седм.",
+            items: [
+              "<b>Нормална седмица:</b> 36, 38 или 40 часа според CAO.",
+              "<b>Законов максимум:</b> 12 ч/смяна, 60 ч/седм., средно макс. 48 ч/седм. за 16 седмици.",
+              "<b>Почивки:</b> 30 мин. (>5.5 ч работа), 45 мин. (>10 ч); 11 ч дневна почивка.",
+              "<b>Отпуск:</b> мин. 4× седмичните часове (20 дни при 40 ч) + 8% vakantiegeld (ваканционни)."
+            ]
+          },
+          nightShift: {
+            pill: "00:00 – 06:00 • +20–33%",
+            items: [
+              "<b>Нощна смяна:</b> смяна с поне 1 час между 00:00 и 06:00 ч. (макс. 10 ч/смяна).",
+              "<b>Сменни добавки (Ploegentoeslag по CAO):</b> 2-сменен ~15%, 3-сменен ~22.5%, 4-сменен ~30%, 5-сменен ~37.5%.",
+              "<b>Допълнителна нощна добавка:</b> 20%–33% според конкретното CAO."
+            ]
+          },
+          overtime: {
+            pill: "CAO +25% до +50%",
+            items: [
+              "<b>Обикновени дни:</b> обичайно <b>+25% до +50%</b> по CAO (или време за почивка / tijd-voor-tijd).",
+              "<b>Уикенд / Празник:</b> често достига <b>+100%</b>."
+            ]
+          },
+          weekendHoliday: {
+            pill: "Нд +50–100% • Празн. +100%",
+            items: [
+              "<b>Неделя:</b> стандартно <b>+50% до +100%</b> по производствени CAO.",
+              "<b>Официални празници:</b> <b>+100% до +200%</b> според сектора."
+            ]
+          },
+          disclaimer: "⚖️ Справка по нидерландския Arbeidstijdenwet (ATW) и типични производствени/логистични CAO (2026)."
+        },
+        FR: {
+          flag: "🇫🇷",
+          name: "Франция (France)",
+          lawTitle: "Code du travail • Актуално 2026",
+          normalKpi: "35 ч/седм. законова норма",
+          nightKpi: "21:00–06:00 • +15–30% + поч.",
+          overtimeKpi: "+25% (36–43ч) / +50% (44+ч)",
+          weekendKpi: "1 май +100% • Нд по конв.",
+          applyPct: { night: 20, weekend: 50, overtime: 25, holiday: 100 },
+          normalShift: {
+            pill: "35 ч/седм.",
+            items: [
+              "<b>Законова норма:</b> <b>35 часа седмично</b>; всичко над 35 ч е извънреден труд (heures supplémentaires).",
+              "<b>Таван:</b> макс. 10 ч/ден, 48 ч/седм. (средно 44 ч/седм. за 12 седмици).",
+              "<b>Почивки:</b> 20 мин. след 6 ч; 11 ч дневна почивка; 25 работни дни (5 седмици) платен отпуск."
+            ]
+          },
+          nightShift: {
+            pill: "21:00 – 06:00",
+            items: [
+              "<b>Нощен интервал:</b> 21:00 – 06:00 ч. (или 22:00 – 07:00 по споразумение).",
+              "<b>Компенсация:</b> задължителна платена почивка (repos compensateur) + парична добавка по convention collective (обичайно <b>+15%–30%</b>)."
+            ]
+          },
+          overtime: {
+            pill: "+25% / +50%",
+            items: [
+              "<b>От 36-ия до 43-тия час/седм.:</b> <b>+25%</b> по закон.",
+              "<b>От 44-тия час нагоре:</b> <b>+50%</b> по закон (браншово споразумение може да договори друг %, мин. 10%).",
+              "<b>Годишна квота:</b> обичайно 220 ч/год."
+            ]
+          },
+          weekendHoliday: {
+            pill: "1 май +100%",
+            items: [
+              "<b>Неделя:</b> принципна почивка; при разрешена работа се прилагат добавки/почивки по convention collective.",
+              "<b>1 май:</b> единственият празник със законово задължително <b>+100%</b> (двойно заплащане)."
+            ]
+          },
+          disclaimer: "⚖️ Справка по френския Code du travail (2026). Провери своята convention collective за точния % за нощен и неделен труд."
+        },
+        UK: {
+          flag: "🇬🇧",
+          name: "Великобритания (United Kingdom)",
+          lawTitle: "Working Time Regulations 1998 • Актуално 2026",
+          normalKpi: "Макс. 48 ч/седм. (средно)",
+          nightKpi: "23:00–06:00 • договорно ~+20%",
+          overtimeKpi: "По договор (често +25–50%)",
+          weekendKpi: "28 дни платен отпуск/год.",
+          applyPct: { night: 20, weekend: 25, overtime: 25, holiday: 100 },
+          normalShift: {
+            pill: "До 48 ч/седм. (17 седм.)",
+            items: [
+              "<b>Макс. работна седмица:</b> средно 48 часа за 17 седмици (работникът може доброволно да подпише opt-out).",
+              "<b>Почивка:</b> 20 мин. непрекъсната почивка при смяна > 6 ч; 11 ч дневна почивка.",
+              "<b>Платен отпуск:</b> <b>5.6 седмици (28 дни)</b> при 5-дневна седмица (може да включва Bank Holidays)."
+            ]
+          },
+          nightShift: {
+            pill: "23:00 – 06:00",
+            items: [
+              "<b>Нощен интервал:</b> 23:00 – 06:00 ч. (макс. средно 8 ч за 24 ч в период от 17 седмици).",
+              "<b>Добавка:</b> няма законово фиксиран % — определя се по договор (в производството/логистиката обичайно <b>+15% до +33%</b>).",
+              "<b>Здраве:</b> право на безплатен медицински преглед."
+            ]
+          },
+          overtime: {
+            pill: "По договор (≥ NMW)",
+            items: [
+              "<b>Заплащане:</b> няма законово задължителен % за ИТ (договорно често е 1.25× или 1.5×), но средното заплащане никога не може да пада под National Minimum Wage.",
+              "<b>Доброволен/задължителен ИТ:</b> описва се изрично в трудовия договор."
+            ]
+          },
+          weekendHoliday: {
+            pill: "Договорни добавки",
+            items: [
+              "<b>Уикенд и Bank Holidays:</b> добавките (напр. 1.25×–2.0×) зависят от договора; работодателят може да включи Bank Holidays в 28-те дни годишен отпуск."
+            ]
+          },
+          disclaimer: "⚖️ Справка по британските Working Time Regulations (2026). Посочените проценти в симулатора са типични пазарни/договорни стойности, тъй като законът в UK не фиксира задължителен %."
+        }
+      };
+
+      function renderLaborLawCalc() {
+        const code = state.lawCountry || "CZ";
+        const info = LABOR_LAW_DB[code] || LABOR_LAW_DB.CZ;
+        const tbody = document.getElementById("lawCalcTableBody");
+        if (!tbody) return;
+
+        const cur = getCurrencyObj();
+        const st = getPersonStore();
+        const rateInp = document.getElementById("lawCalcRate");
+        const hrsInp = document.getElementById("lawCalcHours");
+
+        if (rateInp && !rateInp.dataset.userEdited) {
+          const profRateDisp = Number((st.profile && st.profile.rateEur) || 0) * cur.rateFromEur;
+          const fallbackDisp = (code === "CZ" && cur.code === "CZK") ? 200 : (10 * cur.rateFromEur);
+          rateInp.value = profRateDisp > 0 ? profRateDisp.toFixed(cur.code === "CZK" || cur.code === "HUF" ? 0 : 2) : fallbackDisp.toFixed(cur.code === "CZK" || cur.code === "HUF" ? 0 : 2);
+        }
+
+        const enteredRate = parseFloat(rateInp ? rateInp.value : 0) || 0;
+        const hrs = Math.max(0.5, parseFloat(hrsInp ? hrsInp.value : 8) || 8);
+        const rateEur = toBaseEur(enteredRate);
+        const p = info.applyPct;
+
+        const rows = [
+          { label: "☀️ Нормална смяна (основна)", pct: 0, note: "100%" },
+          { label: "🌙 Нощна смяна", pct: p.night, note: `+${p.night}%` },
+          { label: "⚡ Извънреден труд (работен ден)", pct: p.overtime, note: `+${p.overtime}%` },
+          { label: "🗓️ Уикенд (Събота / Неделя)", pct: p.weekend, note: `+${p.weekend}%` },
+          { label: "🎉 Официален празник", pct: p.holiday, note: `+${p.holiday}%` },
+          { label: "🔥 Комбинирано (ИТ + Нощна + Уикенд)", pct: p.overtime + p.night + p.weekend, note: `+${p.overtime + p.night + p.weekend}%` }
+        ];
+
+        tbody.innerHTML = rows.map(r => {
+          const effRateEur = rateEur * (1 + r.pct / 100);
+          const totalEur = effRateEur * hrs;
+          return `<tr>
+            <td>${r.label}</td>
+            <td style="color:${r.pct > 0 ? "var(--amber)" : "var(--muted)"};font-weight:800;">${r.note}</td>
+            <td style="color:var(--primary);font-weight:800;">${formatMoney(effRateEur)}/${tr("hrShort")}</td>
+            <td style="color:var(--green);font-weight:900;">${formatMoney(totalEur)}</td>
+          </tr>`;
+        }).join("");
+      }
+
+      function renderLaborLaw() {
+        const code = state.lawCountry || "CZ";
+        const info = LABOR_LAW_DB[code] || LABOR_LAW_DB.CZ;
+        const sel = document.getElementById("laborLawCountrySelect");
+        if (sel) sel.value = code;
+
+        const hero = document.getElementById("laborLawHero");
+        if (hero) {
+          hero.innerHTML = `
+            <div>
+              <div class="law-hero-title">${info.flag} ${escapeHtml(info.name)}</div>
+              <div class="law-hero-sub">📘 ${escapeHtml(info.lawTitle)}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="law-pill blue">🌙 +${info.applyPct.night}%</span>
+              <span class="law-pill amber">⚡ +${info.applyPct.overtime}%</span>
+              <span class="law-pill green">🗓️ +${info.applyPct.weekend}%</span>
+            </div>
+          `;
+        }
+
+        const kpi = document.getElementById("laborLawKpiGrid");
+        if (kpi) {
+          kpi.innerHTML = `
+            <div class="kpi-box"><div class="kpi-lbl">☀️ Нормална смяна</div><div class="kpi-val" style="font-size:13.5px;color:var(--primary);">${escapeHtml(info.normalKpi)}</div></div>
+            <div class="kpi-box"><div class="kpi-lbl">🌙 Нощен труд</div><div class="kpi-val" style="font-size:13.5px;color:#7c3aed;">${escapeHtml(info.nightKpi)}</div></div>
+            <div class="kpi-box" style="border-color:var(--amber-border);background:var(--amber-soft);"><div class="kpi-lbl">⚡ Извънреден труд</div><div class="kpi-val" style="font-size:13.5px;color:var(--amber);">${escapeHtml(info.overtimeKpi)}</div></div>
+            <div class="kpi-box" style="border-color:var(--green-border);background:var(--green-soft);"><div class="kpi-lbl">🗓️ Уикенд &amp; Празник</div><div class="kpi-val" style="font-size:13.5px;color:var(--green);">${escapeHtml(info.weekendKpi)}</div></div>
+          `;
+        }
+
+        const grid = document.getElementById("laborLawCardsGrid");
+        if (grid) {
+          grid.innerHTML = `
+            <div class="law-card">
+              <div class="law-card-head">
+                <span class="law-card-title">☀️ Нормална смяна &amp; Почивки</span>
+                <span class="law-pill blue">${escapeHtml(info.normalShift.pill)}</span>
+              </div>
+              <ul class="law-list">${info.normalShift.items.map(x => `<li><span>${x}</span></li>`).join("")}</ul>
+            </div>
+            <div class="law-card">
+              <div class="law-card-head">
+                <span class="law-card-title">🌙 Нощна смяна (Нощен труд)</span>
+                <span class="law-pill purple">${escapeHtml(info.nightShift.pill)}</span>
+              </div>
+              <ul class="law-list">${info.nightShift.items.map(x => `<li><span>${x}</span></li>`).join("")}</ul>
+            </div>
+            <div class="law-card">
+              <div class="law-card-head">
+                <span class="law-card-title">⚡ Извънреден труд (Наднормени)</span>
+                <span class="law-pill amber">${escapeHtml(info.overtime.pill)}</span>
+              </div>
+              <ul class="law-list">${info.overtime.items.map(x => `<li><span>${x}</span></li>`).join("")}</ul>
+            </div>
+            <div class="law-card">
+              <div class="law-card-head">
+                <span class="law-card-title">🗓️ Уикенд, Празници &amp; Права</span>
+                <span class="law-pill green">${escapeHtml(info.weekendHoliday.pill)}</span>
+              </div>
+              <ul class="law-list">${info.weekendHoliday.items.map(x => `<li><span>${x}</span></li>`).join("")}</ul>
+            </div>
+          `;
+        }
+
+        const disc = document.getElementById("laborLawDisclaimer");
+        if (disc) disc.textContent = info.disclaimer;
+
+        renderLaborLawCalc();
+      }
+
+      const lawCountrySel = document.getElementById("laborLawCountrySelect");
+      if (lawCountrySel) {
+        lawCountrySel.addEventListener("change", e => {
+          state.lawCountry = e.target.value;
+          const rInp = document.getElementById("lawCalcRate");
+          if (rInp) delete rInp.dataset.userEdited;
+          saveState();
+          renderLaborLaw();
+          showToast("⚖️ Показано законодателство: " + (LABOR_LAW_DB[state.lawCountry]?.name || state.lawCountry));
+        });
+      }
+
+      const btnApplyLaw = document.getElementById("btnApplyCountryLawToProfile");
+      if (btnApplyLaw) {
+        btnApplyLaw.addEventListener("click", () => {
+          const info = LABOR_LAW_DB[state.lawCountry || "CZ"] || LABOR_LAW_DB.CZ;
+          const st = getPersonStore();
+          if (!st.profile) st.profile = {};
+          st.profile.nightBonusPct = info.applyPct.night;
+          st.profile.weekendBonusPct = info.applyPct.weekend;
+          st.profile.overtimeBonusPct = info.applyPct.overtime;
+          saveState();
+          renderAll();
+          showToast(`⚡ Приложени % за ${info.flag} ${info.name}: Нощна +${info.applyPct.night}%, Уикенд +${info.applyPct.weekend}%, ИТ +${info.applyPct.overtime}%!`);
+        });
+      }
+
+      const lawRateInp = document.getElementById("lawCalcRate");
+      const lawHrsInp = document.getElementById("lawCalcHours");
+      if (lawRateInp) {
+        lawRateInp.addEventListener("input", () => {
+          lawRateInp.dataset.userEdited = "1";
+          renderLaborLawCalc();
+        });
+      }
+      if (lawHrsInp) {
+        lawHrsInp.addEventListener("input", renderLaborLawCalc);
+      }
+
       (function wireSingleCalculator() {
         let expr = "";
         const disp = document.getElementById("handheldCalcDisplay");
@@ -4614,6 +5321,7 @@
         renderExpenses();
         renderShopping();
         renderEuWages();
+        renderLaborLaw();
         renderForecast();
         renderGoals();
         document.getElementById("aiLearnedCount").textContent = (state.aiRules || []).length;
