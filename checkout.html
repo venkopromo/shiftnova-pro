@@ -78,7 +78,7 @@
     }
     .brand-name { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; }
     .brand-sub { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
-    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     select, input {
       background: var(--surface-soft); color: var(--text); border: 1px solid var(--border-strong);
       border-radius: 11px; padding: 10px 13px; font-size: 13.5px; font-weight: 600;
@@ -129,7 +129,8 @@
     .plan-title { font-weight: 800; font-size: 16.5px; letter-spacing: -0.01em; }
     .price { font-size: 30px; font-weight: 900; margin: 6px 0 4px; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
     .price small { font-size: 13px; font-weight: 600; color: var(--muted); }
-    .plan ul { margin: 12px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; }
+    .price-alt { font-size: 11.5px; color: var(--muted); font-weight: 600; min-height: 17px; }
+    .plan ul { margin: 10px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; }
     .plan li { margin-bottom: 7px; display: flex; align-items: flex-start; gap: 7px; }
     .plan li::before { content: "✓"; color: var(--green); font-weight: 900; flex-shrink: 0; }
 
@@ -220,6 +221,21 @@
         </div>
       </div>
       <div class="top-actions">
+        <select id="currSelect" aria-label="Currency" title="Валута">
+          <option value="CZK">🇨🇿 CZK (Kč)</option>
+          <option value="EUR">🇪🇺 EUR (€)</option>
+          <option value="PLN">🇵🇱 PLN (zł)</option>
+          <option value="GBP">🇬🇧 GBP (£)</option>
+          <option value="CHF">🇨🇭 CHF</option>
+          <option value="HUF">🇭🇺 HUF (Ft)</option>
+          <option value="RON">🇷🇴 RON (lei)</option>
+          <option value="SEK">🇸🇪 SEK (kr)</option>
+          <option value="DKK">🇩🇰 DKK (kr)</option>
+          <option value="NOK">🇳🇴 NOK (kr)</option>
+          <option value="RSD">🇷🇸 RSD (din)</option>
+          <option value="UAH">🇺🇦 UAH (₴)</option>
+          <option value="USD">🇺🇸 USD ($)</option>
+        </select>
         <select id="langSelect" aria-label="Language">
           <option value="bg">🇧🇬 Български</option>
           <option value="cs">🇨🇿 Čeština</option>
@@ -240,7 +256,8 @@
       <div class="plan" data-plan="monthly" data-amount="2.99 €" data-code="1M">
         <div class="plan-head"><span class="tag tag-start">START</span></div>
         <div class="plan-title" id="tP1Title">PRO 1 Month</div>
-        <div class="price">2.99 € <small id="tP1Per">/ 30 дни</small></div>
+        <div class="price"><span id="price1M">2.99 €</span> <small id="tP1Per">/ 30 дни</small></div>
+        <div class="price-alt" id="priceAlt1M"></div>
         <ul id="tP1List">
           <li>Пълен PRO достъп за 30 дни</li>
           <li>Касови бележки, прогнози, пазар, МРЗ и цели</li>
@@ -254,7 +271,8 @@
           <span class="save-pill" id="tSavePill">-58%</span>
         </div>
         <div class="plan-title" id="tP2Title">PRO 1 Year</div>
-        <div class="price">14.99 € <small id="tP2Per">/ 365 дни</small></div>
+        <div class="price"><span id="price1Y">14.99 €</span> <small id="tP2Per">/ 365 дни</small></div>
+        <div class="price-alt" id="priceAlt1Y"></div>
         <ul id="tP2List">
           <li>Всички PRO функции за 365 дни</li>
           <li>12-месечни ИИ прогнози и семейна синхронизация</li>
@@ -265,7 +283,8 @@
       <div class="plan" data-plan="lifetime" data-amount="50.00 €" data-code="LIFE">
         <div class="plan-head"><span class="tag tag-life">LIFETIME</span></div>
         <div class="plan-title" id="tP3Title">PRO Lifetime</div>
-        <div class="price">50.00 € <small id="tP3Per">еднократно</small></div>
+        <div class="price"><span id="priceLife">50.00 €</span> <small id="tP3Per">еднократно</small></div>
+        <div class="price-alt" id="priceAltLife"></div>
         <ul id="tP3List">
           <li>Безсрочен доживотен PRO ключ</li>
           <li>Всички модули + бъдещи екстри завинаги</li>
@@ -287,7 +306,7 @@
         <div class="pay-method selected" data-method="revolut">
           <div>
             <strong id="tPayRevTitle">💠 Revolut Pay / Банкова карта</strong>
-            <div style="font-size:12px;color:var(--muted);" id="tPayRevSub">EUR / CZK • Моментално плащане</div>
+            <div style="font-size:12px;color:var(--muted);" id="tPayRevSub">CZK / EUR / PLN / GBP • Моментално плащане</div>
           </div>
           <span class="radio-dot">✓</span>
         </div>
@@ -301,6 +320,7 @@
 
         <div class="detail-box">
           <div class="detail-row"><span id="tSumPlanLbl">Избран план:</span><strong id="valPlanSel">PRO 1 Year (14.99 € / 365 дни)</strong></div>
+          <div class="detail-row"><span id="tSumCurrLbl">Валута:</span><strong id="valCurrSel">EUR (€)</strong></div>
           <div class="detail-row"><span id="tSumCodeLbl">Код на плана:</span><strong id="valRefSel">SNPRO-1Y</strong></div>
           <div class="detail-row"><span id="tSumSuppLbl">Поддръжка:</span><strong>shiftnova.support@gmail.com</strong></div>
         </div>
@@ -324,7 +344,7 @@
           <div class="trust-pill" id="tTrust1">🔒 Без съхранение на карти</div>
           <div class="trust-pill" id="tTrust2">⚡ 100% Офлайн ключ</div>
           <div class="trust-pill" id="tTrust3">🛡️ GDPR съвместимост</div>
-          <div class="trust-pill" id="tTrust4">🇪🇺 EUR &amp; CZK плащане</div>
+          <div class="trust-pill" id="tTrust4">🇪🇺 CZK, EUR &amp; др. валути</div>
         </div>
       </div>
     </div>
@@ -333,12 +353,40 @@
   <script>
     const FIREBASE_LICENSES_URL = "https://shiftnova-licenses-default-rtdb.europe-west1.firebasedatabase.app";
     const REVOLUT_URL = "https://revolut.me/venelin4dm";
+
+    // Изчистени психологически цени по валути (лесна редакция на едно място)
+    const CURRENCY_PRICES = {
+      EUR: { label: "EUR (€)",   monthly: "2.99 €",    annual: "14.99 €",   lifetime: "50.00 €"  },
+      CZK: { label: "CZK (Kč)",  monthly: "69 Kč",     annual: "349 Kč",    lifetime: "1 190 Kč" },
+      PLN: { label: "PLN (zł)",  monthly: "12.99 zł",  annual: "64.99 zł",  lifetime: "219 zł"   },
+      GBP: { label: "GBP (£)",   monthly: "2.49 £",    annual: "12.99 £",   lifetime: "41.99 £"  },
+      CHF: { label: "CHF",       monthly: "2.80 CHF",  annual: "13.90 CHF", lifetime: "47.00 CHF"},
+      HUF: { label: "HUF (Ft)",  monthly: "1 190 Ft",  annual: "5 990 Ft",  lifetime: "19 900 Ft"},
+      RON: { label: "RON (lei)", monthly: "14.99 lei", annual: "74.99 lei", lifetime: "249 lei"  },
+      SEK: { label: "SEK (kr)",  monthly: "35 kr",     annual: "169 kr",    lifetime: "569 kr"   },
+      DKK: { label: "DKK (kr)",  monthly: "22 kr",     annual: "109 kr",    lifetime: "369 kr"   },
+      NOK: { label: "NOK (kr)",  monthly: "35 kr",     annual: "175 kr",    lifetime: "579 kr"   },
+      RSD: { label: "RSD (din)", monthly: "349 din",   annual: "1 750 din", lifetime: "5 850 din"},
+      UAH: { label: "UAH (₴)",   monthly: "135 ₴",     annual: "669 ₴",     lifetime: "2 220 ₴"  },
+      USD: { label: "USD ($)",   monthly: "2.99 $",    annual: "15.99 $",   lifetime: "52.99 $"  }
+    };
+
     const urlParams = new URLSearchParams(window.location.search);
     const initialPlan = urlParams.get("plan");
     const initialLang = urlParams.get("lang");
+    const initialCurr = (urlParams.get("curr") || "").toUpperCase();
+
     let selectedPlanId = ["monthly", "annual", "lifetime"].includes(initialPlan) ? initialPlan : "annual";
     let selectedMethod = "revolut";
-    let currentLang = ["bg", "cs", "en", "de"].includes(initialLang) ? initialLang : (localStorage.getItem("shiftnova_checkout_lang") || "bg");
+    let currentLang = ["bg", "cs", "en", "de"].includes(initialLang)
+      ? initialLang
+      : (localStorage.getItem("shiftnova_checkout_lang") || "bg");
+
+    let currentCurr = CURRENCY_PRICES[initialCurr]
+      ? initialCurr
+      : (CURRENCY_PRICES[localStorage.getItem("shiftnova_checkout_curr")]
+          ? localStorage.getItem("shiftnova_checkout_curr")
+          : (currentLang === "cs" ? "CZK" : "EUR"));
 
     const I18N = {
       bg: {
@@ -353,9 +401,9 @@
         step1: "1. Данни за купувача & Плащане",
         lblName: "👤 Име и Фамилия (задължително) *", phName: "Напр. Иван Петров",
         lblEmail: "✉️ Email за доставка на PRO ключа (задължително) *",
-        payRevTitle: "💠 Revolut Pay / Банкова карта", payRevSub: "EUR / CZK • Моментално плащане",
+        payRevTitle: "💠 Revolut Pay / Банкова карта", payRevSub: "CZK / EUR / PLN / GBP • Моментално плащане",
         payMailTitle: "✉️ Заявка по Email", payMailSub: "Получи инструкции по имейл",
-        sumPlan: "Избран план:", sumCode: "Код на плана:", sumSupp: "Поддръжка:",
+        sumPlan: "Избран план:", sumCurr: "Валута:", sumCode: "Код на плана:", sumSupp: "Поддръжка:",
         payNow: "💳 Плати сега", backApp: "⬅ Обратно към ShiftNova AI",
         step2: "2. Как получаваш PRO ключа?",
         steps: [
@@ -364,12 +412,13 @@
           "Въвеждаш получения ключ <b>SNPRO-...</b> в приложението и отключваш всички PRO функции!"
         ],
         copyOrder: "📋 Копирай данните за поръчката",
-        trust: ["🔒 Без съхранение на карти", "⚡ 100% Офлайн ключ", "🛡️ GDPR съвместимост", "🇪🇺 EUR & CZK плащане"],
+        trust: ["🔒 Без съхранение на карти", "⚡ 100% Офлайн ключ", "🛡️ GDPR съвместимост", "🇪🇺 CZK, EUR & др. валути"],
         errName: "⚠️ Моля, въведи своите Име и Фамилия преди плащане.",
         errEmail: "⚠️ Моля, въведи валиден Email адрес, на който да получиш ключа.",
-        okOrder: "✅ Поръчка <b>{id}</b> е записана за <b>{name}</b> ({email}).<br>Въведи <b>{email}</b> или <b>{id}</b> в бележката при плащане в Revolut.",
+        okOrder: "✅ Поръчка <b>{id}</b> е записана за <b>{name}</b> ({email}).<br>Сума: <b>{amt}</b>. Въведи <b>{email}</b> или <b>{id}</b> в бележката при плащане в Revolut.",
         openRevBtn: "💠 Отвори Revolut за плащане ({amt}) ↗",
-        copied: "📋 Данните за поръчката са копирани в клипборда!"
+        copied: "📋 Данните за поръчката са копирани в клипборда!",
+        equivPrefix: "≈ "
       },
       cs: {
         heroPill: "🔒 Okamžitá aktivace • Bez automatického prodlužování",
@@ -383,9 +432,9 @@
         step1: "1. Údaje kupujícího & Platba",
         lblName: "👤 Jméno a Příjmení (povinné) *", phName: "Např. Jan Novák",
         lblEmail: "✉️ Email pro doručení PRO klíče (povinné) *",
-        payRevTitle: "💠 Revolut Pay / Platební karta", payRevSub: "EUR / CZK • Okamžitá platba",
+        payRevTitle: "💠 Revolut Pay / Platební karta", payRevSub: "CZK / EUR / PLN / GBP • Okamžitá platba",
         payMailTitle: "✉️ Objednávka e-mailem", payMailSub: "Získejte pokyny na e-mail",
-        sumPlan: "Vybraný plán:", sumCode: "Kód plánu:", sumSupp: "Podpora:",
+        sumPlan: "Vybraný plán:", sumCurr: "Měna:", sumCode: "Kód plánu:", sumSupp: "Podpora:",
         payNow: "💳 Zaplatit nyní", backApp: "⬅ Zpět do ShiftNova AI",
         step2: "2. Jak získáte PRO klíč?",
         steps: [
@@ -394,12 +443,13 @@
           "Zadejte doručený klíč <b>SNPRO-...</b> v aplikaci a odemkněte PRO!"
         ],
         copyOrder: "📋 Kopírovat údaje objednávky",
-        trust: ["🔒 Žádné ukládání karet", "⚡ 100% Offline klíč", "🛡️ Soulad s GDPR", "🇪🇺 Platba v EUR & CZK"],
+        trust: ["🔒 Žádné ukládání karet", "⚡ 100% Offline klíč", "🛡️ Soulad s GDPR", "🇪🇺 Platba v CZK, EUR a dalších"],
         errName: "⚠️ Zadejte prosím své Jméno a Příjmení.",
         errEmail: "⚠️ Zadejte prosím platný Email pro doručení klíče.",
-        okOrder: "✅ Objednávka <b>{id}</b> uložena pro <b>{name}</b> ({email}).<br>Do poznámky v Revolut zadejte <b>{email}</b> nebo <b>{id}</b>.",
+        okOrder: "✅ Objednávka <b>{id}</b> uložena pro <b>{name}</b> ({email}).<br>Částka: <b>{amt}</b>. Do poznámky v Revolut zadejte <b>{email}</b> nebo <b>{id}</b>.",
         openRevBtn: "💠 Otevřít Revolut k platbě ({amt}) ↗",
-        copied: "📋 Údaje objednávky byly zkopírovány!"
+        copied: "📋 Údaje objednávky byly zkopírovány!",
+        equivPrefix: "≈ "
       },
       en: {
         heroPill: "🔒 Instant activation • No auto-renewal",
@@ -413,9 +463,9 @@
         step1: "1. Buyer Details & Payment",
         lblName: "👤 Full Name (required) *", phName: "e.g. John Smith",
         lblEmail: "✉️ Email for PRO key delivery (required) *",
-        payRevTitle: "💠 Revolut Pay / Bank Card", payRevSub: "EUR / CZK • Instant payment",
+        payRevTitle: "💠 Revolut Pay / Bank Card", payRevSub: "CZK / EUR / PLN / GBP • Instant payment",
         payMailTitle: "✉️ Request via Email", payMailSub: "Receive instructions by email",
-        sumPlan: "Selected plan:", sumCode: "Plan code:", sumSupp: "Support:",
+        sumPlan: "Selected plan:", sumCurr: "Currency:", sumCode: "Plan code:", sumSupp: "Support:",
         payNow: "💳 Pay Now", backApp: "⬅ Back to ShiftNova AI",
         step2: "2. How do you receive your PRO key?",
         steps: [
@@ -424,12 +474,13 @@
           "Enter your <b>SNPRO-...</b> key inside the app to unlock PRO instantly!"
         ],
         copyOrder: "📋 Copy order details",
-        trust: ["🔒 No card numbers stored", "⚡ 100% Offline key", "🛡️ GDPR compliant", "🇪🇺 EUR & CZK accepted"],
+        trust: ["🔒 No card numbers stored", "⚡ 100% Offline key", "🛡️ GDPR compliant", "🇪🇺 Multi-currency accepted"],
         errName: "⚠️ Please enter your Full Name before paying.",
         errEmail: "⚠️ Please enter a valid Email address for key delivery.",
-        okOrder: "✅ Order <b>{id}</b> recorded for <b>{name}</b> ({email}).<br>Please include <b>{email}</b> or <b>{id}</b> in your Revolut payment note.",
+        okOrder: "✅ Order <b>{id}</b> recorded for <b>{name}</b> ({email}).<br>Amount: <b>{amt}</b>. Include <b>{email}</b> or <b>{id}</b> in your Revolut payment note.",
         openRevBtn: "💠 Open Revolut to Pay ({amt}) ↗",
-        copied: "📋 Order details copied to clipboard!"
+        copied: "📋 Order details copied to clipboard!",
+        equivPrefix: "≈ "
       },
       de: {
         heroPill: "🔒 Sofortige Aktivierung • Kein Abo",
@@ -443,9 +494,9 @@
         step1: "1. Käuferdaten & Zahlung",
         lblName: "👤 Vor- und Nachname (Pflichtfeld) *", phName: "z. B. Max Mustermann",
         lblEmail: "✉️ E-Mail für die Lieferung des PRO-Schlüssels *",
-        payRevTitle: "💠 Revolut Pay / Bankkarte", payRevSub: "EUR / CZK • Sofortzahlung",
+        payRevTitle: "💠 Revolut Pay / Bankkarte", payRevSub: "CZK / EUR / PLN / GBP • Sofortzahlung",
         payMailTitle: "✉️ Anfrage per E-Mail", payMailSub: "Zahlungsinfos per E-Mail erhalten",
-        sumPlan: "Gewählter Tarif:", sumCode: "Tarifcode:", sumSupp: "Support:",
+        sumPlan: "Gewählter Tarif:", sumCurr: "Währung:", sumCode: "Tarifcode:", sumSupp: "Support:",
         payNow: "💳 Jetzt zahlen", backApp: "⬅ Zurück zu ShiftNova AI",
         step2: "2. Wie erhältst du den PRO-Schlüssel?",
         steps: [
@@ -454,12 +505,13 @@
           "Gib den erhaltenen Schlüssel <b>SNPRO-...</b> in der App ein und schalte PRO frei!"
         ],
         copyOrder: "📋 Bestelldaten kopieren",
-        trust: ["🔒 Keine Kartendaten gespeichert", "⚡ 100% Offline-Schlüssel", "🛡️ DSGVO-konform", "🇪🇺 EUR & CZK Zahlung"],
+        trust: ["🔒 Keine Kartendaten gespeichert", "⚡ 100% Offline-Schlüssel", "🛡️ DSGVO-konform", "🇪🇺 CZK, EUR & mehr"],
         errName: "⚠️ Bitte gib zuerst deinen Vor- und Nachnamen ein.",
         errEmail: "⚠️ Bitte gib eine gültige E-Mail-Adresse ein.",
-        okOrder: "✅ Bestellung <b>{id}</b> gespeichert für <b>{name}</b> ({email}).<br>Bitte gib <b>{email}</b> oder <b>{id}</b> als Verwendungszweck bei Revolut an.",
+        okOrder: "✅ Bestellung <b>{id}</b> gespeichert für <b>{name}</b> ({email}).<br>Betrag: <b>{amt}</b>. Bitte gib <b>{email}</b> oder <b>{id}</b> als Verwendungszweck bei Revolut an.",
         openRevBtn: "💠 Revolut zum Bezahlen öffnen ({amt}) ↗",
-        copied: "📋 Bestelldaten in die Zwischenablage kopiert!"
+        copied: "📋 Bestelldaten in die Zwischenablage kopiert!",
+        equivPrefix: "≈ "
       }
     };
 
@@ -476,6 +528,30 @@
 
     function escapeHtml(s) {
       return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function applyCurrency(curr) {
+      currentCurr = CURRENCY_PRICES[curr] ? curr : "EUR";
+      localStorage.setItem("shiftnova_checkout_curr", currentCurr);
+      document.getElementById("currSelect").value = currentCurr;
+
+      const p = CURRENCY_PRICES[currentCurr];
+      const d = I18N[currentLang];
+
+      document.getElementById("price1M").textContent = p.monthly;
+      document.getElementById("price1Y").textContent = p.annual;
+      document.getElementById("priceLife").textContent = p.lifetime;
+
+      document.querySelector('.plan[data-plan="monthly"]').dataset.amount = p.monthly;
+      document.querySelector('.plan[data-plan="annual"]').dataset.amount = p.annual;
+      document.querySelector('.plan[data-plan="lifetime"]').dataset.amount = p.lifetime;
+
+      document.getElementById("priceAlt1M").textContent = currentCurr !== "EUR" ? `${d.equivPrefix}${CURRENCY_PRICES.EUR.monthly}` : "";
+      document.getElementById("priceAlt1Y").textContent = currentCurr !== "EUR" ? `${d.equivPrefix}${CURRENCY_PRICES.EUR.annual}` : "";
+      document.getElementById("priceAltLife").textContent = currentCurr !== "EUR" ? `${d.equivPrefix}${CURRENCY_PRICES.EUR.lifetime}` : "";
+
+      document.getElementById("valCurrSel").textContent = p.label;
+      refreshSummary();
     }
 
     function applyLang(lang) {
@@ -504,6 +580,7 @@
       document.getElementById("tPayMailTitle").textContent = d.payMailTitle;
       document.getElementById("tPayMailSub").textContent = d.payMailSub;
       document.getElementById("tSumPlanLbl").textContent = d.sumPlan;
+      document.getElementById("tSumCurrLbl").textContent = d.sumCurr;
       document.getElementById("tSumCodeLbl").textContent = d.sumCode;
       document.getElementById("tSumSuppLbl").textContent = d.sumSupp;
       document.getElementById("btnBackApp").textContent = d.backApp;
@@ -511,7 +588,7 @@
       document.getElementById("tStepsList").innerHTML = d.steps.map((s, i) => `<div class="step-item"><div class="step-num">${i + 1}</div><div>${s}</div></div>`).join("");
       document.getElementById("btnCopyOrder").textContent = d.copyOrder;
       d.trust.forEach((t, i) => { document.getElementById("tTrust" + (i + 1)).textContent = t; });
-      refreshSummary();
+      applyCurrency(currentCurr);
     }
 
     function showStatus(html, isError) {
@@ -534,6 +611,8 @@
     }
 
     document.getElementById("langSelect").addEventListener("change", e => applyLang(e.target.value));
+    document.getElementById("currSelect").addEventListener("change", e => applyCurrency(e.target.value));
+
     document.querySelectorAll(".plan").forEach(el => {
       el.addEventListener("click", () => { selectedPlanId = el.dataset.plan; refreshSummary(); });
     });
@@ -567,7 +646,6 @@
       const code = card.dataset.code;
       const orderId = "ORD-" + Date.now().toString(36).toUpperCase();
 
-      // Send order non-blocking with keepalive so mobile popup blocker does NOT block window.open
       try {
         fetch(`${FIREBASE_LICENSES_URL}/pro_orders/${encodeURIComponent(orderId)}.json`, {
           method: "PUT",
@@ -578,6 +656,7 @@
             tier: code,
             planLabel: titleText,
             planPrice: amount,
+            currency: currentCurr,
             buyerName: fullName,
             buyerEmail: email,
             method: selectedMethod,
@@ -591,12 +670,13 @@
       const msg = d.okOrder
         .replace(/\{id\}/g, escapeHtml(orderId))
         .replace(/\{name\}/g, escapeHtml(fullName))
-        .replace(/\{email\}/g, escapeHtml(email));
+        .replace(/\{email\}/g, escapeHtml(email))
+        .replace(/\{amt\}/g, escapeHtml(amount));
 
       if (selectedMethod === "email") {
         showStatus(msg, false);
         const subj = encodeURIComponent(`ShiftNova AI PRO Order [${orderId}] - ${titleText}`);
-        const body = encodeURIComponent(`Order ID: ${orderId}\nPlan: ${titleText} (${amount})\nName: ${fullName}\nEmail: ${email}`);
+        const body = encodeURIComponent(`Order ID: ${orderId}\nPlan: ${titleText} (${amount})\nCurrency: ${currentCurr}\nName: ${fullName}\nEmail: ${email}`);
         window.location.href = `mailto:shiftnova.support@gmail.com?subject=${subj}&body=${body}`;
       } else {
         const directBtn = `<a class="revolut-direct-btn" href="${REVOLUT_URL}" target="_blank" rel="noopener">${d.openRevBtn.replace("{amt}", escapeHtml(amount))}</a>`;
@@ -609,7 +689,7 @@
       const d = I18N[currentLang];
       const fullName = document.getElementById("buyerNameInput").value.trim();
       const email = document.getElementById("buyerEmailInput").value.trim();
-      const txt = `ShiftNova AI PRO Order\nName: ${fullName}\nEmail: ${email}\nPlan: ${document.getElementById("valPlanSel").textContent}\nCode: ${document.getElementById("valRefSel").textContent}`;
+      const txt = `ShiftNova AI PRO Order\nName: ${fullName}\nEmail: ${email}\nPlan: ${document.getElementById("valPlanSel").textContent}\nCurrency: ${currentCurr}\nCode: ${document.getElementById("valRefSel").textContent}`;
       try { await navigator.clipboard.writeText(txt); } catch (e) {}
       showStatus(d.copied, false);
     });

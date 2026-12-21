@@ -1120,38 +1120,44 @@
     <!-- TAB 9: BUY PRO & ACTIVATE LICENSE -->
     <div id="tab-pricing" class="tab-pane hidden">
       <div class="card">
-        <div class="card-title"><span data-i18n="pricingTitle">💳 Планове и Активиране на PRO Лиценз</span></div>
+        <div class="card-title">
+          <span data-i18n="pricingTitle">💳 Планове и Активиране на PRO Лиценз</span>
+          <select id="pricingCurrSelect" class="pill-select" title="Валута на плановете"></select>
+        </div>
         <div id="pricingPlansGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;margin-bottom:14px;">
           <div id="planCardTrial" style="background:#f8fafc;border:1.5px solid var(--border);border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
               <div style="font-weight:900;color:var(--muted);">7-DAY FREE TRIAL</div>
-              <div style="font-size:24px;font-weight:900;margin:6px 0;">0.00 €</div>
+              <div style="font-size:24px;font-weight:900;margin:6px 0;" id="priceValTrial">0.00 €</div>
               <div style="font-size:12px;color:var(--muted);line-height:1.6;"><span data-i18n="plTrial1">✓ 7 дни тест без регистрация</span><br><span data-i18n="plTrial2">✓ Смени, заплата, движения, калкулатор</span><br><span data-i18n="plTrial3">✕ Без бележки, прогнози, пазар, цели и архив</span></div>
             </div>
           </div>
           <div id="planCard1M" style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
               <div style="font-weight:900;color:#15803d;">PRO 1 MONTH (30 DAYS)</div>
-              <div style="font-size:24px;font-weight:900;margin:6px 0;">2.99 € <span data-i18n="perMonthBadge" style="font-size:12px;">/ 30 дни</span></div>
+              <div style="font-size:24px;font-weight:900;margin:6px 0;"><span id="priceVal1M">2.99 €</span> <span data-i18n="perMonthBadge" style="font-size:12px;">/ 30 дни</span></div>
+              <div id="priceAlt1M" style="font-size:11px;font-weight:700;color:var(--muted);margin:-2px 0 6px;min-height:15px;"></div>
               <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:10px;"><span data-i18n="pl1m1">✓ Пълен PRO достъп за 30 дни</span><br><span data-i18n="pl1m2">✓ Бележки, прогнози, пазар, МРЗ и цели</span><br><span data-i18n="pl1m3">✓ JSON архив и ИИ обучение</span></div>
             </div>
-            <button type="button" class="btn btn-sm" data-buy-plan="1M" data-buy-price="2.99 €" data-buy-label="PRO 1 Month (30 дни)" style="width:100%;text-align:center;background:#16a34a;color:#fff;">💳 Купи PRO • 2.99 €</button>
+            <button type="button" id="btnBuy1M" class="btn btn-sm" data-buy-plan="1M" data-buy-price="2.99 €" data-buy-label="PRO 1 Month (30 дни)" style="width:100%;text-align:center;background:#16a34a;color:#fff;">💳 Купи PRO • 2.99 €</button>
           </div>
           <div id="planCard1Y" style="background:#eff6ff;border:2px solid var(--primary);border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
               <div style="font-weight:900;color:var(--primary);">PRO 1 YEAR (365 DAYS)</div>
-              <div style="font-size:24px;font-weight:900;margin:6px 0;">14.99 € <span data-i18n="perYearBadge" style="font-size:12px;">/ год.</span></div>
+              <div style="font-size:24px;font-weight:900;margin:6px 0;"><span id="priceVal1Y">14.99 €</span> <span data-i18n="perYearBadge" style="font-size:12px;">/ год.</span></div>
+              <div id="priceAlt1Y" style="font-size:11px;font-weight:700;color:var(--muted);margin:-2px 0 6px;min-height:15px;"></div>
               <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:10px;"><span data-i18n="pl1y1">✓ Всички PRO функции за 365 дни</span><br><span data-i18n="pl1y2">✓ Неограничени бележки и ИИ прогнози</span><br><span data-i18n="pl1y3">✓ Приоритетни обновления</span></div>
             </div>
-            <button type="button" class="btn btn-primary btn-sm" data-buy-plan="1Y" data-buy-price="14.99 €" data-buy-label="PRO 1 Year (365 дни)" style="width:100%;text-align:center;">💳 Купи PRO • 14.99 €</button>
+            <button type="button" id="btnBuy1Y" class="btn btn-primary btn-sm" data-buy-plan="1Y" data-buy-price="14.99 €" data-buy-label="PRO 1 Year (365 дни)" style="width:100%;text-align:center;">💳 Купи PRO • 14.99 €</button>
           </div>
           <div id="planCardLifetime" style="background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
               <div style="font-weight:900;color:#6d28d9;">PRO LIFETIME LICENSE</div>
-              <div style="font-size:24px;font-weight:900;margin:6px 0;">50.00 € <span data-i18n="oneTimeBadge" style="font-size:12px;">еднокр.</span></div>
+              <div style="font-size:24px;font-weight:900;margin:6px 0;"><span id="priceValLife">50.00 €</span> <span data-i18n="oneTimeBadge" style="font-size:12px;">еднокр.</span></div>
+              <div id="priceAltLife" style="font-size:11px;font-weight:700;color:var(--muted);margin:-2px 0 6px;min-height:15px;"></div>
               <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:10px;"><span data-i18n="plLife1">✓ Безсрочен доживотен PRO ключ</span><br><span data-i18n="plLife2">✓ Всички модули + бъдещи екстри завинаги</span><br><span data-i18n="plLife3">✓ Директна поддръжка по имейл</span></div>
             </div>
-            <button type="button" class="btn btn-cyber btn-sm" data-buy-plan="LIFE" data-buy-price="50.00 €" data-buy-label="PRO Lifetime (Безсрочен)" style="width:100%;text-align:center;">💳 Купи PRO • 50.00 €</button>
+            <button type="button" id="btnBuyLife" class="btn btn-cyber btn-sm" data-buy-plan="LIFE" data-buy-price="50.00 €" data-buy-label="PRO Lifetime (Безсрочен)" style="width:100%;text-align:center;">💳 Купи PRO • 50.00 €</button>
           </div>
         </div>
 
@@ -1182,7 +1188,7 @@
           <div style="font-size:13px;font-weight:900;margin-bottom:8px;" data-i18n="orderKeyTitle">Поръчай лицензен ключ (с имена и имейл за доставка):</div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
             <button type="button" class="btn btn-primary" data-buy-plan="1Y" data-buy-price="14.99 €" data-buy-label="PRO 1 Year (365 дни)">💳 Поръчай &amp; Плати PRO</button>
-            <a class="btn btn-cyber" href="./checkout.html" target="_blank" rel="noopener">🌐 Страница за поръчка (Checkout)</a>
+            <a id="linkExternalCheckout" class="btn btn-cyber" href="./checkout.html" target="_blank" rel="noopener">🌐 Страница за поръчка (Checkout)</a>
           </div>
         </div>
       </div>
@@ -2109,6 +2115,7 @@
         document.getElementById("goalsMainWrap").classList.toggle("hidden", !unlocked);
         document.getElementById("trialBackupNotice").classList.toggle("hidden", unlocked);
         document.getElementById("backupMainWrap").classList.toggle("hidden", !unlocked);
+        if (typeof renderProPricingCurrency === "function") renderProPricingCurrency();
       }
 
       async function verifyAndBindLicenseOnline(cleanKey) {
@@ -2190,6 +2197,98 @@
       }
 
       // BUY PRO CHECKOUT MODAL (NAME + EMAIL + PAY) — FIXED: registered on app boot + mobile popup-safe
+      const PRO_CURRENCY_PRICES = {
+        EUR: { trial: "0.00 €",  p1M: "2.99 €",    p1Y: "14.99 €",   pLife: "50.00 €"  },
+        CZK: { trial: "0 Kč",    p1M: "69 Kč",     p1Y: "349 Kč",    pLife: "1 190 Kč" },
+        PLN: { trial: "0 zł",    p1M: "12.99 zł",  p1Y: "64.99 zł",  pLife: "219 zł"   },
+        GBP: { trial: "0.00 £",  p1M: "2.49 £",    p1Y: "12.99 £",   pLife: "41.99 £"  },
+        CHF: { trial: "0 CHF",   p1M: "2.80 CHF",  p1Y: "13.90 CHF", pLife: "47.00 CHF"},
+        HUF: { trial: "0 Ft",    p1M: "1 190 Ft",  p1Y: "5 990 Ft",  pLife: "19 900 Ft"},
+        RON: { trial: "0 lei",   p1M: "14.99 lei", p1Y: "74.99 lei", pLife: "249 lei"  },
+        SEK: { trial: "0 kr",    p1M: "35 kr",     p1Y: "169 kr",    pLife: "569 kr"   },
+        DKK: { trial: "0 kr",    p1M: "22 kr",     p1Y: "109 kr",    pLife: "369 kr"   },
+        NOK: { trial: "0 kr",    p1M: "35 kr",     p1Y: "175 kr",    pLife: "579 kr"   },
+        RSD: { trial: "0 din",   p1M: "349 din",   p1Y: "1 750 din", pLife: "5 850 din"},
+        UAH: { trial: "0 ₴",     p1M: "135 ₴",     p1Y: "669 ₴",     pLife: "2 220 ₴"  }
+      };
+
+      function getProPricesForCurrentCurrency() {
+        const code = state.currency || "EUR";
+        if (PRO_CURRENCY_PRICES[code]) return PRO_CURRENCY_PRICES[code];
+        return {
+          trial: formatMoney(0),
+          p1M: formatMoney(2.99),
+          p1Y: formatMoney(14.99),
+          pLife: formatMoney(50.00)
+        };
+      }
+
+      function renderProPricingCurrency() {
+        const p = getProPricesForCurrentCurrency();
+        const code = state.currency || "EUR";
+
+        const pCurrSel = document.getElementById("pricingCurrSelect");
+        if (pCurrSel) {
+          if (!pCurrSel.options.length) {
+            pCurrSel.innerHTML = EUROPEAN_CURRENCIES.map(c =>
+              `<option value="${c.code}">${c.code} (${c.symbol})</option>`
+            ).join("");
+          }
+          pCurrSel.value = code;
+        }
+
+        const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setTxt("priceValTrial", p.trial);
+        setTxt("priceVal1M", p.p1M);
+        setTxt("priceVal1Y", p.p1Y);
+        setTxt("priceValLife", p.pLife);
+
+        setTxt("priceAlt1M", code !== "EUR" ? `≈ ${PRO_CURRENCY_PRICES.EUR.p1M}` : "");
+        setTxt("priceAlt1Y", code !== "EUR" ? `≈ ${PRO_CURRENCY_PRICES.EUR.p1Y}` : "");
+        setTxt("priceAltLife", code !== "EUR" ? `≈ ${PRO_CURRENCY_PRICES.EUR.pLife}` : "");
+
+        const setBtn = (id, price) => {
+          const b = document.getElementById(id);
+          if (!b) return;
+          b.setAttribute("data-buy-price", price);
+          b.textContent = `💳 Купи PRO • ${price}`;
+        };
+        setBtn("btnBuy1M", p.p1M);
+        setBtn("btnBuy1Y", p.p1Y);
+        setBtn("btnBuyLife", p.pLife);
+
+        const sel = document.getElementById("checkoutPlanSelect");
+        if (sel) {
+          const map = { "1M": p.p1M, "1Y": p.p1Y, "LIFE": p.pLife };
+          Array.from(sel.options).forEach(opt => {
+            const pr = map[opt.value] || p.p1Y;
+            const lbl = opt.getAttribute("data-label") || opt.value;
+            opt.setAttribute("data-price", pr);
+            opt.textContent = `${lbl} — ${pr}`;
+          });
+          updateCheckoutModalDisplay();
+        }
+
+        const extLink = document.getElementById("linkExternalCheckout");
+        if (extLink) {
+          extLink.href = `./checkout.html?curr=${encodeURIComponent(code)}&lang=${encodeURIComponent(state.lang || "bg")}`;
+        }
+      }
+
+      const pricingCurrSelEl = document.getElementById("pricingCurrSelect");
+      if (pricingCurrSelEl) {
+        pricingCurrSelEl.addEventListener("change", e => {
+          state.currency = e.target.value;
+          state.euWageCurr = e.target.value;
+          const mainCurr = document.getElementById("currSelect");
+          if (mainCurr) mainCurr.value = e.target.value;
+          const euSel = document.getElementById("euWageCurrSelect");
+          if (euSel) euSel.value = e.target.value;
+          saveState();
+          renderAll();
+        });
+      }
+
       const REVOLUT_PAY_URL = "https://revolut.me/venelin4dm";
       let currentCheckoutTier = "1Y";
       function updateCheckoutModalDisplay() {
@@ -2201,6 +2300,7 @@
       }
 
       function openBuyCheckoutModal(tier) {
+        renderProPricingCurrency();
         const sel = document.getElementById("checkoutPlanSelect");
         if (tier && ["1M", "1Y", "LIFE"].includes(tier)) {
           sel.value = tier;
@@ -2257,6 +2357,7 @@
               tier: order.tier,
               planLabel: order.planLabel,
               planPrice: order.planPrice,
+              currency: state.currency || "EUR",
               buyerName: order.fullName,
               buyerEmail: order.email,
               deviceId: getOrCreateDeviceId(),
@@ -2288,6 +2389,7 @@
         const body = encodeURIComponent(
           `Order ID: ${order.orderId}\n` +
           `Plan: ${order.planLabel} (${order.planPrice})\n` +
+          `Currency: ${state.currency || "EUR"}\n` +
           `Full Name: ${order.fullName}\n` +
           `Email: ${order.email}\n` +
           `Payment: Revolut Pay (${REVOLUT_PAY_URL})`
