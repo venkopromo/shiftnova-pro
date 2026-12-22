@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="bg">
+<html lang="bg" translate="no" class="notranslate">
 <head>
   <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0284c7" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -516,13 +517,16 @@
       gap: 8px; align-items: center;
     }
     .ot-pill-box {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background: var(--card-solid); border: 1px solid var(--amber-border);
-      border-radius: 10px; padding: 6px 9px; font-size: 12px; font-weight: 800;
+      border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 800;
+    }
+    .ot-pill-box > span:last-child {
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; flex-shrink: 0;
     }
     .ot-pill-box input {
-      width: 78px; padding: 4px 7px; border: 1px solid var(--border-strong); border-radius: 7px;
-      background: var(--input-bg); color: var(--text); font-weight: 800; text-align: right; font-size: 12px;
+      width: 78px; padding: 5px 7px; border: 1px solid var(--border-strong); border-radius: 7px;
+      background: var(--input-bg); color: var(--text); font-weight: 800; text-align: right; font-size: 12.5px;
     }
     .day-row-card.status-ot {
       background: var(--amber-soft); border-color: var(--amber-border);
@@ -724,10 +728,23 @@
             <div class="field"><label data-i18n="lblHours">Часове / смяна</label><input type="number" id="inpPersonHours" step="0.5" /></div>
             <div class="field"><label data-i18n="lblCarBonus">🚗 Бонус транспорт / мес.</label><input type="number" id="inpPersonCarBonus" step="10" /></div>
           </div>
-          <div class="grid-3" style="margin-bottom:10px;padding:9px;border-radius:12px;background:var(--card-soft);border:1px dashed var(--border-accent);">
-            <div class="field"><label>🌙 Нощна добавка (%)</label><input type="number" id="inpNightBonusPct" step="5" min="0" max="200" placeholder="напр. 15" /></div>
-            <div class="field"><label>🗓️ Уикенд добавка (%)</label><input type="number" id="inpWeekendBonusPct" step="5" min="0" max="200" placeholder="напр. 25" /></div>
-            <div class="field"><label>⚡ Извънреден труд (%)</label><input type="number" id="inpOvertimeBonusPct" step="5" min="0" max="200" placeholder="напр. 25" /></div>
+          <div style="margin-bottom:10px;padding:10px;border-radius:12px;background:var(--card-soft);border:1px dashed var(--border-accent);">
+            <label style="display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-size:12.5px;font-weight:800;color:var(--text);flex-wrap:wrap;">
+              <span style="display:flex;align-items:center;gap:7px;">
+                <input type="checkbox" id="chkEnablePctBonuses" />
+                <span>➕ Допълнителни % добавки върху твърдото нето</span>
+              </span>
+              <span id="pctBonusesModeBadge" style="font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;">🔒 Твърдо нето</span>
+            </label>
+            <div id="pctBonusesHint" style="font-size:11px;color:var(--muted);margin-top:4px;">Изключено: смята се само твърдата нето ставка без % добавки. Включи опцията, за да добавяш % върху нетото.</div>
+            <div id="pctBonusesInputsWrap" class="hidden" style="margin-top:9px;">
+              <div class="grid-3">
+                <div class="field"><label>🌙 Нощна добавка (+%)</label><input type="number" id="inpNightBonusPct" step="5" min="0" max="200" placeholder="напр. 10" /></div>
+                <div class="field"><label>🗓️ Уикенд добавка (+%)</label><input type="number" id="inpWeekendBonusPct" step="5" min="0" max="200" placeholder="напр. 10" /></div>
+                <div class="field"><label>⚡ Извънреден труд (+%)</label><input type="number" id="inpOvertimeBonusPct" step="5" min="0" max="200" placeholder="напр. 25" /></div>
+              </div>
+              <div id="pctBonusesPreview" style="font-size:11px;font-weight:700;color:var(--primary);margin-top:7px;"></div>
+            </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-primary" id="btnSavePerson" data-i18n="saveSettings">💾 Запази настройките</button>
@@ -754,19 +771,19 @@
         </div>
         <div style="background:#f8fafc;border:1.5px solid var(--border);border-radius:14px;padding:10px;margin-bottom:10px;">
           <div class="grid-2" style="margin-bottom:8px;">
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;cursor:pointer;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;">
+              <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;cursor:pointer;min-width:0;">
                 <input type="checkbox" id="chkCarExtraMonth" />
                 <span>🚗 <span data-i18n="carBonusShort">Бонус транспорт</span> (+):</span>
               </label>
-              <input type="number" id="inpCarBonusMonth" value="0" step="10" style="width:90px;padding:5px 8px;border:1.5px solid var(--border);border-radius:8px;font-weight:800;" />
+              <input type="number" id="inpCarBonusMonth" value="0" step="10" style="width:90px;flex-shrink:0;padding:5px 8px;border:1.5px solid var(--border);border-radius:8px;font-weight:800;text-align:right;" />
             </div>
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;cursor:pointer;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;">
+              <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;cursor:pointer;min-width:0;">
                 <input type="checkbox" id="chkRentDeductMonth" />
                 <span>🏠 <span data-i18n="rentShort">Квартира / Наем</span> (-):</span>
               </label>
-              <input type="number" id="inpRentAmountMonth" value="0" step="10" style="width:90px;padding:5px 8px;border:1.5px solid var(--border);border-radius:8px;font-weight:800;" />
+              <input type="number" id="inpRentAmountMonth" value="0" step="10" style="width:90px;flex-shrink:0;padding:5px 8px;border:1.5px solid var(--border);border-radius:8px;font-weight:800;text-align:right;" />
             </div>
           </div>
           <div id="topOvertimeBar" class="ot-top-box"></div>
@@ -1713,7 +1730,7 @@
         const lang = state.lang || "bg";
         const d = FULL_I18N[lang] || FULL_I18N.en;
         const fb = FULL_I18N.en;
-        let str = (d && d[key]) || (fb && fb[key]) || key;
+        let str = (d && d[key] !== undefined) ? d[key] : ((fb && fb[key] !== undefined) ? fb[key] : key);
         if (vars) {
           Object.keys(vars).forEach(k => {
             str = str.replace(new RegExp("\\{" + k + "\\}", "g"), String(vars[k]));
@@ -1887,6 +1904,7 @@
             hours: "",
             rateEur: "",
             carBonusEur: "",
+            bonusesEnabled: false,
             nightBonusPct: "",
             weekendBonusPct: "",
             overtimeBonusPct: "",
@@ -1918,6 +1936,7 @@
               hours: "",
               rateEur: "",
               carBonusEur: "",
+              bonusesEnabled: false,
               nightBonusPct: "",
               weekendBonusPct: "",
               overtimeBonusPct: "",
@@ -2505,8 +2524,9 @@
             `<option value="${c.code}" ${c.code === (state.euWageCurr || state.currency) ? "selected" : ""}>${c.code} (${c.symbol})</option>`
           ).join("");
         }
+        const yrSuf = tr("yrSuffix");
         let yHtml = "";
-        for (let y = 2024; y <= 2035; y++) yHtml += `<option value="${y}">${y} ${tr("yrSuffix")}</option>`;
+        for (let y = 2024; y <= 2035; y++) yHtml += `<option value="${y}">${y}${yrSuf ? " " + yrSuf : ""}</option>`;
         document.getElementById("shiftYearSelect").innerHTML = yHtml;
         document.getElementById("shiftYearSelect").value = String(state.selectedYear);
         document.getElementById("shiftMonthSelect").value = String(state.selectedMonth).padStart(2, "0");
@@ -2622,6 +2642,13 @@
         document.getElementById("txNote").placeholder = tr("phTxNote");
         document.getElementById("goalTitle").placeholder = tr("phGoalTitle");
         document.getElementById("licenseKeyInputMain").placeholder = tr("phLicenseKey");
+        const yrSel = document.getElementById("shiftYearSelect");
+        if (yrSel && yrSel.options.length) {
+          const yrSuf = tr("yrSuffix");
+          Array.from(yrSel.options).forEach(opt => {
+            opt.textContent = `${opt.value}${yrSuf ? " " + yrSuf : ""}`;
+          });
+        }
         updateLicenseUi();
       }
 
@@ -2803,9 +2830,13 @@
         document.getElementById("inpPersonRate").value = (p.rateEur !== "" && p.rateEur !== null && p.rateEur !== undefined && Number(p.rateEur) > 0) ? (Number(p.rateEur) * cur.rateFromEur).toFixed(2) : "";
         document.getElementById("inpPersonHours").value = (p.hours !== "" && p.hours !== null && p.hours !== undefined && Number(p.hours) > 0) ? p.hours : "";
         document.getElementById("inpPersonCarBonus").value = (p.carBonusEur !== "" && p.carBonusEur !== null && p.carBonusEur !== undefined && Number(p.carBonusEur) > 0) ? Math.round(Number(p.carBonusEur) * cur.rateFromEur) : "";
+        const bonusesOn = isProfileBonusesEnabled(p);
+        const chkBon = document.getElementById("chkEnablePctBonuses");
+        if (chkBon) chkBon.checked = bonusesOn;
         document.getElementById("inpNightBonusPct").value = (p.nightBonusPct !== "" && p.nightBonusPct !== null && p.nightBonusPct !== undefined && Number(p.nightBonusPct) > 0) ? p.nightBonusPct : "";
         document.getElementById("inpWeekendBonusPct").value = (p.weekendBonusPct !== "" && p.weekendBonusPct !== null && p.weekendBonusPct !== undefined && Number(p.weekendBonusPct) > 0) ? p.weekendBonusPct : "";
         document.getElementById("inpOvertimeBonusPct").value = (p.overtimeBonusPct !== "" && p.overtimeBonusPct !== null && p.overtimeBonusPct !== undefined && Number(p.overtimeBonusPct) > 0) ? p.overtimeBonusPct : "";
+        syncProfileBonusesUi();
 
         const summaryParts = [];
         if (p.name && p.name.trim()) summaryParts.push(p.name.trim());
@@ -2813,6 +2844,7 @@
         if (p.dept && p.dept.trim()) summaryParts.push(p.dept.trim());
         if (Number(p.rateEur) > 0) summaryParts.push(`${(Number(p.rateEur) * cur.rateFromEur).toFixed(2)} ${cur.symbol}/${tr("hrShort")}`);
         if (Number(p.hours) > 0) summaryParts.push(`${p.hours}${tr("hrsShort")}`);
+        if (Number(p.rateEur) > 0) summaryParts.push(bonusesOn ? "➕ % добавки" : "🔒 Твърдо нето");
         const sumEl = document.getElementById("profileCompactSummary");
         if (sumEl) {
           sumEl.textContent = summaryParts.length ? summaryParts.join(" • ") : tr("profEmptyHint");
@@ -2820,6 +2852,59 @@
         renderAvatarSlots();
         updateProfileCollapseUi();
       }
+
+      function isProfileBonusesEnabled(prof) {
+        return !!(prof && prof.bonusesEnabled === true);
+      }
+
+      function syncProfileBonusesUi() {
+        const chk = document.getElementById("chkEnablePctBonuses");
+        const wrap = document.getElementById("pctBonusesInputsWrap");
+        const badge = document.getElementById("pctBonusesModeBadge");
+        const hint = document.getElementById("pctBonusesHint");
+        const prev = document.getElementById("pctBonusesPreview");
+        if (!chk || !wrap) return;
+        const on = chk.checked;
+        wrap.classList.toggle("hidden", !on);
+        if (badge) {
+          badge.textContent = on ? "➕ Допълнителни %" : "🔒 Твърдо нето";
+          badge.style.background = on ? "var(--green-soft)" : "var(--card-solid)";
+          badge.style.color = on ? "var(--green)" : "var(--muted)";
+          badge.style.border = on ? "1px solid var(--green-border)" : "1px solid var(--border-strong)";
+        }
+        if (hint) {
+          hint.textContent = on
+            ? "Включено: въведените % се добавят ДОПЪЛНИТЕЛНО върху твърдата ти нето ставка."
+            : "Изключено: смята се само твърдата нето ставка (без автоматични % добавки за нощна, уикенд или ИТ).";
+        }
+        if (prev && on) {
+          const cur = getCurrencyObj();
+          const rawRate = parseFloat(document.getElementById("inpPersonRate").value) || 0;
+          const baseEur = toBaseEur(rawRate);
+          const nPct = Math.max(0, parseFloat(document.getElementById("inpNightBonusPct").value) || 0);
+          const wPct = Math.max(0, parseFloat(document.getElementById("inpWeekendBonusPct").value) || 0);
+          const oPct = Math.max(0, parseFloat(document.getElementById("inpOvertimeBonusPct").value) || 0);
+          if (baseEur > 0) {
+            const parts = [];
+            if (nPct > 0) parts.push(`🌙 Нощна: +${formatMoney(baseEur * nPct / 100)}/ч`);
+            if (wPct > 0) parts.push(`🗓️ Уикенд: +${formatMoney(baseEur * wPct / 100)}/ч`);
+            if (oPct > 0) parts.push(`⚡ ИТ: ${formatMoney(baseEur * (1 + oPct / 100))}/ч (+${formatMoney(baseEur * oPct / 100)})`);
+            prev.textContent = parts.length
+              ? `📊 На база ${rawRate} ${cur.symbol}/ч: ` + parts.join(" • ")
+              : `💡 Въведи % по-горе — винаги се начисляват допълнително върху ${rawRate} ${cur.symbol}/ч.`;
+          } else {
+            prev.textContent = "💡 Въведи Нето ставка / час, за да видиш добавките на час.";
+          }
+        }
+      }
+
+      ["chkEnablePctBonuses", "inpPersonRate", "inpNightBonusPct", "inpWeekendBonusPct", "inpOvertimeBonusPct"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", syncProfileBonusesUi);
+          el.addEventListener("change", syncProfileBonusesUi);
+        }
+      });
       document.getElementById("btnAddDepartment").addEventListener("click", () => {
         const deptInp = document.getElementById("inpPersonDept");
         const clean = (deptInp.value || "").trim();
@@ -2877,32 +2962,48 @@
         if (deptVal && !getDepartments().includes(deptVal)) {
           st.departments = [...getDepartments(), deptVal];
         }
+        const bonusesEnabled = !!document.getElementById("chkEnablePctBonuses").checked;
         const rawNight = document.getElementById("inpNightBonusPct").value.trim();
         const rawWknd = document.getElementById("inpWeekendBonusPct").value.trim();
         const rawOt = document.getElementById("inpOvertimeBonusPct").value.trim();
         const prevProf = st.profile || {};
+        const newRateEur = rawRate ? toBaseEur(rawRate) : "";
+        const rateOrModeChanged =
+          (Math.abs((Number(newRateEur) || 0) - (Number(prevProf.rateEur) || 0)) > 0.0001) ||
+          (bonusesEnabled !== isProfileBonusesEnabled(prevProf)) ||
+          (String(rawOt) !== String(prevProf.overtimeBonusPct || ""));
+
         st.profile = {
           name: document.getElementById("inpPersonName").value.trim(),
           workplace: document.getElementById("inpPersonWorkplace").value.trim(),
           dept: deptVal,
-          rateEur: rawRate ? toBaseEur(rawRate) : "",
+          rateEur: newRateEur,
           hours: rawHours ? parseFloat(rawHours) : "",
           carBonusEur: rawBonus ? toBaseEur(rawBonus) : "",
+          bonusesEnabled,
           nightBonusPct: rawNight ? Math.max(0, parseFloat(rawNight)) : "",
           weekendBonusPct: rawWknd ? Math.max(0, parseFloat(rawWknd)) : "",
           overtimeBonusPct: rawOt ? Math.max(0, parseFloat(rawOt)) : "",
-          otRateEur: prevProf.otRateEur !== undefined ? prevProf.otRateEur : "",
+          otRateEur: rateOrModeChanged ? "" : (prevProf.otRateEur !== undefined ? prevProf.otRateEur : ""),
           avatar: prevProf.avatar || ""
         };
+        if (rateOrModeChanged) {
+          const ymStr = `${state.selectedYear}-${String(state.selectedMonth).padStart(2, "0")}`;
+          Object.keys(st.shifts || {}).forEach(ds => {
+            if (ds.startsWith(ymStr + "-") && st.shifts[ds] && st.shifts[ds].otRateEur) {
+              st.shifts[ds].otRateEur = "";
+            }
+          });
+        }
         profileExpandedState = false;
         saveState();
         renderAll();
-        showToast("💾 Настройките са запазени!");
+        showToast(bonusesEnabled ? "💾 Запазено (с допълнителни % добавки върху нетото)!" : "💾 Запазено (твърда нето ставка без % добавки)!");
       });
       document.getElementById("btnClearProfile").addEventListener("click", () => {
         const st = getPersonStore();
         st.departments = [];
-        st.profile = { name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", nightBonusPct: "", weekendBonusPct: "", overtimeBonusPct: "", otRateEur: "", avatar: "", dept: "" };
+        st.profile = { name: "", workplace: "", hours: "", rateEur: "", carBonusEur: "", bonusesEnabled: false, nightBonusPct: "", weekendBonusPct: "", overtimeBonusPct: "", otRateEur: "", avatar: "", dept: "" };
         profileExpandedState = true;
         saveState();
         renderAll();
@@ -2926,9 +3027,15 @@
           const val = parseFloat(e.target.value);
           if (!st.profile) st.profile = {};
           st.profile.otRateEur = (!isNaN(val) && val > 0) ? toBaseEur(val) : "";
+          // Премахваме старите индивидуални дневни ставки за текущия месец, за да влезе новата ставка веднага за всички ИТ часове
+          Object.keys(st.shifts || {}).forEach(ds => {
+            if (ds.startsWith(ymStr + "-") && st.shifts[ds] && st.shifts[ds].otRateEur) {
+              st.shifts[ds].otRateEur = "";
+            }
+          });
           saveState();
           renderAll();
-          showToast("⚡ Ставката за извънреден труд е обновена!");
+          showToast("⚡ Ставката за извънреден труд е обновена за целия месец!");
           return;
         }
         if (e.target.id === "inpOtAdjustMonth") {
@@ -2986,16 +3093,17 @@
           return Number(p.otRateEur);
         }
         const rate = Number(p.rateEur || 0);
-        const pct = Number(p.overtimeBonusPct || 0);
+        const pct = isProfileBonusesEnabled(p) ? Number(p.overtimeBonusPct || 0) : 0;
         return rate * (1 + pct / 100);
       }
 
       function computeDayPayDetails(rec, dow, prof) {
         const rate = Number(prof.rateEur || 0);
         const stdHours = Number(prof.hours || 8) || 8;
-        const nightPct = Number(prof.nightBonusPct || 0);
-        const weekendPct = Number(prof.weekendBonusPct || 0);
-        const overtimePct = Number(prof.overtimeBonusPct || 0);
+        const bonusesOn = isProfileBonusesEnabled(prof);
+        const nightPct = bonusesOn ? Number(prof.nightBonusPct || 0) : 0;
+        const weekendPct = bonusesOn ? Number(prof.weekendBonusPct || 0) : 0;
+        const overtimePct = bonusesOn ? Number(prof.overtimeBonusPct || 0) : 0;
         const defaultOtRate = getEffectiveOtRateEur(prof);
 
         const isWeekend = (dow === 0 || dow === 6);
@@ -3009,6 +3117,9 @@
             : defaultOtRate;
           otPay = otHours * dayOtRate;
           isNight = String(otShift) === "3";
+          // Допълнителни добавки (нощна / уикенд) върху твърдото нето, ако опцията е включена и са зададени
+          if (isNight && nightPct > 0) nightBonus = otHours * rate * (nightPct / 100);
+          if (isWeekend && weekendPct > 0) weekendBonus = otHours * rate * (weekendPct / 100);
         } else if (rec.status === "ok") {
           regHours = Number(rec.hours !== undefined && rec.hours !== "" ? rec.hours : (prof.hours || 0)) || 0;
           basePay = regHours * rate;
@@ -3022,6 +3133,8 @@
               ? Number(rec.otRateEur)
               : defaultOtRate;
             otPay = otHours * dayOtRate;
+            if (String(otShift) === "3" && nightPct > 0) nightBonus += otHours * rate * (nightPct / 100);
+            if (isWeekend && weekendPct > 0) weekendBonus += otHours * rate * (weekendPct / 100);
           } else {
             const extraHrs = Math.max(0, regHours - stdHours);
             if (extraHrs > 0 && overtimePct > 0) {
@@ -5012,9 +5125,17 @@
           const info = LABOR_LAW_DB[state.lawCountry || "CZ"] || LABOR_LAW_DB.CZ;
           const st = getPersonStore();
           if (!st.profile) st.profile = {};
+          st.profile.bonusesEnabled = true;
           st.profile.nightBonusPct = info.applyPct.night;
           st.profile.weekendBonusPct = info.applyPct.weekend;
           st.profile.overtimeBonusPct = info.applyPct.overtime;
+          st.profile.otRateEur = "";
+          const curYmStr = `${state.selectedYear}-${String(state.selectedMonth).padStart(2, "0")}`;
+          Object.keys(st.shifts || {}).forEach(ds => {
+            if (ds.startsWith(curYmStr + "-") && st.shifts[ds] && st.shifts[ds].otRateEur) {
+              st.shifts[ds].otRateEur = "";
+            }
+          });
           saveState();
           renderAll();
           showToast(`⚡ Приложени % за ${info.flag} ${info.name}: Нощна +${info.applyPct.night}%, Уикенд +${info.applyPct.weekend}%, ИТ +${info.applyPct.overtime}%!`);
